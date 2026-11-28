@@ -1,0 +1,22 @@
+dist/
+node_modules/
+coverage/
+package-lock.json
+# The resumes are the source of truth and are kept exactly as written.
+content/resume-en.md
+content/resume-fa.md
+public/models/
+.claude/
+proxy/.pytest_cache/
+data/
+
+# Vendored runtime assets retain upstream bytes.
+proxy/app/motion_assets/gsap.min.js
+
+# Machine-written sample reports keep the bytes the sample tool wrote.
+docs/motion-samples/**/*.quality.json
+docs/motion-samples/creative/review-2026-10-23/*.composition.html
+
+# Hashed visual acceptance artifacts retain their reviewed bytes.
+quality/motion/baseline-9/
+quality/motion/candidates/

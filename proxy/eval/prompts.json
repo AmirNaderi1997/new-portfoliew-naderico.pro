@@ -1,0 +1,22 @@
+[
+  { "id": "en01", "lang": "en", "text": "sunset over Si-o-se-pol bridge" },
+  { "id": "en02", "lang": "en", "text": "neon Tehran rain at midnight" },
+  { "id": "en03", "lang": "en", "text": "calm Caspian morning with mist" },
+  { "id": "en04", "lang": "en", "text": "desert storm in the Dasht-e Kavir" },
+  { "id": "en05", "lang": "en", "text": "cherry blossoms in a Tokyo garden" },
+  { "id": "en06", "lang": "en", "text": "deep ocean bioluminescence" },
+  { "id": "en07", "lang": "en", "text": "abstract joy and celebration" },
+  { "id": "en08", "lang": "en", "text": "northern lights over a frozen lake" },
+  { "id": "en09", "lang": "en", "text": "cyberpunk bazaar with holographic signs" },
+  { "id": "en10", "lang": "en", "text": "minimalist zen garden at dawn" },
+  { "id": "fa01", "lang": "fa", "text": "غروب روی سی‌وسه‌پل" },
+  { "id": "fa02", "lang": "fa", "text": "باران نئونی تهران در نیمه‌شب" },
+  { "id": "fa03", "lang": "fa", "text": "صبح آرام خزر با مه" },
+  { "id": "fa04", "lang": "fa", "text": "طوفان شن در دشت کویر" },
+  { "id": "fa05", "lang": "fa", "text": "شکوفه‌های گیلاس در باغی ژاپنی" },
+  { "id": "fa06", "lang": "fa", "text": "درخشش زیستی اعماق اقیانوس" },
+  { "id": "fa07", "lang": "fa", "text": "شادی و جشن انتزاعی" },
+  { "id": "fa08", "lang": "fa", "text": "شفق قطبی بر فراز دریاچه یخ‌زده" },
+  { "id": "fa09", "lang": "fa", "text": "بازار سایبرپانک با تابلوهای هولوگرافیک" },
+  { "id": "fa10", "lang": "fa", "text": "باغ ذن مینیمال در سپیده‌دم" }
+]

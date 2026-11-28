@@ -1,0 +1,67 @@
+{
+  "critic": "independent",
+  "referenceId": "openmontage-claude-pipeline",
+  "verdict": "pass",
+  "scores": {
+    "research_fidelity": 10,
+    "reference_fidelity": 9,
+    "concept_specificity": 9,
+    "product_authenticity": 10,
+    "mobile_readability": 10,
+    "composition": 9,
+    "motion_causality": 9,
+    "material_restraint": 10
+  },
+  "hardFailures": [],
+  "notes": [
+    "Fresh review of the exact V4 MP4, independent of builder timing calculations. The 4fps arrival decode shows the carton descending to the visible doorstep, its bottom reaching the receiving plane and staying there. The door then opens, the flaps reopen and the same leaf becomes visible. The conspicuous V3 levitation is corrected in actual rendered media.",
+    "The entire literal conceptual brief is now pictured: recognizable leaf with veins; packing with near-face occlusion and closing flaps; connected movement from cultivated field to home; received carton on threshold; produce reveal and final CTA. This earns10 for fidelity to the supplied fictional conceptual source. It does not claim fidelity to a real brand or real product surface.",
+    "The inherited reference mechanism is visible: one persistent subject moves through distinct connected stages, camera reveals context and follows its progress, and destination actions follow arrival. Reference fidelity remains9 because this is a simplified illustrated adaptation rather than the full spatial richness and production-stage density of the approved reference.",
+    "At360x640, the leaf anatomy, carton-flap states, descent, threshold contact, door state and final leaf reveal all read. This final action is now visually one received-delivery group, overcoming V3 ambiguity. Every essential short Persian heading and burned caption remains readable and separated from the artwork; no heading/subtitle intersection, essential crop or offscreen focal action is observed. Readability10 covers this exact simple15s portrait composition, not arbitrary future scripts.",
+    "Final framing is balanced: the roof, open doorway, produce carton, threshold, CTA and subtitle stay inside the frame, with a clean stable ending. The composition and causal animation are strong9s rather than10s: the conceptual world remains deliberately simple, the travel uses stylized self-propulsion, and the scene-heading structure retains an editorial regularity. These limits are reflected in the scores rather than hidden by the target.",
+    "Concept specificity9: the leaf/packing/farm/home mechanism belongs to fresh-produce delivery, but the conceptual illustration is reusable across that family rather than a bespoke recognizable Sabzineh brand world. No exact logo was supplied, so only the user-supplied fictional brand name is set as text.",
+    "Product authenticity10 and material restraint10 apply to the supplied abstract scope: no fabricated third-party logo, product UI, metric, proof, price or additional capability is introduced. Flat cream/olive/terracotta surfaces, modest neutral contact shadows and restrained ink preserve a coherent illustrative system with no neon, glow, glass or decorative orbit fallback.",
+    "The integer scores average exactly9.5 without rounding. This approval covers the exact local V4 visual and test-caption layout only. The candidate is a technical silent visual acceptance film. No listening, production-provider evaluation or assessment of other format/language/duration combinations was performed."
+  ],
+  "improvements": [],
+  "scoreAverage": 9.5,
+  "targetScore": 9.5,
+  "targetMet": true,
+  "approvalScope": "Exact local V4 conceptual produce-delivery visual MP4 and visible Persian test-caption layout only. No production approval, auditory score, universal output guarantee or score for other families.",
+  "candidateMedia": {
+    "video": ".promptible/quality-95/candidate-v4/video.mp4",
+    "sha256": "a60a3f5aa869e7595d25a195bb3aab92797097212fbcb3dc51b7b1043084d9fc",
+    "contactSheet": ".promptible/quality-95/candidate-v4/contact.png",
+    "contactSheetSha256": "09a7f130aa14748c466524d24e15dabefbef65b9393aa24b93eca3ef20d658f8",
+    "probe": ".promptible/quality-95/candidate-v4/probe.json",
+    "probeSha256": "034333111e40f84e36e72b25bd229c6d2a407aa1e650f52ff31b990e0b1a17c0",
+    "durationSeconds": 15,
+    "dimensions": [
+      1080,
+      1920
+    ]
+  },
+  "renderBrief": {
+    "path": ".promptible/quality-95/build/.promptible/render-brief.json",
+    "sha256AtReview": "bd780352981fcda46c07ac0349b29104ae5b0ffd04012a7338fa2e35d16de83a"
+  },
+  "referenceMedia": {
+    "video": "/Users/amirhossein/.codex/skills/motion-graphics/assets/references/openmontage-claude-pipeline.mp4",
+    "sha256": "3af51afa723465e1a074cacdb6a1a21fcce8d35d769d0d70ddb5e4d102f60a3b"
+  },
+  "freshReviewEvidence": [
+    ".promptible/quality-95/reviews/v4-halfsecond.jpg",
+    ".promptible/quality-95/reviews/v4-arrival.jpg",
+    ".promptible/quality-95/reviews/v4-0.5.png",
+    ".promptible/quality-95/reviews/v4-3.5.png",
+    ".promptible/quality-95/reviews/v4-5.2.png",
+    ".promptible/quality-95/reviews/v4-8.png",
+    ".promptible/quality-95/reviews/v4-10.5.png",
+    ".promptible/quality-95/reviews/v4-11.7.png",
+    ".promptible/quality-95/reviews/v4-12.5.png",
+    ".promptible/quality-95/reviews/v4-13.5.png",
+    ".promptible/quality-95/reviews/v4-14.5.png"
+  ],
+  "reviewMethod": "Actual MP4 decoded every0.5s across0-14.5s;360x640 isolated frames at0.5,3.5,5.2,8,10.5,11.7,12.5,13.5,14.5s;4fps arrival/contact/unpacking strip10.6-14.9s. Compared with previously inspected approved pipeline MP4 and supplied brief, research and observations. V3/V4 arrival differences verified visually. No listening.",
+  "humanListeningPerformed": false
+}

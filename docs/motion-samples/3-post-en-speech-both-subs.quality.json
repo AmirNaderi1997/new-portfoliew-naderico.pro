@@ -1,0 +1,303 @@
+{
+  "passed": true,
+  "sections": {
+    "voice": {
+      "passed": true,
+      "attempts": 1,
+      "checks": [
+        {
+          "name": "transcript_cer",
+          "passed": true,
+          "value": 0.0,
+          "limit": "< 0.1"
+        },
+        {
+          "name": "language",
+          "passed": true,
+          "value": 1.0,
+          "limit": ">= 0.8 en"
+        },
+        {
+          "name": "mid_speech_silence_s",
+          "passed": true,
+          "value": 0.28,
+          "limit": "<= 1.5"
+        },
+        {
+          "name": "clipping_samples",
+          "passed": true,
+          "value": 0,
+          "limit": "< 3 in flat tops at full scale"
+        },
+        {
+          "name": "fits_video",
+          "passed": true,
+          "value": 9.34,
+          "limit": "<= 9.7 s",
+          "detail": "speed 1.1x"
+        },
+        {
+          "name": "script_matches_screen",
+          "passed": true,
+          "value": 0,
+          "limit": "0 problems"
+        },
+        {
+          "name": "voice_sync_early_s",
+          "passed": true,
+          "value": -0.15,
+          "limit": "<= 0.2",
+          "detail": "worst start before its scene appears"
+        },
+        {
+          "name": "voice_sync_late_s",
+          "passed": true,
+          "value": -0.01,
+          "limit": "<= 0.3",
+          "detail": "worst end after the next scene starts"
+        },
+        {
+          "name": "subtitle_sync_early_s",
+          "passed": true,
+          "value": -0.15,
+          "limit": "<= 0.2",
+          "detail": "worst start before its scene appears"
+        },
+        {
+          "name": "subtitle_sync_late_s",
+          "passed": true,
+          "value": 0.15,
+          "limit": "<= 0.3",
+          "detail": "worst end after the next scene starts"
+        },
+        {
+          "name": "speech_coverage",
+          "passed": true,
+          "value": 0.733,
+          "limit": ">= 0.6"
+        }
+      ]
+    },
+    "translation": {
+      "passed": true,
+      "attempts": 1,
+      "checks": [
+        {
+          "name": "translation_line_count",
+          "passed": true,
+          "value": 5,
+          "limit": "== 5"
+        },
+        {
+          "name": "translation_numbers",
+          "passed": true,
+          "value": 0,
+          "limit": "0 lines changed"
+        },
+        {
+          "name": "translation_names",
+          "passed": true,
+          "value": 0,
+          "limit": "0 missing"
+        },
+        {
+          "name": "translation_meaning",
+          "passed": true,
+          "value": 0.97,
+          "limit": ">= 0.85"
+        },
+        {
+          "name": "translation_terms_reviewed",
+          "passed": true,
+          "value": true,
+          "limit": "true"
+        }
+      ]
+    },
+    "subtitles": {
+      "passed": true,
+      "attempts": 1,
+      "checks": [
+        {
+          "name": "subtitles_en_cues",
+          "passed": true,
+          "value": 5,
+          "limit": ">= 1"
+        },
+        {
+          "name": "subtitles_en_line_chars",
+          "passed": true,
+          "value": 28,
+          "limit": "<= 42"
+        },
+        {
+          "name": "subtitles_en_lines_per_cue",
+          "passed": true,
+          "value": 1,
+          "limit": "<= 2"
+        },
+        {
+          "name": "subtitles_en_min_on_screen_s",
+          "passed": true,
+          "value": 1.0,
+          "limit": ">= 1.0"
+        },
+        {
+          "name": "subtitles_en_overlaps",
+          "passed": true,
+          "value": 0,
+          "limit": "0"
+        },
+        {
+          "name": "subtitles_en_within_video",
+          "passed": true,
+          "value": 0,
+          "limit": "0"
+        },
+        {
+          "name": "subtitles_fa_cues",
+          "passed": true,
+          "value": 5,
+          "limit": ">= 1"
+        },
+        {
+          "name": "subtitles_fa_line_chars",
+          "passed": true,
+          "value": 34,
+          "limit": "<= 42"
+        },
+        {
+          "name": "subtitles_fa_lines_per_cue",
+          "passed": true,
+          "value": 1,
+          "limit": "<= 2"
+        },
+        {
+          "name": "subtitles_fa_min_on_screen_s",
+          "passed": true,
+          "value": 1.0,
+          "limit": ">= 1.0"
+        },
+        {
+          "name": "subtitles_fa_overlaps",
+          "passed": true,
+          "value": 0,
+          "limit": "0"
+        },
+        {
+          "name": "subtitles_fa_within_video",
+          "passed": true,
+          "value": 0,
+          "limit": "0"
+        },
+        {
+          "name": "subtitles_en_sync_early_s",
+          "passed": true,
+          "value": -0.15,
+          "limit": "<= 0.2",
+          "detail": "worst start before its scene appears"
+        },
+        {
+          "name": "subtitles_en_sync_late_s",
+          "passed": true,
+          "value": 0.15,
+          "limit": "<= 0.3",
+          "detail": "worst end after the next scene starts"
+        },
+        {
+          "name": "subtitles_fa_sync_early_s",
+          "passed": true,
+          "value": -0.15,
+          "limit": "<= 0.2",
+          "detail": "worst start before its scene appears"
+        },
+        {
+          "name": "subtitles_fa_sync_late_s",
+          "passed": true,
+          "value": 0.15,
+          "limit": "<= 0.3",
+          "detail": "worst end after the next scene starts"
+        }
+      ],
+      "note": "timing: scene (scene windows from the composition)"
+    },
+    "captions": {
+      "passed": true,
+      "attempts": 1,
+      "checks": [
+        {
+          "name": "caption_tracks",
+          "passed": true,
+          "value": ["en", "fa"],
+          "limit": ""
+        },
+        {
+          "name": "caption_layout",
+          "passed": true,
+          "value": 0,
+          "limit": "0 lint/layout errors"
+        }
+      ]
+    },
+    "file": {
+      "passed": true,
+      "attempts": 1,
+      "checks": [
+        {
+          "name": "video_codec",
+          "passed": true,
+          "value": "h264/yuv420p",
+          "limit": "h264/yuv420p"
+        },
+        {
+          "name": "audio_codec",
+          "passed": true,
+          "value": "aac/48000/2ch",
+          "limit": "aac/48000/2ch"
+        },
+        {
+          "name": "dimensions",
+          "passed": true,
+          "value": "1080x1350",
+          "limit": "1080x1350"
+        },
+        {
+          "name": "fps",
+          "passed": true,
+          "value": 30.0,
+          "limit": "30"
+        },
+        {
+          "name": "faststart",
+          "passed": true,
+          "value": true,
+          "limit": "moov before mdat"
+        },
+        {
+          "name": "size_mb",
+          "passed": true,
+          "value": 1.54,
+          "limit": "< 30"
+        },
+        {
+          "name": "av_length_diff_s",
+          "passed": true,
+          "value": 0.0,
+          "limit": "<= 0.2"
+        },
+        {
+          "name": "duration_s",
+          "passed": true,
+          "value": 10.0,
+          "limit": "10 ± 0.2"
+        },
+        {
+          "name": "loudness_lufs",
+          "passed": true,
+          "value": -14.3,
+          "limit": "-14.0 ± 1.5"
+        }
+      ]
+    }
+  }
+}

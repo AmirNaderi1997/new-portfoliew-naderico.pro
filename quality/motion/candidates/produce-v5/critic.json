@@ -1,0 +1,76 @@
+{
+  "critic": "independent",
+  "referenceId": "openmontage-claude-pipeline",
+  "verdict": "pass",
+  "scores": {
+    "research_fidelity": 10,
+    "reference_fidelity": 9,
+    "concept_specificity": 9,
+    "product_authenticity": 10,
+    "mobile_readability": 10,
+    "composition": 9,
+    "motion_causality": 9,
+    "material_restraint": 10
+  },
+  "hardFailures": [],
+  "notes": [
+    "V5 local media identity was verified cryptographically: its complete MP4, contact PNG and probe JSON are byte-identical to the exact V4 files already independently decoded and reviewed at phone scale. This review explicitly preserves the prior visual assessment of identical media; it is not a claim to have reviewed a different generated film. MP4SHA a60a3f5aa869e7595d25a195bb3aab92797097212fbcb3dc51b7b1043084d9fc.",
+    "Source-scope validation: produce_colors assigns green foliage and warm carton independently of model palette list order, and compose_storyboard applies it only to the recognized produce-delivery path. A local check of all24 permutations of a cream/ink/orange/olive palette consistently returned olive foliage and orange carton. Conceptual defaults apply only when a semantic role is absent; no supplied real brand asset is recolored.",
+    "The final-headline size adjustment is restricted to recognized produce-family final scenes over26characters, preserves exact copy and uses bounded format-aware sizes. The approved short V5 recipe does not trigger it, which is why this local MP4 is identical. A newly generated long-CTA production film still requires fresh rendered inspection; source review cannot award that untested output the same score.",
+    "Fresh review of the exact V4 MP4, independent of builder timing calculations. The 4fps arrival decode shows the carton descending to the visible doorstep, its bottom reaching the receiving plane and staying there. The door then opens, the flaps reopen and the same leaf becomes visible. The conspicuous V3 levitation is corrected in actual rendered media.",
+    "The entire literal conceptual brief is now pictured: recognizable leaf with veins; packing with near-face occlusion and closing flaps; connected movement from cultivated field to home; received carton on threshold; produce reveal and final CTA. This earns10 for fidelity to the supplied fictional conceptual source. It does not claim fidelity to a real brand or real product surface.",
+    "The inherited reference mechanism is visible: one persistent subject moves through distinct connected stages, camera reveals context and follows its progress, and destination actions follow arrival. Reference fidelity remains9 because this is a simplified illustrated adaptation rather than the full spatial richness and production-stage density of the approved reference.",
+    "At360x640, the leaf anatomy, carton-flap states, descent, threshold contact, door state and final leaf reveal all read. This final action is now visually one received-delivery group, overcoming V3 ambiguity. Every essential short Persian heading and burned caption remains readable and separated from the artwork; no heading/subtitle intersection, essential crop or offscreen focal action is observed. Readability10 covers this exact simple15s portrait composition, not arbitrary future scripts.",
+    "Final framing is balanced: the roof, open doorway, produce carton, threshold, CTA and subtitle stay inside the frame, with a clean stable ending. The composition and causal animation are strong9s rather than10s: the conceptual world remains deliberately simple, the travel uses stylized self-propulsion, and the scene-heading structure retains an editorial regularity. These limits are reflected in the scores rather than hidden by the target.",
+    "Concept specificity9: the leaf/packing/farm/home mechanism belongs to fresh-produce delivery, but the conceptual illustration is reusable across that family rather than a bespoke recognizable Sabzineh brand world. No exact logo was supplied, so only the user-supplied fictional brand name is set as text.",
+    "Product authenticity10 and material restraint10 apply to the supplied abstract scope: no fabricated third-party logo, product UI, metric, proof, price or additional capability is introduced. Flat cream/olive/terracotta surfaces, modest neutral contact shadows and restrained ink preserve a coherent illustrative system with no neon, glow, glass or decorative orbit fallback.",
+    "The integer scores average exactly9.5 without rounding. This approval covers the exact local V4 visual and test-caption layout only. The candidate is a technical silent visual acceptance film. No listening, production-provider evaluation or assessment of other format/language/duration combinations was performed."
+  ],
+  "improvements": [],
+  "scoreAverage": 9.5,
+  "targetScore": 9.5,
+  "targetMet": true,
+  "approvalScope": "Exact local V5 MP4, proven byte-identical to approved V4, and visible Persian short test-caption layout only. Source role-assignment check does not certify a future long-CTA production output. No production approval or audio listening.",
+  "candidateMedia": {
+    "video": ".promptible/quality-95/candidate-v5/video.mp4",
+    "sha256": "a60a3f5aa869e7595d25a195bb3aab92797097212fbcb3dc51b7b1043084d9fc",
+    "contactSheet": ".promptible/quality-95/candidate-v5/contact.png",
+    "contactSheetSha256": "09a7f130aa14748c466524d24e15dabefbef65b9393aa24b93eca3ef20d658f8",
+    "probe": ".promptible/quality-95/candidate-v5/probe.json",
+    "probeSha256": "034333111e40f84e36e72b25bd229c6d2a407aa1e650f52ff31b990e0b1a17c0",
+    "durationSeconds": 15,
+    "dimensions": [
+      1080,
+      1920
+    ]
+  },
+  "renderBrief": {
+    "path": ".promptible/quality-95/v5/.promptible/render-brief.json",
+    "sha256AtReview": "fae8c2c7e6c1050ebb5a99cdbc24bd7f9abbf09ad56357899d1661c4a967939e"
+  },
+  "referenceMedia": {
+    "video": "/Users/amirhossein/.codex/skills/motion-graphics/assets/references/openmontage-claude-pipeline.mp4",
+    "sha256": "3af51afa723465e1a074cacdb6a1a21fcce8d35d769d0d70ddb5e4d102f60a3b"
+  },
+  "freshReviewEvidence": [
+    ".promptible/quality-95/reviews/v4-halfsecond.jpg",
+    ".promptible/quality-95/reviews/v4-arrival.jpg",
+    ".promptible/quality-95/reviews/v4-0.5.png",
+    ".promptible/quality-95/reviews/v4-3.5.png",
+    ".promptible/quality-95/reviews/v4-5.2.png",
+    ".promptible/quality-95/reviews/v4-8.png",
+    ".promptible/quality-95/reviews/v4-10.5.png",
+    ".promptible/quality-95/reviews/v4-11.7.png",
+    ".promptible/quality-95/reviews/v4-12.5.png",
+    ".promptible/quality-95/reviews/v4-13.5.png",
+    ".promptible/quality-95/reviews/v4-14.5.png"
+  ],
+  "reviewMethod": "Exact-byte V4/V5 identity verification of MP4, contact sheet and probe; prior fresh V4 full-film, phone-size and4fps arrival decoding remains applicable to the identical media. New semantic palette assignment source and scoped final-copy sizing reviewed; local24-permutation role check passed. No new production or audio claim.",
+  "humanListeningPerformed": false,
+  "sourceChecks": {
+    "palettePermutationCount": 24,
+    "rolesConsistent": true,
+    "mediaIdenticalTo": "candidate-v4",
+    "productionReviewed": false
+  }
+}

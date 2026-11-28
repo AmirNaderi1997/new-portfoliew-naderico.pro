@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "sections": {
+    "audio": {
+      "passed": true,
+      "skipped": true,
+      "note": "silent video",
+      "attempts": 0,
+      "checks": []
+    },
+    "file": {
+      "passed": true,
+      "attempts": 1,
+      "checks": [
+        {
+          "name": "video_codec",
+          "passed": true,
+          "value": "h264/yuv420p",
+          "limit": "h264/yuv420p"
+        },
+        {
+          "name": "audio_codec",
+          "passed": true,
+          "value": "aac/48000/2ch",
+          "limit": "aac/48000/2ch"
+        },
+        {
+          "name": "dimensions",
+          "passed": true,
+          "value": "1080x1920",
+          "limit": "1080x1920"
+        },
+        {
+          "name": "fps",
+          "passed": true,
+          "value": 30.0,
+          "limit": "30"
+        },
+        {
+          "name": "faststart",
+          "passed": true,
+          "value": true,
+          "limit": "moov before mdat"
+        },
+        {
+          "name": "size_mb",
+          "passed": true,
+          "value": 3.6,
+          "limit": "< 30"
+        },
+        {
+          "name": "av_length_diff_s",
+          "passed": true,
+          "value": 0.0,
+          "limit": "<= 0.2"
+        },
+        {
+          "name": "duration_s",
+          "passed": true,
+          "value": 20.0,
+          "limit": "20 ± 0.2"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "critic": "independent",
+  "referenceId": "openmontage-hook",
+  "verdict": "pass",
+  "scores": {
+    "research_fidelity": 9,
+    "reference_fidelity": 9,
+    "concept_specificity": 9,
+    "product_authenticity": 9,
+    "mobile_readability": 9,
+    "composition": 9,
+    "motion_causality": 9,
+    "material_restraint": 9
+  },
+  "hardFailures": [],
+  "notes": [
+    "This is a fresh review of the exact public-generated production MP4, not an application of the local V5 score. The macro task opening, context reveal, continuing source travel, visible strip fusion into unified lanes, consequential checks and final grouped plan remain coherent in this actual production film.",
+    "At 360x640 the scene headings and burned English captions are readable. Captions sit beneath the heading baseline on a dark backing and remain separated from the task artwork. The longer first two-line heading and two-line CTA both clear their subtitle boxes. No caption/heading intersection, caption clipping or task/copy collision is observed.",
+    "Fresh boundary strips at 3.8/3.9/4.05s, 7.55/7.65/7.8s and 11.3/11.4/11.55s show the outgoing heading fading, the incoming heading appearing and the subtitle changing in the same stable lower band. No overlapping old/new heading text or duplicated subtitle is visible. The rendered captions match the corresponding supplied SRT strings at inspected times.",
+    "The active lane/check fits inside safe frame margins, including the closer first fusion. The resolved final plan, grouping bracket, checks and CTA are fully visible and balanced. The last subtitle is absent by the clean 14s final frame, leaving the editor hold readable.",
+    "The flat cream, ink and coral-orange palette is restrained. The task-to-daily-plan metaphor is grounded in the supplied brief, and the film introduces no invented application controls, metrics, proof or product feature claims. The unified lane is a visibly different result from its separate source strips.",
+    "The exact production visual earns 9.0 with all eight categories scoring 9; no rounding or old-score substitution is involved. No visual hard failure was found.",
+    "Audio limitation: the available tools do not provide a way for this critic to hear the audio. I inspected the supplied transcript, SRT, probe and status.json; they show a stereo AAC speech track and passing automated audio checks, including CER 0, no clipping and -14 LUFS. Those are machine evidence, not a listening judgment. Pronunciation, vocal naturalness, audible artifacts and perceived audiovisual sync were not independently heard and remain unverified by this critic.",
+    "Browser refresh/persistence and the exactly-one-POST evidence were supplied by the parent agent and were not independently reviewed here. This approval covers the exact production visual and visible caption layout, with the stated audio-listening limitation."
+  ],
+  "improvements": [],
+  "reviewMethod": "Fresh actual production MP4 decoding every 0.5 seconds across 0.0-14.5s; supplied contact/probe, SRT, transcript and status; isolated 360x640 phone frames at 0.5s, 2s, 4.5s, 5.25s, 6.5s, 7.65s, 8.5s, 11.5s, 12.5s and 14s; fresh boundary strips at 3.8/3.9/4.05s, 7.55/7.65/7.8s and 11.3/11.4/11.55s. Compared with the actual approved reference MP4/contact inspected earlier in this same independent review. Fresh scores for this exact production candidate.",
+  "candidateMedia": {
+    "video": "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/live/video.mp4",
+    "sha256": "baeb5ecc4bd0a2feb44d8cb022818dac09ccef4bbaeb66206ab50ae289016e98",
+    "contactSheet": "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/live/contact.png",
+    "contactSheetSha256": "32bdbb74e703e5b4f3b4a4753e760ed3d7bf695c7a099b9e865458617112091e",
+    "probe": "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/live/probe.json",
+    "subtitles": "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/live/subtitles.en.srt",
+    "transcript": "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/live/transcript.txt",
+    "status": "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/live/status.json",
+    "dimensions": [
+      1080,
+      1920
+    ],
+    "durationSeconds": 15
+  },
+  "renderBrief": {
+    "path": "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine-production/.promptible/render-brief.json",
+    "sha256AtReview": "620882ef2dac30f0751b6a54f5d7ee02bb9b1ae57beeca833e20c368766e7ce1"
+  },
+  "referenceMedia": {
+    "video": "/Users/amirhossein/.codex/skills/motion-graphics/assets/references/openmontage-hook.mp4",
+    "sha256": "cd6f13666c7a812aa1114f004afc7131c5054a2f418d544d5f60a3788756418b",
+    "contactSheet": "/Users/amirhossein/.codex/skills/motion-graphics/assets/references/openmontage-hook-contact-sheet.jpg"
+  },
+  "freshReviewEvidence": [
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-halfsecond.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-caption-transitions.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-0.5.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-2.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-4.5.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-5.25.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-6.5.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-7.65.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-8.5.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-11.5.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-12.5.png",
+    "/Users/amirhossein/.codex/worktrees/motion-style-engine/portfolew/.promptible/quality-nine/review-live-14.png"
+  ],
+  "scoreAverage": 9.0,
+  "targetScore": 9,
+  "targetMet": true,
+  "approvalScope": "exact production MP4 visual and visible burned-caption layout; audio was not heard",
+  "humanListeningPerformed": false
+}

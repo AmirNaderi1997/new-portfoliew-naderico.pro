@@ -1,0 +1,161 @@
+import type { Localized } from '../content/types';
+
+/**
+ * Chrome strings — labels that belong to the interface rather than to the resume.
+ * Resume content lives in src/content; nothing here duplicates it.
+ */
+export const ui = {
+  skipToContent: { en: 'Skip to content', fa: 'پرش به محتوا' },
+  switchLanguage: { en: 'Change language', fa: 'تغییر زبان' },
+  switchTheme: { en: 'Change theme', fa: 'تغییر پوسته' },
+  themeDark: { en: 'Dark', fa: 'تاریک' },
+  themeLight: { en: 'Light', fa: 'روشن' },
+
+  // Navigation
+  navHome: { en: 'Home', fa: 'خانه' },
+  navProjects: { en: 'Projects', fa: 'پروژه‌ها' },
+  navSkills: { en: 'Skills', fa: 'مهارت‌ها' },
+  navResume: { en: 'Resume', fa: 'رزومه' },
+  navPlayground: { en: 'Playground', fa: 'آزمایشگاه' },
+  comingSoon: { en: 'Soon', fa: 'به‌زودی' },
+  mainNavigation: { en: 'Main navigation', fa: 'ناوبری اصلی' },
+
+  // Home
+  heroViewProjects: { en: 'View projects', fa: 'دیدن پروژه‌ها' },
+  heroViewResume: { en: 'Read the resume', fa: 'خواندن رزومه' },
+  heroGithub: { en: 'GitHub', fa: 'گیت‌هاب' },
+  location: { en: 'Location', fa: 'موقعیت مکانی' },
+  skillAreas: { en: 'Skill areas', fa: 'حوزه‌های مهارتی' },
+  heroSystemsTitle: { en: 'Product stack', fa: 'پشته محصول' },
+  heroArchitectureLabel: {
+    en: 'A typical product stack: FastAPI for APIs, Celery for background jobs, and PostgreSQL for data.',
+    fa: 'نمونه‌ای از پشته یک محصول: FastAPI برای API، ‏Celery برای پردازش پس‌زمینه و PostgreSQL برای داده.',
+  },
+  heroArchitectureSummary: { en: 'API · jobs · data', fa: 'API · پردازش · داده' },
+  heroLayerApi: { en: 'API layer', fa: 'لایه API' },
+  heroLayerJobs: { en: 'Background jobs', fa: 'پردازش پس‌زمینه' },
+  heroLayerData: { en: 'Data layer', fa: 'لایه داده' },
+  featuredHeading: { en: 'Featured work', fa: 'کارهای منتخب' },
+  featuredNote: {
+    en: 'Five projects that show the range: AI pipelines, sandboxed code execution, retrieval, and the Linux operations under all of it.',
+    fa: 'پنج پروژه که گستره کار را نشان می‌دهد: پایپ‌لاین هوش مصنوعی، اجرای کد در سندباکس، بازیابی اطلاعات و عملیات لینوکسی زیر همه آن‌ها.',
+  },
+  skillsOverviewHeading: { en: 'Skills', fa: 'مهارت‌ها' },
+  allProjectsLink: { en: 'All projects', fa: 'همه پروژه‌ها' },
+  allSkillsLink: { en: 'All skills', fa: 'همه مهارت‌ها' },
+  contactHeading: { en: 'Contact', fa: 'تماس' },
+  contactNote: {
+    en: 'Open to remote backend and AI engineering work. The fastest way to reach me is email.',
+    fa: 'آماده همکاری دورکاری در حوزه بک‌اند و هوش مصنوعی. سریع‌ترین راه ارتباط، ایمیل است.',
+  },
+
+  // Projects
+  projectsHeading: { en: 'Projects', fa: 'پروژه‌ها' },
+  projectsIntro: {
+    en: 'Everything on the resume, public and private. Filter by category or technology, or search by name.',
+    fa: 'همه آنچه در رزومه آمده است، عمومی و خصوصی. با دسته‌بندی یا فناوری فیلتر کنید، یا نام را جستجو کنید.',
+  },
+  searchLabel: { en: 'Search projects', fa: 'جستجوی پروژه‌ها' },
+  searchPlaceholder: {
+    en: 'Search by name or technology…',
+    fa: 'جستجو بر اساس نام یا فناوری…',
+  },
+  filterCategory: { en: 'Category', fa: 'دسته‌بندی' },
+  filterTech: { en: 'Technology', fa: 'فناوری' },
+  filterAll: { en: 'All', fa: 'همه' },
+  clearFilters: { en: 'Clear filters', fa: 'پاک کردن فیلترها' },
+  resultCount: { en: 'projects', fa: 'پروژه' },
+  noResults: {
+    en: 'No project matches these filters.',
+    fa: 'هیچ پروژه‌ای با این فیلترها مطابقت ندارد.',
+  },
+
+  // Project cards and detail
+  privateSource: { en: 'Private, demo on request', fa: 'خصوصی، دمو در صورت درخواست' },
+  inProgressSource: { en: 'In progress', fa: 'در حال توسعه' },
+  viewSource: { en: 'View source', fa: 'مشاهده کد منبع' },
+  openRepo: { en: 'Open repository', fa: 'باز کردن مخزن' },
+  featured: { en: 'Featured', fa: 'منتخب' },
+  forkNote: { en: 'Fork, studied', fa: 'فورک، مطالعه‌شده' },
+  stackHeading: { en: 'Stack', fa: 'فناوری‌ها' },
+  highlightsHeading: { en: 'What it does', fa: 'چه می‌کند' },
+  backToProjects: { en: 'Back to projects', fa: 'بازگشت به پروژه‌ها' },
+  readMore: { en: 'Details', fa: 'جزئیات' },
+
+  // Skills
+  skillsHeading: { en: 'Skills', fa: 'مهارت‌ها' },
+  skillsIntro: {
+    en: 'The Technical Skills table from the resume, grouped as the resume groups it.',
+    fa: 'جدول مهارت‌های فنی رزومه، با همان گروه‌بندی رزومه.',
+  },
+  skillCount: { en: 'tools', fa: 'ابزار' },
+
+  // Resume
+  resumeHeading: { en: 'Resume', fa: 'رزومه' },
+  downloadPdf: { en: 'Download PDF', fa: 'دریافت PDF' },
+  printHint: {
+    en: 'Opens your browser’s print dialog — choose "Save as PDF".',
+    fa: 'پنجره چاپ مرورگر باز می‌شود — گزینه «ذخیره به‌صورت PDF» را انتخاب کنید.',
+  },
+
+  // Playground
+  playgroundHeading: { en: 'Playground', fa: 'آزمایشگاه' },
+  playgroundIntro: {
+    en: 'Small, fun, interactive projects that run entirely in your browser.',
+    fa: 'پروژه‌های کوچک، سرگرم‌کننده و تعاملی که کاملاً در مرورگر شما اجرا می‌شوند.',
+  },
+  backToPlayground: { en: 'Back to playground', fa: 'بازگشت به آزمایشگاه' },
+
+  // Footer and errors
+  footerBuiltWith: {
+    en: 'Built with React, TypeScript and Tailwind. Source on GitHub.',
+    fa: 'ساخته‌شده با React، TypeScript و Tailwind. کد منبع در گیت‌هاب.',
+  },
+  notFoundTitle: { en: 'Page not found', fa: 'صفحه پیدا نشد' },
+  notFoundBody: {
+    en: 'That URL does not exist on this site.',
+    fa: 'این نشانی در سایت وجود ندارد.',
+  },
+  backHome: { en: 'Back home', fa: 'بازگشت به خانه' },
+} satisfies Record<string, Localized>;
+
+/** Per-page SEO copy. Kept beside the UI strings so a new page cannot forget it. */
+export const seo = {
+  homeTitle: { en: '', fa: '' },
+  homeDescription: {
+    en: 'Amirhossein Naderi — Python Backend & AI Engineer. FastAPI, LLM applications and Linux infrastructure: AI video rendering, sandboxed app generation, RAG platforms.',
+    fa: 'امیرحسین نادری — مهندس بک‌اند پایتون و هوش مصنوعی. FastAPI، اپلیکیشن‌های مبتنی بر LLM و زیرساخت لینوکس: رندر ویدیوی هوشمند، تولید اپلیکیشن در سندباکس و پلتفرم‌های RAG.',
+  },
+  projectsTitle: { en: 'Projects', fa: 'پروژه‌ها' },
+  projectsDescription: {
+    en: 'Every project from the resume: AI pipelines, backend platforms, Linux and networking tooling, and front-end apps. Filter by category, technology or name.',
+    fa: 'همه پروژه‌های رزومه: پایپ‌لاین‌های هوش مصنوعی، پلتفرم‌های بک‌اند، ابزارهای لینوکس و شبکه و اپلیکیشن‌های فرانت‌اند. با دسته، فناوری یا نام فیلتر کنید.',
+  },
+  skillsTitle: { en: 'Skills', fa: 'مهارت‌ها' },
+  skillsDescription: {
+    en: 'Technical skills grouped by area: Python and TypeScript, FastAPI, async jobs, PostgreSQL and pgvector, LLM and speech providers, DevOps and networking.',
+    fa: 'مهارت‌های فنی به‌تفکیک حوزه: Python و TypeScript، FastAPI، پردازش پس‌زمینه، PostgreSQL و pgvector، سرویس‌های LLM و گفتار، دواپس و شبکه.',
+  },
+  resumeTitle: { en: 'Resume', fa: 'رزومه' },
+  resumeDescription: {
+    en: 'The full resume of Amirhossein Naderi, Python Backend & AI Engineer, in English and Persian, printable to PDF.',
+    fa: 'رزومه کامل امیرحسین نادری، مهندس بک‌اند پایتون و هوش مصنوعی، به انگلیسی و فارسی، با قابلیت چاپ در PDF.',
+  },
+  playgroundTitle: { en: 'Playground', fa: 'آزمایشگاه' },
+  playgroundDescription: {
+    en: 'Ten interactive browser experiments: a Persian Wordle, terminal portfolio, GitHub stats, object detection, audio visualizer, generative art, 3D globe, Snake, typing race and crypto ticker.',
+    fa: 'ده آزمایش تعاملی مرورگری: واژل فارسی، ترمینال نمونه‌کار، آمار گیت‌هاب، تشخیص اشیا، تجسم صدا، هنر مولد، کره سه‌بعدی، مار، مسابقه تایپ و تیکر رمزارز.',
+  },
+  notFoundTitle: { en: 'Page not found', fa: 'صفحه پیدا نشد' },
+} satisfies Record<string, Localized>;
+
+export const categoryLabel = {
+  flagship: { en: 'Flagship', fa: 'شاخص' },
+  'in-progress': { en: 'In progress', fa: 'در حال توسعه' },
+  backend: { en: 'Backend & full-stack', fa: 'بک‌اند و فول‌استک' },
+  infrastructure: { en: 'Linux & networking', fa: 'لینوکس و شبکه' },
+  'ai-apps': { en: 'AI apps', fa: 'اپلیکیشن‌های هوش مصنوعی' },
+  web: { en: 'Web & front-end', fa: 'وب و فرانت‌اند' },
+  blockchain: { en: 'Blockchain', fa: 'بلاکچین' },
+  playground: { en: 'Playground', fa: 'آزمایشگاه' },
+} satisfies Record<string, Localized>;

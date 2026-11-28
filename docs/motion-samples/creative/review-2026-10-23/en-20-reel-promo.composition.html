@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang='en' dir='ltr'>
+<head>
+<title>naderico.pro - From idea to product</title>
+<style>
+:root{--bg:#0d0b14;--fg:#f5efe6;--accent:#ff4d2e;--ink2:#9b94b5}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif}
+#root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}
+.layer{position:absolute;inset:0}
+.scene{position:absolute;inset:0}
+.canvas{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
+.safe{position:absolute;left:64px;right:64px;top:250px;bottom:340px;display:flex;flex-direction:column;justify-content:center}
+.glow{position:absolute;width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,46,.36) 0%,rgba(255,77,46,0) 62%)}
+.ghost{position:absolute;left:-40px;top:560px;font:400 760px/0.8 'Bebas Neue',sans-serif;color:#f5efe6;opacity:.1;white-space:nowrap}
+.rule{height:6px;background:var(--accent);transform-origin:left center}
+.hook{font:400 190px/0.9 'Bebas Neue',sans-serif;text-transform:uppercase;margin:0}
+.hook span{display:block}
+.label{font:600 34px/1 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-bottom:36px}
+.big{font:400 200px/0.9 'Bebas Neue',sans-serif;margin:0;text-transform:uppercase}
+.body{font:500 54px/1.25 'Inter',sans-serif;max-width:900px;margin:36px 0 0}
+.accent{color:var(--accent)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.tile{height:240px;border:4px solid var(--fg);border-radius:28px;display:flex;align-items:center;justify-content:center;font:700 56px/1 'Space Grotesk',sans-serif}
+.tile.hot{background:var(--accent);border-color:var(--accent);color:#fff}
+.cta{display:inline-block;margin-top:40px;padding:34px 64px;border-radius:999px;background:var(--accent);color:#fff;font:700 64px/1 'Space Grotesk',sans-serif}
+.block{position:absolute;inset:0;background:var(--accent)}
+.blockText{font:400 260px/0.9 'Bebas Neue',sans-serif;color:var(--bg);text-transform:uppercase;margin:0}
+</style>
+</head>
+<body>
+<div id='root' data-composition-id='main' data-start="0" data-width="1080" data-height="1920" data-duration="20" data-fps="30">
+<div id="transition-flash-s5" style="position:absolute;top:0;bottom:0;left:0;width:5%;background:var(--accent,#fff);opacity:0;pointer-events:none;z-index:9999"></div>
+
+  <section class='clip scene' id='s1' data-start="0" data-duration="3.2">
+    <div class='canvas'>
+      <div class='glow' id='gl1' style='left:-300px;top:-200px'></div>
+      <div class='ghost' id='g1'>IDEA</div>
+      <div class='safe'>
+        <div class='label' id='s1-label'>naderico.pro</div>
+        <h1 class='hook'><span id='s1-a'>Idea.</span><span id='s1-b' class='accent'>Now a product.</span></h1>
+        <div class='rule' id='s1-rule' style='width:520px;margin-top:48px'></div>
+      </div>
+    </div>
+  </section>
+
+  <section class='clip scene' id='s2' data-start="2.6" data-duration="3.4">
+    <div class='canvas' style="opacity:0">
+      <div class='glow' id='gl2' style='left:-100px;top:700px'></div>
+      <div class='ghost' id='g2'>GAP</div>
+      <div class='safe'>
+        <div class='label' id='s2-label'>The gap</div>
+        <h2 class='big' id='s2-a'>Ideas are cheap.</h2>
+        <h2 class='big accent' id='s2-b'>Products are not.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class='clip scene' id='s3' data-start="5.4" data-duration="3.2">
+    <div class='canvas' style="opacity:0">
+      <div class='glow' id='gl3' style='left:300px;top:-300px'></div>
+      <div class='ghost' id='g3'>BUILD</div>
+      <div class='safe'>
+        <div class='label' id='s3-label'>What we do</div>
+        <h2 class='big' id='s3-a'>We design</h2>
+        <h2 class='big accent' id='s3-b'>and build it.</h2>
+        <div class='rule' id='s3-rule' style='width:400px;margin-top:48px'></div>
+      </div>
+    </div>
+  </section>
+
+  <section class='clip scene' id='s4' data-start="8" data-duration="3.4">
+    <div class='canvas' style="opacity:0">
+      <div class='glow' id='gl4' style='left:-400px;top:500px'></div>
+      <div class='ghost' id='g4'>AI</div>
+      <div class='safe'>
+        <div class='label' id='s4-label'>Web design + AI</div>
+        <p class='big' id='s4-a'>Built for</p>
+        <p class='big accent' id='s4-b'>Tehran's pace.</p>
+        <p class='body' id='s4-body'>Web design and AI, delivered as one studio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class='clip scene' id='s5' data-start="10.8" data-duration="3.6">
+    <div class='canvas' style="opacity:0">
+      <div class='glow' id='gl5' style='left:100px;top:800px'></div>
+      <div class='ghost' id='g5'>SHIP</div>
+      <div class='safe'>
+        <div class='label' id='s5-label'>The result</div>
+        <h2 class='big' id='s5-a'>Your idea,</h2>
+        <h2 class='big accent' id='s5-b'>shipped.</h2>
+        <div class='tiles'>
+          <div class='tile' id='t1'>Design</div>
+          <div class='tile hot' id='t2'>Build</div>
+          <div class='tile hot' id='t3'>AI</div>
+          <div class='tile' id='t4'>Launch</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class='clip scene' id='s6' data-start="13.8" data-duration="4">
+    <div class='canvas' style="opacity:0">
+      <div class='block' id='s6-block'></div>
+      <div class='ghost' id='g6' style='color:#0d0b14;opacity:.14'>GO</div>
+      <div class='safe'>
+        <div class='label' id='s6-label' style='color:var(--bg)'>Next step</div>
+        <p class='blockText' id='s6-a'>Start</p>
+        <p class='blockText' id='s6-b'>with us.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class='clip scene' id='s7' data-start="17.2" data-duration="2.8">
+    <div class='canvas' style="opacity:0">
+      <div class='glow' id='gl7' style='left:-200px;top:300px'></div>
+      <div class='ghost' id='g7'>PRO</div>
+      <div class='safe'>
+        <div class='label' id='s7-label'>Visit</div>
+        <h1 class='hook' id='s7-h' style='font-size:165px'><span class='accent'>naderico.pro</span></h1>
+        <div><span class='cta' id='s7-cta'>Start a project</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+/* ambient background per scene: drifting ghost + breathing glow */
+const ambient = [['1',0,2.5],['2',2.6,2.7],['3',5.4,2.5],['4',8.0,2.7],['5',10.8,2.9],['6',13.8,3.3],['7',17.2,2.7]];
+ambient.forEach(function (a) {
+  tl.fromTo('#g' + a[0], { x: 0 }, { x: -220, duration: a[2], ease: 'none' }, a[1]);
+  if (a[0] !== '6') {
+    tl.fromTo('#gl' + a[0], { scale: 0.85, x: 0 }, { scale: 1.2, x: 160, duration: a[2], ease: 'sine.inOut' }, a[1]);
+  }
+});
+/* scene 1: slam */
+tl.from('#s1-label', { opacity: 0, xPercent: -15, duration: 0.6, ease: 'power2.out' }, 0.15);
+tl.from('#s1-a', { xPercent: -110, opacity: 0, duration: 0.5, ease: 'expo.out' }, 0.25);
+tl.from('#s1-b', { scale: 1.9, opacity: 0, duration: 0.45, ease: 'back.out(2)' }, 0.6);
+tl.from('#s1-rule', { scaleX: 0, duration: 0.7, ease: 'power4.out' }, 1.0);
+/* scene 2: contrast */
+tl.from('#s2-label', { opacity: 0, y: 24, duration: 0.4, ease: 'power2.out' }, 2.2000);
+tl.from('#s2-a', { xPercent: -30, opacity: 0, duration: 0.5, ease: 'circ.out' }, 2.1000);
+tl.from('#s2-b', { xPercent: 30, opacity: 0, duration: 0.55, ease: 'power4.out' }, 2.0500);
+/* scene 3: build */
+tl.from('#s3-label', { opacity: 0, y: 24, duration: 0.4, ease: 'power2.out' }, 5.0000);
+tl.from('#s3-a', { yPercent: 100, opacity: 0, duration: 0.5, ease: 'power4.out' }, 4.9000);
+tl.from('#s3-b', { yPercent: 100, opacity: 0, duration: 0.5, ease: 'power3.out' }, 4.9000);
+tl.from('#s3-rule', { scaleX: 0, duration: 0.6, ease: 'expo.out' }, 6.3);
+/* scene 4: benefit */
+tl.from('#s4-label', { opacity: 0, y: 24, duration: 0.4, ease: 'power2.out' }, 7.6000);
+tl.from('#s4-a', { xPercent: 25, opacity: 0, duration: 0.5, ease: 'circ.out' }, 7.5000);
+tl.from('#s4-b', { xPercent: -25, opacity: 0, duration: 0.6, ease: 'power3.out' }, 7.4000);
+tl.from('#s4-body', { opacity: 0, y: 30, duration: 0.6, ease: 'sine.out' }, 9.0);
+/* scene 5: tiles assemble */
+tl.from('#s5-a', { yPercent: 60, opacity: 0, duration: 0.5, ease: 'power4.out' }, 10.3000);
+tl.from('#s5-b', { scale: 1.4, opacity: 0, duration: 0.5, ease: 'back.out(1.7)' }, 10.3000);
+tl.from('.tile', { scale: 0.6, opacity: 0, duration: 0.45, ease: 'back.out(2)', stagger: 0.1 }, 11.5);
+/* scene 6: colour block statement */
+tl.from('#s6-label', { opacity: 0, y: 20, duration: 0.4, ease: 'power2.out' }, 13.4000);
+tl.from('#s6-a', { xPercent: -40, opacity: 0, duration: 0.5, ease: 'expo.out' }, 13.3000);
+tl.from('#s6-b', { xPercent: 40, opacity: 0, duration: 0.5, ease: 'expo.out' }, 13.3000);
+/* scene 7: brand + CTA hold */
+tl.from('#s7-label', { opacity: 0, y: 24, duration: 0.4, ease: 'power2.out' }, 16.8000);
+tl.from('#s7-h', { scale: 0.85, opacity: 0, duration: 0.6, ease: 'power4.out' }, 16.6000);
+tl.from('#s7-cta', { scale: 0.4, opacity: 0, duration: 0.6, ease: 'back.out(2.4)' }, 18.1);
+tl.to('#s7-cta', { scale: 1.06, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 2 }, 18.8);
+tl.set('#s2 .canvas',{opacity:1},2.6000);
+tl.fromTo('#s2 .canvas',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:0.6,ease:'power3.out'},2.6000);
+tl.to('#s2 .canvas',{xPercent:-100,duration:0.6,ease:'power3.inOut'},5.4000);
+tl.set('#s3 .canvas',{opacity:1},5.4000);
+tl.fromTo('#s3 .canvas',{xPercent:100},{xPercent:0,duration:0.6,ease:'power3.inOut'},5.4000);
+tl.set('#s4 .canvas',{opacity:1},8.0000);
+tl.fromTo('#s4 .canvas',{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)',duration:0.6,ease:'power2.inOut'},8.0000);
+tl.to('#s4 .canvas',{scale:1.12,duration:0.6,ease:'power3.inOut'},10.8000);
+tl.set('#s5 .canvas',{opacity:1},10.8000);
+tl.fromTo('#s5 .canvas',{scale:0.86,clipPath:'inset(0 100% 0 0)'},{scale:1,clipPath:'inset(0 0% 0 0)',duration:0.6,ease:'power3.out'},10.8000);
+tl.set('#s6 .canvas',{opacity:1},13.8000);
+tl.fromTo('#s6 .canvas',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:0.6,ease:'power3.out'},13.8000);
+tl.fromTo('#transition-flash-s5',{xPercent:0,opacity:0.8},{xPercent:2000,opacity:0,duration:0.6,ease:'power3.out'},13.8000);
+tl.to('#s6 .canvas',{filter:'blur(12px)',duration:0.6,ease:'power3.in'},17.2000);
+tl.fromTo('#s7 .canvas',{filter:'blur(12px)',opacity:0},{filter:'blur(0px)',opacity:1,duration:0.6,ease:'power3.out'},17.2000);
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

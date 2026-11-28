@@ -1,0 +1,61 @@
+{
+  "source": "Local revision of the saved English composition; illustrative product UI, no provider call",
+  "paid_render": false,
+  "sarovi_credits": 0,
+  "checks": {
+    "hyperframes_lint_errors": [],
+    "hyperframes_browser_errors": [],
+    "renderer_file_gate": "passed",
+    "duration_s": 20.0,
+    "video_codec": "h264",
+    "width": 1080,
+    "height": 1920,
+    "frame_rate": "30/1",
+    "audio_codec": "aac",
+    "audio_is_silence": true,
+    "faststart": true,
+    "size_bytes": 1045478
+  },
+  "review": {
+    "frames_per_boundary": [0.1, 0.25, 0.4],
+    "scores": [
+      {
+        "boundary_s": 2.6,
+        "prior": 3,
+        "new": 7,
+        "finding": "No joined headline; incoming brief legible by +0.25, outgoing idea ring remains."
+      },
+      {
+        "boundary_s": 5.4,
+        "prior": 6,
+        "new": 7,
+        "finding": "Push brings in the wireframe by +0.10 and its headline is clear by +0.25."
+      },
+      {
+        "boundary_s": 8.0,
+        "prior": 6,
+        "new": 7,
+        "finding": "Iris changes the wireframe into a designed interface; headline clears by +0.40."
+      },
+      {
+        "boundary_s": 10.8,
+        "prior": 6,
+        "new": 7,
+        "finding": "Wipe reveals desktop and mobile product views; early browser overlap is visible."
+      },
+      {
+        "boundary_s": 13.8,
+        "prior": 5,
+        "new": 7,
+        "finding": "Orange result scene covers the product view; headline clears by +0.25."
+      },
+      {
+        "boundary_s": 17.2,
+        "prior": 5,
+        "new": 6,
+        "finding": "Final wipe reveals the CTA by +0.25; the old product card is briefly clipped at the seam."
+      }
+    ],
+    "verdict": "Visual review improved; the first headline collision is removed and the idea-to-product progression is explicit. The illustrative UI is not a screenshot of a shipped product. This local artifact is not approval of the Persian narration or brand quote."
+  }
+}

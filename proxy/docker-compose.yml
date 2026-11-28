@@ -1,0 +1,71 @@
+name: portfolew-playground
+
+services:
+  art-proxy:
+    build:
+      context: .
+      # Some VPS providers expose DNS through a host-only resolver. This is
+      # used only while installing image dependencies; runtime stays private.
+      network: host
+    image: art-proxy:studio-20261128
+    restart: unless-stopped
+    # uvicorn is PID 1; tini reaps Chrome helpers orphaned by a killed render.
+    init: true
+    env_file:
+      - .env
+    environment:
+      # Instaloader creates requests.Session copies; requests reads this for each one.
+      # AI provider clients explicitly disable inherited proxies.
+      HTTPS_PROXY: ${DL_PROXY_URL:-}
+      HTTP_PROXY: ${DL_PROXY_URL:-}
+      NO_PROXY: api.jarvis.you,api.arvancloudai.ir,127.0.0.1,localhost
+    # Bound to loopback only. Nginx on the same VPS is the only public entry point.
+    ports:
+      # Staged beside the existing systemd art proxy on 8787. Nginx switches
+      # /api/ to 8788 only after container acceptance.
+      - '127.0.0.1:8788:8787'
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      # Separate SQLite files for art, speech, chat and downloader, plus TTL files.
+      - art_proxy_data:/data
+      - ../content:/srv/content:ro
+      - ../src/content:/srv/src/content:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 2g
+    shm_size: 1g
+    networks:
+      - api_private
+    depends_on:
+      - sing-box
+    logging:
+      driver: json-file
+      options:
+        max-size: '5m'
+        max-file: '3'
+
+  sing-box:
+    image: ghcr.io/sagernet/sing-box@sha256:c1e01e2d32bfae60218f9678e7367ed7f54a43f581d2414d0c5a2e9eb51fa838
+    command: ['run', '-c', '/etc/sing-box/config.json']
+    restart: unless-stopped
+    read_only: true
+    volumes:
+      - ./.private/sing-box.json:/etc/sing-box/config.json:ro
+    networks:
+      - api_private
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 64m
+
+networks:
+  api_private:
+    internal: false
+
+volumes:
+  art_proxy_data:

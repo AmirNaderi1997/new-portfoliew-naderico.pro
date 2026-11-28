@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <title>Make it move</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #17211d;
+        color: #f8f2e6;
+        font-family: 'Inter', sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #17211d;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+      }
+      .canvas {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: #17211d;
+      }
+      .safe {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        top: 250px;
+        bottom: 340px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .kicker {
+        font:
+          600 34px/1.2 'Space Grotesk',
+          sans-serif;
+        color: #ebad57;
+      }
+      .hero {
+        font:
+          400 220px/1 'Bebas Neue',
+          sans-serif;
+        margin: 20px 0;
+      }
+      .small {
+        font:
+          500 58px/1.3 'Inter',
+          sans-serif;
+      }
+      .number {
+        font:
+          400 560px/1 'Bebas Neue',
+          sans-serif;
+        color: #ebad57;
+      }
+      .line {
+        height: 8px;
+        background: #ebad57;
+        transform-origin: left;
+      }
+      .light {
+        background: #f8f2e6;
+        color: #17211d;
+      }
+      .dark {
+        background: #17211d;
+        color: #f8f2e6;
+      }
+      svg {
+        width: 100%;
+        height: 360px;
+        overflow: visible;
+      }
+      path {
+        fill: none;
+        stroke: #ebad57;
+        stroke-width: 14;
+        stroke-linecap: round;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-width="1080"
+      data-height="1920"
+      data-duration="20"
+    >
+      <section class="clip scene" id="s1" data-start="0" data-duration="3.8">
+        <div class="canvas">
+          <div class="safe">
+            <span class="kicker">ONE IDEA</span>
+            <div class="number" id="n1">01</div>
+            <div class="small">Starts a motion.</div>
+          </div>
+        </div>
+      </section>
+      <section class="clip scene" id="s2" data-start="3.4" data-duration="3.6">
+        <div class="canvas light">
+          <div class="safe">
+            <span class="kicker">TWO SIDES</span>
+            <div class="hero">Think | Make</div>
+            <div class="line" id="rule2"></div>
+          </div>
+        </div>
+      </section>
+      <section class="clip scene" id="s3" data-start="6.6" data-duration="3.6">
+        <div class="canvas dark">
+          <div class="safe">
+            <span class="kicker">THE SIGNAL</span>
+            <div class="hero" id="ticker3">Moves forward</div>
+            <div class="small">Never in circles.</div>
+          </div>
+        </div>
+      </section>
+      <section class="clip scene" id="s4" data-start="9.8" data-duration="3.6">
+        <div class="canvas light">
+          <div class="safe">
+            <span class="kicker">THE TURN</span>
+            <div class="hero">See the rise</div>
+            <svg viewBox="0 0 900 360" aria-hidden="true">
+              <path id="chart" d="M20 300 L240 270 L430 210 L650 160 L870 35" />
+            </svg>
+          </div>
+        </div>
+      </section>
+      <section class="clip scene" id="s5" data-start="13" data-duration="3.8">
+        <div class="canvas dark">
+          <div class="safe">
+            <span class="kicker">BUILD MOMENTUM</span>
+            <div class="hero">Shape. Shift. Show.</div>
+          </div>
+        </div>
+      </section>
+      <section class="clip scene" id="s6" data-start="16.4" data-duration="3.6">
+        <div class="canvas light">
+          <div class="safe">
+            <span class="kicker">THE PAYOFF</span>
+            <div class="hero">Make it move</div>
+            <div class="line" id="rule6"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        '#n1',
+        { scale: 0.5, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.65, ease: 'expo.out' },
+        0.2,
+      );
+      tl.fromTo(
+        '#s2 .canvas',
+        { clipPath: 'inset(0 100% 0 0)' },
+        { clipPath: 'inset(0 0% 0 0)', duration: 0.45, ease: 'power3.inOut' },
+        3.3,
+      );
+      tl.fromTo(
+        '#rule2',
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.8, ease: 'power2.out' },
+        4.2,
+      );
+      tl.fromTo(
+        '#s2 .canvas',
+        { xPercent: 0 },
+        { xPercent: -100, duration: 0.45, ease: 'power3.in' },
+        6.45,
+      );
+      tl.fromTo(
+        '#s3 .canvas',
+        { xPercent: 100 },
+        { xPercent: 0, duration: 0.45, ease: 'power3.out' },
+        6.45,
+      );
+      tl.fromTo(
+        '#ticker3',
+        { xPercent: 15 },
+        { xPercent: -12, duration: 2.3, ease: 'none' },
+        7.1,
+      );
+      tl.fromTo(
+        '#s4 .canvas',
+        { clipPath: 'circle(0% at 50% 50%)' },
+        { clipPath: 'circle(150% at 50% 50%)', duration: 0.5, ease: 'power2.inOut' },
+        9.7,
+      );
+      tl.fromTo(
+        '#chart',
+        { opacity: 0 },
+        { opacity: 1, duration: 0.7, ease: 'sine.out' },
+        10.5,
+      );
+      tl.fromTo(
+        '#s4 .canvas',
+        { scale: 1 },
+        { scale: 1.45, duration: 0.45, ease: 'power3.in' },
+        12.9,
+      );
+      tl.fromTo(
+        '#s5 .canvas',
+        { scale: 0.7 },
+        { scale: 1, duration: 0.45, ease: 'power3.out' },
+        12.9,
+      );
+      tl.fromTo(
+        '#s6 .canvas',
+        { clipPath: 'inset(0 100% 0 0)' },
+        { clipPath: 'inset(0 0% 0 0)', duration: 0.45, ease: 'power3.inOut' },
+        16.3,
+      );
+      tl.fromTo(
+        '#rule6',
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.7, ease: 'power2.out' },
+        17.1,
+      );
+      window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>

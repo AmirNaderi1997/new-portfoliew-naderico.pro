@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "scope": "Visual acceptance for exact workflow baseline and illustrated produce-delivery candidate; not a universal subjective guarantee or listening approval",
+  "reviewedSource": {
+    "proxy/app/motion_audio.py": "9987ef9012c7a1b4ada61466343c44089e6f920db582ed51a998a6f83b491139",
+    "proxy/app/motion_soundtrack.py": "aea05d34fac3fce146d15e1c99d201696b0f393fca4f05cd890f8197ed289c54",
+    "proxy/app/motion_audio_plan.py": "9ab35722579bde8cc41f7ce3f6a0529a6941508ba29d5367af55757bed629768",
+    "proxy/app/motion_compose.py": "e8c8350238994bfd4c833caec393a9d339a4bcdac3ea562bd11a1d62e95178c9",
+    "proxy/app/motion_models.py": "0962f4bfda52b80f56e5155ca98837badf7cb2bfe027683ae56dc6c1ecb05e18",
+    "proxy/app/motion_transitions.py": "e7dbb18d515bbfbaa2e434bbb8ac82f4756814fdb94115498479652ec6934a08",
+    "proxy/app/motion_render.py": "58035e97c715a3b44be171e5ea95765650022af4b561ac635575d87a1448e6f2",
+    "proxy/app/motion_config.py": "ba2fa9f58ad8df170dadeea688dcc278ef5fca0e083972318654cebd663e5a2c",
+    "proxy/app/motion_produce.py": "c4fea4e1b824d7c9e6597011082d763ac012065f8277a89f6216506d995ccb02",
+    "proxy/app/motion_creative.py": "29c3faefd18ccafceae7838affef24f9d2d683704679ff92eb40fbd7d75e727a",
+    "proxy/app/motion_credits.py": "d8c02c9a46ecf0973ed550469aa70991cb36abddab728ed748020c2b59296a47",
+    "proxy/app/motion.py": "e818d334f0cefbed0de2c73b1c9177b44a777beb32f1edf837e365d59a2f33b8",
+    "proxy/app/motion_prompt.py": "70ded69fe972aca1eba027b5fb95b010c77e9cd0336dbc7ddd9d5bccfa6fc0e9",
+    "proxy/app/motion_translate.py": "cfb6259d865a4a12b73b89b2d70798685e1422542868d9374cb134c594d6836a",
+    "proxy/app/motion_categories.py": "e14998894c522d62f567a31f1952492946b7cde88adadc3d25dbdb16f3073f9a",
+    "proxy/app/motion_subtitles.py": "aead0513c27dedc31920245973bae1f3741601df03738e569bee8a66b556fd97",
+    "proxy/app/motion_quality.py": "528ddd7bc8144f81bbfeb26326f729402953bd16d002478c723d81fff4dfb9d9",
+    "proxy/app/motion_sanitize.py": "c94246980a2a7e30d8cc44465664041f283356eebec8f71f6514c798c90a95f1",
+    "proxy/app/motion_style.py": "0d3ed93f9eeaeb76fa3f106bd9e6a9ed8a6771bdadc3060a598179715b8f582a",
+    "proxy/app/motion_dynamic.py": "837d0cd7a865eb97050ee2bdc9331b57b38ed46bc5d6e6d3f788de1e47c688f7",
+    "proxy/app/motion_workflow.py": "69801c15e154812731858dd21ef40bd6210e7d9e2aa99a1132c19714daf65620",
+    "proxy/app/motion_text.py": "695361ca406f70df375f6537fa4e7eb418a135d655290de13473fc81b38cfae8",
+    "proxy/app/motion_director.py": "74e409b630472b7a2649cc20813befc05bfafdf3149f54bd119ebe7e8344e2e3",
+    "proxy/app/motion_assets/chrome-offline.sh": "6d75444cd2fc9bfef32974c22db513e6817d2937d03f4621c786772e5f306539",
+    "proxy/app/motion_assets/gsap.min.js": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
+    "proxy/app/motion_assets/fonts.css": "5b060b1e1c2bd8f9af99962e8883c069b09c4500e237662c6d477b7df1936a66",
+    "proxy/app/motion_assets/NOTICE.md": "98ebf71ad6473e90cdc5bad3fcc211e90ab67623caf4ade005f35f0627e1cf12",
+    "proxy/app/motion_assets/examples/reel_fa.html": "175099b9d281c7c82d2113bbade2127be8388e3188eff0892211da3a300b356a",
+    "proxy/app/motion_assets/examples/reel_20s.html": "a4285fd9f8b59e04b406427fb510db61b4e49f7021bc6478c05d42a3fd5f5e7c",
+    "proxy/app/motion_assets/fonts/LICENSE-Vazirmatn.txt": "e6f4ce7b6c830d5a25a4f8ac777c267cd7d3c180bc2a7150ca57cbb9b280c4b7",
+    "proxy/app/motion_assets/fonts/Vazirmatn-arabic.woff2": "84a382e46c30fb4f73d0e3800c16d0af15888e2731e57fa5f93e2c29a2c6a957",
+    "proxy/app/motion_assets/fonts/Vazirmatn-latin.woff2": "d29c041cd4294af893cf3c01dfab6d47202c667ab55d702f68782599918c651d",
+    "proxy/app/motion_assets/fonts/LICENSE-Inter.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+    "proxy/app/motion_assets/fonts/LICENSE-PlayfairDisplay.txt": "c052aafd2a71e90bcee6e69f475029d430a10d548c08ffcae350171f0e9668b1",
+    "proxy/app/motion_assets/fonts/SpaceGrotesk.woff2": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d",
+    "proxy/app/motion_assets/fonts/Inter.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "proxy/app/motion_assets/fonts/LICENSE-BebasNeue.txt": "66c436339f7490c1a99e4f6a7b8aef5c176676edfd071a31638e7d54c1b0aeda",
+    "proxy/app/motion_assets/fonts/BebasNeue.woff2": "a7c90c89240c134f7fdd33d40c000ec90b79d675ea53e8cc5a6d423c073de412",
+    "proxy/app/motion_assets/fonts/PlayfairDisplay.woff2": "e0c764a8e9e1cce92163c55bac4b2ad6cd4cf8c696ce2289ab5c41565e65b7e2",
+    "proxy/app/motion_assets/fonts/LICENSE-SpaceGrotesk.txt": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
+    "proxy/Dockerfile": "7972828e6c79d6420c2cb215d4801a120b3c8aa307c4fcb55786c30085e4ede0",
+    "proxy/requirements.txt": "8ecadc3a63db9aa22fae3697fc3816547ecc9490d3bc522717832c70eae74d50",
+    "proxy/app/speech.py": "9e46149886bf7893954c9285b58b4d532dabd68fb9063347d252c63fbb92190c"
+  },
+  "candidates": [
+    {
+      "family": "workflow-baseline",
+      "requiredMean": 9,
+      "video": "quality/motion/baseline-9/video.mp4",
+      "review": "quality/motion/baseline-9/critic.json",
+      "probe": "quality/motion/baseline-9/probe.json",
+      "files": {
+        "quality/motion/baseline-9/plan.json": "ea6d065ae9a17065040e5ff981f70bbd502625dc53558e8d414e62b80d9b292d",
+        "quality/motion/baseline-9/video.mp4": "baeb5ecc4bd0a2feb44d8cb022818dac09ccef4bbaeb66206ab50ae289016e98",
+        "quality/motion/baseline-9/contact.png": "32bdbb74e703e5b4f3b4a4753e760ed3d7bf695c7a099b9e865458617112091e",
+        "quality/motion/baseline-9/critic.json": "72ebd8967b12b2dfa7ae09c6ba3987a169627c26697384b2468f3354f7f2a117",
+        "quality/motion/baseline-9/probe.json": "c5cf5e9863cc4db36fe77b6b4e24290553da024506f0d388b235a03e16cb342c"
+      }
+    },
+    {
+      "family": "produce-delivery-fa",
+      "requiredMean": 9.5,
+      "video": "quality/motion/candidates/produce-v5/video.mp4",
+      "review": "quality/motion/candidates/produce-v5/critic.json",
+      "probe": "quality/motion/candidates/produce-v5/probe.json",
+      "files": {
+        "quality/motion/candidates/produce-v5/plan.json": "bebbf36b5cc233fda1e160719de3671281ce723c1abb46c0cba0e9f185d5dea3",
+        "quality/motion/candidates/produce-v5/composition.html": "c672de5daa03ba4da6c76d58358ef38e1609bda72c64da89e694e2a0349e29a6",
+        "quality/motion/candidates/produce-v5/video.mp4": "a60a3f5aa869e7595d25a195bb3aab92797097212fbcb3dc51b7b1043084d9fc",
+        "quality/motion/candidates/produce-v5/contact.png": "09a7f130aa14748c466524d24e15dabefbef65b9393aa24b93eca3ef20d658f8",
+        "quality/motion/candidates/produce-v5/critic.json": "70f5c6c8446fa0483f7ecca2b11f2aecbee00e5e60f7cfa0db204b16a8530052",
+        "quality/motion/candidates/produce-v5/probe.json": "034333111e40f84e36e72b25bd229c6d2a407aa1e650f52ff31b990e0b1a17c0"
+      }
+    }
+  ]
+}

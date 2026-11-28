@@ -1,0 +1,34 @@
+[
+  {
+    "label": "en-20-reel-promo",
+    "format": "reel",
+    "lang": "en",
+    "duration": 20,
+    "style": "auto",
+    "category": "product_promo",
+    "audio_mode": "none",
+    "prompt": "A silent 20-second Instagram Reel promo for naderico.pro, a Tehran web-design and AI studio. Show an idea becoming a clear digital product. Bold typography and visual rhythm; no invented prices, metrics, or claims. No audio."
+  },
+  {
+    "label": "fa-15-reel-voice",
+    "format": "reel",
+    "lang": "fa",
+    "duration": 15,
+    "style": "auto",
+    "category": "brand",
+    "audio_mode": "speech",
+    "subtitles": "original",
+    "prompt": "یک ریلز ۱۵ ثانیه‌ای فارسی برای نادری کو دربارهٔ تبدیل ایده به وب‌سایت. با صدای گوینده فارسی و ریتم متنوع، بدون قیمت یا ادعای ساختگی."
+  },
+  {
+    "label": "fa-10-brand-quote",
+    "format": "reel",
+    "lang": "fa",
+    "duration": 10,
+    "style": "auto",
+    "category": "brand",
+    "audio_mode": "speech",
+    "subtitles": "original",
+    "prompt": "یک ریلز ۱۰ ثانیه‌ای برای نادری کو، استودیوی طراحی وب و هوش مصنوعی در تهران. با صدای فارسی بگو: «ما ایده شما را به وب‌سایت و هوش مصنوعی تبدیل می‌کنیم»"
+  }
+]

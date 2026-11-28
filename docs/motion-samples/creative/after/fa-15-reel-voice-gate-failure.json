@@ -1,0 +1,112 @@
+{
+  "label": "fa-15-reel-voice",
+  "code_commit": "f194f6f5e9cbe152a6cff9824f7cfc840c1eb4e9",
+  "status": "failed",
+  "stage": "voice",
+  "error": "quality",
+  "sarovi_credits": 38,
+  "wall_time_s": 249,
+  "quality": {
+    "passed": false,
+    "sections": {
+      "voice": {
+        "passed": false,
+        "attempts": 2,
+        "checks": [
+          {
+            "name": "transcript_cer",
+            "passed": true,
+            "value": 0.0833,
+            "limit": "< 0.15"
+          },
+          {
+            "name": "caption_fidelity",
+            "passed": false,
+            "value": 2,
+            "limit": "0 divergent lines",
+            "detail": "line 4; line 5"
+          },
+          {
+            "name": "language",
+            "passed": true,
+            "value": 1.0,
+            "limit": ">= 0.8 fa"
+          },
+          {
+            "name": "mid_speech_silence_s",
+            "passed": true,
+            "value": 0.33,
+            "limit": "<= 1.5"
+          },
+          {
+            "name": "clipping_samples",
+            "passed": true,
+            "value": 0,
+            "limit": "< 3 in flat tops at full scale",
+            "detail": "mastered mix"
+          },
+          {
+            "name": "tts_clipping",
+            "passed": false,
+            "value": 102,
+            "limit": "< 3 in flat tops in the TTS take",
+            "detail": "0.030% of samples",
+            "warning": true
+          },
+          {
+            "name": "fits_video",
+            "passed": true,
+            "value": 14.34,
+            "limit": "<= 14.7 s (+0.1 s tolerated)"
+          },
+          {
+            "name": "script_matches_screen",
+            "passed": true,
+            "value": 0,
+            "limit": "0 problems"
+          },
+          {
+            "name": "voice_sync_early_s",
+            "passed": true,
+            "value": -0.15,
+            "limit": "<= 0.2",
+            "detail": "worst start before its scene appears"
+          },
+          {
+            "name": "voice_sync_late_s",
+            "passed": true,
+            "value": -0.22,
+            "limit": "<= 0.3",
+            "detail": "worst end after the next scene starts"
+          },
+          {
+            "name": "subtitle_sync_early_s",
+            "passed": true,
+            "value": -0.15,
+            "limit": "<= 0.2",
+            "detail": "worst start before its scene appears"
+          },
+          {
+            "name": "subtitle_sync_late_s",
+            "passed": true,
+            "value": -0.22,
+            "limit": "<= 0.3",
+            "detail": "worst end after the next scene starts"
+          },
+          {
+            "name": "speech_coverage",
+            "passed": true,
+            "value": 0.665,
+            "limit": ">= 0.6"
+          },
+          {
+            "name": "quote_verbatim",
+            "passed": true,
+            "value": 0,
+            "limit": "0 missing quotes"
+          }
+        ]
+      }
+    }
+  }
+}

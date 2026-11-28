@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta name="theme-color" content="#f7f9fd" />
+
+    <title>Amirhossein Naderi — Python Backend &amp; AI Engineer</title>
+    <meta
+      name="description"
+      content="Amirhossein Naderi — Python Backend &amp; AI Engineer. FastAPI, LLM applications and Linux infrastructure: AI video rendering, sandboxed app generation, RAG platforms."
+    />
+    <meta name="author" content="Amirhossein Naderi" />
+
+    <!-- Defaults for crawlers that do not run scripts; useSeo updates these per route. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Amirhossein Naderi" />
+    <meta
+      property="og:title"
+      content="Amirhossein Naderi — Python Backend &amp; AI Engineer"
+    />
+    <meta
+      property="og:description"
+      content="FastAPI, LLM applications and Linux infrastructure: AI video rendering, sandboxed app generation, RAG platforms."
+    />
+    <meta property="og:url" content="https://naderico.pro/" />
+    <meta property="og:image" content="https://naderico.pro/og.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="fa_IR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://naderico.pro/og.png" />
+    <link rel="canonical" href="https://naderico.pro/" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Amirhossein Naderi",
+        "jobTitle": "Python Backend & AI Engineer",
+        "email": "mailto:amirnaderi1997420@gmail.com",
+        "url": "https://naderico.pro/",
+        "sameAs": ["https://github.com/AmirNaderi1997"],
+        "knowsLanguage": ["fa", "en"]
+      }
+    </script>
+
+    <!--
+      Applied before first paint so a visitor who chose light mode does not see a dark
+      flash. The app's ThemeProvider is the source of truth from hydration onwards.
+    -->
+    <script>
+      try {
+        var stored = localStorage.getItem('portfolew:theme');
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.dataset.theme = stored;
+        }
+        var lang = localStorage.getItem('portfolew:language');
+        if (lang === 'fa' || lang === 'en') {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+        }
+      } catch (error) {
+        /* Private browsing: the defaults above stand. */
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

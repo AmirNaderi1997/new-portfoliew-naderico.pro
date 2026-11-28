@@ -1,0 +1,12 @@
+fastapi==0.125.0
+uvicorn[standard]==0.38.0
+httpx==0.28.1
+pydantic==2.12.5
+# Media Downloader backends. Pinned; bump deliberately. yt-dlp needs ffmpeg (for MP3 and
+# for merging video+audio) and, for YouTube, a JavaScript runtime (Deno) — both are in the
+# Docker image. See proxy/README.md.
+yt-dlp==2026.8.19
+# 4.16 fixes anonymous Instagram web metadata requests.
+instaloader==4.16
+PySocks==1.7.1
+socksio==1.0.0
