@@ -90,7 +90,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install backend test dependencies
-        run: pip install -r proxy/requirements.txt pytest
+        run: pip install -r proxy/requirements-dev.txt
       - name: Install media test tools
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Verify immutable checkpoint and reviewed release evidence

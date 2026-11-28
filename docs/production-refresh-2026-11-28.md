@@ -108,3 +108,17 @@ light and dark themes.
 The final frontend release is `web-studio-verified-20261128`. Both production health
 and provider authentication are ready. The owner explicitly selected working
 Jarvis voices after the Arvan gateway's missing speech API was confirmed.
+
+## Repository CI and source handoff
+
+The initial public repository CI run passed the lint/test/build job and all 104
+browser smoke tests across desktop and mobile. Its motion quality job is blocked
+with `Motion source changed since visual acceptance`; this gate remains enabled.
+Run: https://github.com/AmirNaderi1997/new-portfoliew-naderico.pro/actions/runs/46140043013.
+The CI backend install now uses the pinned development requirements, including
+pytest-asyncio, so future validation has the required async test runner.
+
+After publication, `/opt/portfolew-online/project` tracks the new public repository
+and its committed source. The original online development checkout, with its old
+private repository history and preserved edits, is retained separately as
+`/opt/portfolew-online/development-source-20261128`.
