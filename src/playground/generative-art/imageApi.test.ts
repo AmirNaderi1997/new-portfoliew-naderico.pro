@@ -27,6 +27,30 @@ describe('requestImage', () => {
     await expect(requestImage('', 'storm')).rejects.toBeInstanceOf(ImageApiError);
   });
 
+  test('accepts JPEG and WebP, since models do not always honour a PNG request', async () => {
+    for (const type of ['image/jpeg', 'image/webp']) {
+      const fetchImpl = vi
+        .fn()
+        .mockResolvedValue(new Response('img', { headers: { 'Content-Type': type } }));
+      const result = await requestImage('https://art.example.com', 'storm', {
+        fetchImpl,
+      });
+      expect(result.size).toBe(3);
+    }
+  });
+
+  test('carries the proxy reason code when the image budget is used up', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ detail: 'budget', code: 'image_quota' }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    await expect(
+      requestImage('https://art.example.com', 'storm', { fetchImpl }),
+    ).rejects.toMatchObject({ status: 503, code: 'image_quota' });
+  });
+
   test('rejects a successful response with no image', async () => {
     const fetchImpl = vi.fn().mockResolvedValue(
       new Response('not an image', {

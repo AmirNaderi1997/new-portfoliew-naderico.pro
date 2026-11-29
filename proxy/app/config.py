@@ -24,6 +24,22 @@ def _int(name: str, default: int) -> int:
     return int(raw) if raw else default
 
 
+def _secret(name: str) -> str:
+    """Read NAME, or the file named by NAME_FILE (a read-only secret mount)."""
+    value = os.getenv(name, "").strip()
+    path = os.getenv(name + "_FILE", "").strip()
+    if not value and path:
+        try:
+            with open(path, encoding="utf-8") as handle:
+                value = handle.read().strip()
+        except OSError:
+            value = ""
+    # Arvan's panel shows keys as "apikey <uuid>"; the gateway accepts the bare uuid as a Bearer token.
+    if value.lower().startswith("apikey "):
+        value = value[7:].strip()
+    return value
+
+
 def _bool(name: str, default: bool) -> bool:
     raw = os.getenv(name, "").strip().lower()
     if not raw:
@@ -33,19 +49,19 @@ def _bool(name: str, default: bool) -> bool:
 
 @dataclass(frozen=True)
 class Settings:
-    # Jarvis powers AI; Arvan can be selected for voice synthesis after gateway setup.
+    # Jarvis powers AI and voice synthesis. Arvan powers speech-to-text (its gateway
+    # exposes no text-to-speech endpoint); Jarvis STT stays as the last fallback.
     speech_provider: str = "jarvis"
+    stt_provider: str = "arvan"
     arvan_api_key: str = ""
-    arvan_base_url: str = ""
+    arvan_base_url: str = "https://api.arvancloudai.ir/v1"
+    arvan_stt_model: str = "Whisper-1"
+    arvan_stt_fallback_model: str = "GPT-4o-Transcribe"
     arvan_tts_model: str = ""
     arvan_voice_map: dict[str, str] = field(default_factory=dict)
-    # Sarovi handles speech and motion tasks; Jarvis authors motion HTML.
+    # Sarovi is kept only for the optional, key-gated motion music client.
     sarovi_api_key: str = ""
     sarovi_base_url: str = "https://api.sarovi.ir/v1"
-    sarovi_tts_model: str = "google/gemini-3.8-flash-lite-tts"
-    sarovi_stt_model: str = "openai/whisper-large-v3"
-    sarovi_tts_instructions: str = ""
-    sarovi_image_model: str = "google/gemini-2.5-flash-image"
     jarvis_art_model: str = "GPT_6_LUNA"
     jarvis_art_fallback_model: str = "GEMINI_3_8_FLASH"
     upstream_timeout_seconds: float = 45.0
@@ -101,17 +117,17 @@ class Settings:
         origins = os.getenv("ART_ALLOWED_ORIGINS", "").strip()
         return cls(
             speech_provider=os.getenv("SPEECH_PROVIDER", "jarvis").strip().lower(),
-            arvan_api_key=os.getenv("ARVAN_API_KEY", "").strip(),
-            arvan_base_url=os.getenv("ARVAN_BASE_URL", "").strip().rstrip("/"),
+            stt_provider=os.getenv("STT_PROVIDER", "arvan").strip().lower(),
+            arvan_api_key=_secret("ARVAN_API_KEY"),
+            arvan_base_url=os.getenv("ARVAN_BASE_URL", "").strip().rstrip("/")
+            or "https://api.arvancloudai.ir/v1",
+            arvan_stt_model=os.getenv("ARVAN_STT_MODEL", "").strip() or "Whisper-1",
+            arvan_stt_fallback_model=os.getenv("ARVAN_STT_FALLBACK_MODEL", "GPT-4o-Transcribe").strip(),
             arvan_tts_model=os.getenv("ARVAN_TTS_MODEL", "").strip(),
             arvan_voice_map={name: os.getenv("ARVAN_VOICE_" + name.upper(), "").strip()
                              for name in ("Sulafat", "Vindemiatrix", "Charon", "Orus", "Achernar", "Rasalgethi")},
             sarovi_api_key=os.getenv("SAROVI_API_KEY", "").strip(),
             sarovi_base_url=os.getenv("SAROVI_BASE_URL", "").strip().rstrip("/") or "https://api.sarovi.ir/v1",
-            sarovi_tts_model=os.getenv("SAROVI_TTS_MODEL", "").strip() or "google/gemini-3.8-flash-lite-tts",
-            sarovi_stt_model=os.getenv("SAROVI_STT_MODEL", "").strip() or "openai/whisper-large-v3",
-            sarovi_tts_instructions=os.getenv("SAROVI_TTS_INSTRUCTIONS", "").strip(),
-            sarovi_image_model=os.getenv("SAROVI_IMAGE_MODEL", "").strip() or "google/gemini-2.5-flash-image",
             jarvis_art_model=os.getenv("JARVIS_ART_MODEL", "").strip() or "GPT_6_LUNA",
             jarvis_art_fallback_model=os.getenv("JARVIS_ART_FALLBACK_MODEL", "GEMINI_3_8_FLASH").strip(),
             upstream_timeout_seconds=float(os.getenv("ART_UPSTREAM_TIMEOUT", "45") or 45),

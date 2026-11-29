@@ -557,7 +557,7 @@ export const playgroundProjects: readonly Project[] = [
       en: 'A bilingual assistant grounded in this portfolio and resume, with sources for portfolio answers.',
       fa: 'دستیار دوزبانه با پاسخ‌های مستند به محتوای این نمونه‌کار و رزومه.',
     },
-    tech: ['React', 'FastAPI', 'Sarovi', 'SQLite'],
+    tech: ['React', 'FastAPI', 'Jarvis API', 'SQLite'],
   },
   {
     slug: 'vazhle',
@@ -647,7 +647,7 @@ export const playgroundProjects: readonly Project[] = [
       en: 'Describe the image you want in English or Persian. A server-side image model generates a scene from your prompt; preview it and download the PNG. The API key stays on the server.',
       fa: 'تصویر دلخواه را به فارسی یا انگلیسی توصیف کنید. مدل ساخت تصویر در سرور از متن شما صحنه می‌سازد؛ آن را ببینید و فایل PNG را دانلود کنید. کلید API در سرور می‌ماند.',
     },
-    tech: ['React', 'TypeScript', 'FastAPI', 'Sarovi'],
+    tech: ['React', 'TypeScript', 'FastAPI', 'Jarvis API'],
   },
   {
     slug: 'tech-globe',

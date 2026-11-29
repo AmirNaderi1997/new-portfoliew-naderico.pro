@@ -31,7 +31,7 @@ from .motion_subtitles import speech_span
 from .upstream import UpstreamError
 from .motion_credits import check_budget
 from .sarovi import SaroviMusicClient
-from .speech import SaroviSpeechClient, SynthesizeRequest, TranscribeRequest, UpstreamHTTPError
+from .speech import JarvisSpeechClient, SynthesizeRequest, TranscribeRequest, UpstreamHTTPError
 
 log = logging.getLogger("art-proxy.motion")
 
@@ -385,7 +385,7 @@ MAX_RETRY_AFTER_S = 30.0
 class AudioStudio:
     """Voice, song and transcription calls, each counted by the quota hook first."""
 
-    def __init__(self, speech: SaroviSpeechClient, music: MusicCatalog | None, quota: QuotaHook | None = None,
+    def __init__(self, speech: JarvisSpeechClient, music: MusicCatalog | None, quota: QuotaHook | None = None,
                  *, retry_delays: tuple[float, ...] | None = None,
                  music_client: SaroviMusicClient | None = None) -> None:
         self._speech = speech

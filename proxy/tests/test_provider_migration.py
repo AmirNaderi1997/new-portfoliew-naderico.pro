@@ -51,7 +51,7 @@ async def test_arvan_synthesis_and_jarvis_transcription_are_separate():
         assert request.headers["content-type"].startswith("multipart/form-data")
         return httpx.Response(200, json={"text": "hello"})
     settings = Settings(jarvis_api_key="jarvis-test", jarvis_base_url="https://jarvis.example/v1",
-        speech_provider="arvan", arvan_api_key="arvan-test", arvan_base_url="https://voice.arvan.example/v1",
+        speech_provider="arvan", stt_provider="jarvis", arvan_api_key="arvan-test", arvan_base_url="https://voice.arvan.example/v1",
         arvan_tts_model="voice-model", arvan_voice_map={"Sulafat": "female-fa"})
     client = RoutedSpeechClient(settings, transport=httpx.MockTransport(upstream))
     assert (await client.synthesize(SynthesizeRequest(text="سلام", voice="Sulafat")))["mediaType"] == "audio/mpeg"

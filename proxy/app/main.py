@@ -17,7 +17,7 @@ from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
-from .readiness import AI_PATHS, ProviderReadiness
+from .readiness import AI_PATHS, FallbackReadiness, ProviderReadiness
 from .config import Settings
 from .chat import ChatStore, JarvisChatClient, create_chat_router
 from .director import DirectorError, SYSTEM_PROMPT, build_user_input, parse_art_params
@@ -26,7 +26,7 @@ from .downloader.config import DownloaderSettings
 from .downloader.db import DownloaderStore
 from .downloader.router import create_downloader_router
 from .downloader.worker import DownloadManager
-from .jarvis import FallbackImageClient, ImageClient, JarvisImageClient, JarvisTextClient, TextClient
+from .jarvis import FallbackImageClient, ImageClient, ImageQuotaExhausted, JarvisImageClient, image_media_type, JarvisTextClient, TextClient
 from .limits import LimitExceeded, SqliteRateLimiter
 from .motion import MotionManager, MotionStore, create_motion_router
 from .motion_audio import AudioStudio, MusicCatalog
@@ -46,6 +46,7 @@ log = logging.getLogger("art-proxy")
 
 GENERIC_UNAVAILABLE = "The art generator is unavailable right now. Try again later."
 GENERIC_IMAGE_UNAVAILABLE = "Image generation is unavailable right now. Try again later."
+IMAGE_QUOTA_EXHAUSTED = "Image generation has used its current budget. Please try again later."
 MAX_TOKENS = 900
 
 
@@ -69,8 +70,11 @@ def create_app(
         proxy=settings.jarvis_proxy_url, transport=transport,
     )
     image_readiness = readiness
-    speech_readiness = (ProviderReadiness(settings.arvan_api_key, settings.arvan_base_url, transport=transport)
-                        if settings.speech_provider == "arvan" else readiness)
+    arvan_readiness = ProviderReadiness(settings.arvan_api_key, settings.arvan_base_url, transport=transport)
+    speech_readiness = arvan_readiness if settings.speech_provider == "arvan" else readiness
+    # Transcription is ready when Arvan or the Jarvis fallback authenticates.
+    stt_readiness = (FallbackReadiness(arvan_readiness, readiness)
+                     if settings.stt_provider == "arvan" and settings.arvan_api_key else readiness)
 
     class ProviderUnavailable(Exception):
         def __init__(self, code: str) -> None:
@@ -79,6 +83,7 @@ def create_app(
     async def provider_guard(request: Request) -> None:
         if request.method == "POST" and request.url.path in AI_PATHS:
             probe = (speech_readiness if request.url.path == "/speech/synthesize" else
+                     stt_readiness if request.url.path == "/speech/transcribe" else
                      image_readiness if request.url.path == "/image" else readiness)
             if error := await probe.check():
                 raise ProviderUnavailable(error)
@@ -116,10 +121,14 @@ def create_app(
         error = await readiness.check()
         image_error = await image_readiness.check()
         speech_error = await speech_readiness.check()
-        return JSONResponse(status_code=503 if error or image_error or speech_error else 200, headers={"Cache-Control": "no-store"},
-                            content={"status": "degraded" if error or image_error or speech_error else "ready", "provider": error or "authenticated",
+        stt_error = await stt_readiness.check()
+        degraded = error or image_error or speech_error or stt_error
+        return JSONResponse(status_code=503 if degraded else 200, headers={"Cache-Control": "no-store"},
+                            content={"status": "degraded" if degraded else "ready", "provider": error or "authenticated",
                                      "image_provider": "jarvis", "image_auth": image_error or "authenticated",
-                                     "speech_provider": settings.speech_provider, "speech_auth": speech_error or "authenticated"})
+                                     "speech_provider": settings.speech_provider, "speech_auth": speech_error or "authenticated",
+                                     "stt_provider": settings.stt_provider if settings.arvan_api_key else "jarvis",
+                                     "stt_auth": stt_error or "authenticated"})
 
     app.add_middleware(
         CORSMiddleware,
@@ -352,6 +361,9 @@ def create_app(
 
         try:
             image = await route_image_generator.generate(prompt)
+        except ImageQuotaExhausted:
+            return JSONResponse(status_code=503, headers={"Retry-After": "3600"},
+                                content={"detail": IMAGE_QUOTA_EXHAUSTED, "code": "image_quota"})
         except UpstreamError:
             return JSONResponse(status_code=503, content={"detail": GENERIC_IMAGE_UNAVAILABLE})
         except Exception:  # noqa: BLE001 - never leak provider details
@@ -360,12 +372,14 @@ def create_app(
 
         return Response(
             content=image,
-            media_type="image/png",
+            media_type=image_media_type(image) or "image/png",
             headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
         )
 
     async def speech_request(request: Request, operation_name: str, operation):
-        if not settings.jarvis_api_key or (operation_name == "synthesize" and settings.speech_provider == "arvan" and not settings.arvan_api_key):
+        configured = (speech_client.stt_configured if operation_name == "transcribe" else
+                      bool(settings.jarvis_api_key) and not (settings.speech_provider == "arvan" and not settings.arvan_api_key))
+        if not configured:
             return JSONResponse(status_code=503, content={"detail": "Speech service is not configured."})
         try:
             speech_limiters[operation_name].check_and_record(

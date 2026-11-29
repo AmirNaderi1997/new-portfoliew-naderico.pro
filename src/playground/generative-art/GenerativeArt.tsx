@@ -20,8 +20,14 @@ const EXAMPLES = {
   ],
 };
 
-type GeneratedImage = { url: string; prompt: string };
-type ErrorKind = 'unconfigured' | 'rate_limited' | 'unavailable';
+type GeneratedImage = { url: string; prompt: string; extension: string };
+type ErrorKind = 'unconfigured' | 'rate_limited' | 'quota' | 'unavailable';
+
+const EXTENSIONS: Record<string, string> = {
+  'image/png': 'png',
+  'image/jpeg': 'jpg',
+  'image/webp': 'webp',
+};
 
 const ERRORS: Record<ErrorKind, { en: string; fa: string }> = {
   unconfigured: {
@@ -31,6 +37,10 @@ const ERRORS: Record<ErrorKind, { en: string; fa: string }> = {
   rate_limited: {
     en: 'The image limit has been reached. Please try again later.',
     fa: 'سقف تولید تصویر پر شده است. لطفاً بعداً دوباره تلاش کنید.',
+  },
+  quota: {
+    en: 'Image generation has used its current budget. Please try again later.',
+    fa: 'بودجه فعلی تولید تصویر تمام شده است. لطفاً بعداً دوباره تلاش کنید.',
   },
   unavailable: {
     en: 'The image could not be generated. Please try again.',
@@ -127,7 +137,11 @@ function ImageStudio() {
     try {
       const blob = await requestImage(IMAGE_API_URL, text, { signal: controller.signal });
       if (controller.signal.aborted) return;
-      setImage({ url: URL.createObjectURL(blob), prompt: text });
+      setImage({
+        url: URL.createObjectURL(blob),
+        prompt: text,
+        extension: EXTENSIONS[blob.type] ?? 'png',
+      });
       setLastPrompt(text);
     } catch (cause) {
       if (controller.signal.aborted) return;
@@ -136,7 +150,9 @@ function ImageStudio() {
           ? 'unconfigured'
           : cause instanceof ImageApiError && cause.status === 429
             ? 'rate_limited'
-            : 'unavailable',
+            : cause instanceof ImageApiError && cause.code === 'image_quota'
+              ? 'quota'
+              : 'unavailable',
       );
     } finally {
       if (abortRef.current === controller) {
@@ -209,10 +225,13 @@ function ImageStudio() {
           {image && !loading && (
             <a
               href={image.url}
-              download="generated-image.png"
+              download={`generated-image.${image.extension}`}
               className="rounded-lg border border-border-strong bg-surface px-4 py-2 text-sm font-semibold hover:bg-surface-hover"
             >
-              {t('Download PNG', 'دانلود PNG')}
+              {t(
+                `Download ${image.extension.toUpperCase()}`,
+                `دانلود ${image.extension.toUpperCase()}`,
+              )}
             </a>
           )}
         </div>

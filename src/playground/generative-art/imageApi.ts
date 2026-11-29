@@ -4,14 +4,19 @@ export const IMAGE_API_URL = ART_API_URL;
 
 const TIMEOUT_MS = 200_000;
 const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
+/** Raster formats the proxy may return; models do not always honour a PNG request. */
+const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
 export class ImageApiError extends Error {
   readonly status: number | null;
+  /** Machine-readable reason from the proxy, e.g. `image_quota`. */
+  readonly code: string | null;
 
-  constructor(message: string, status: number | null = null) {
+  constructor(message: string, status: number | null = null, code: string | null = null) {
     super(message);
     this.name = 'ImageApiError';
     this.status = status;
+    this.code = code;
   }
 }
 
@@ -38,12 +43,21 @@ export async function requestImage(
       signal: controller.signal,
     });
     if (!response.ok) {
+      let code: string | null = null;
+      try {
+        const body = (await response.json()) as { code?: unknown };
+        code = typeof body.code === 'string' ? body.code : null;
+      } catch {
+        // Not JSON: keep the status alone.
+      }
       throw new ImageApiError(
         `image proxy responded ${response.status}`,
         response.status,
+        code,
       );
     }
-    if (!response.headers.get('content-type')?.startsWith('image/png')) {
+    const contentType = response.headers.get('content-type')?.split(';')[0]?.trim() ?? '';
+    if (!IMAGE_TYPES.includes(contentType)) {
       throw new ImageApiError('image proxy returned an unexpected format');
     }
     const image = await response.blob();

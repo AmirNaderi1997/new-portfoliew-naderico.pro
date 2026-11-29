@@ -7,6 +7,8 @@ import { ui } from '../i18n/ui';
 import { useLanguage } from '../i18n/useLanguage';
 import { LanguageSwitch } from './LanguageSwitch';
 import { ThemeToggle } from './ThemeToggle';
+import { Cursor } from '../system/Cursor';
+import { SmoothScroll } from '../system/SmoothScroll';
 
 const navItemClass = ({ isActive }: { isActive: boolean }): string =>
   [
@@ -28,6 +30,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
   return (
     <div className="flex min-h-screen flex-col text-start">
+      <div className="ambient" aria-hidden="true" data-print="hide">
+        <span className="ambient__blob ambient__blob--signal" />
+        <span className="ambient__blob ambient__blob--ice" />
+        <span className="ambient__blob ambient__blob--heat" />
+      </div>
+      <div className="grain" aria-hidden="true" data-print="hide" />
+      <SmoothScroll />
+      <Cursor />
       <a
         href="#main"
         data-print="hide"
@@ -36,10 +46,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
         {t(ui.skipToContent)}
       </a>
 
-      <header
-        data-print="hide"
-        className="site-header sticky top-0 z-40 border-b border-border-subtle"
-      >
+      <header data-print="hide" className="site-header sticky top-0 z-40">
         <div className="site-header__inner mx-auto flex w-full flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
           <Link
             to={ROUTES.home}
@@ -94,18 +101,21 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
       <main
         id="main"
-        className="mx-auto w-full max-w-6xl grow px-4 py-8 sm:px-6 sm:py-12"
+        className="site-main relative z-10 mx-auto w-full max-w-6xl grow px-4 py-8 sm:px-6 sm:py-12"
       >
         {children}
       </main>
 
       <footer
         data-print="hide"
-        className="mt-12 border-t border-border-subtle py-8 text-sm text-fg-muted"
+        className="site-footer relative z-10 mt-12 border-t border-border-subtle py-8 text-sm text-fg-muted"
       >
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
           <p>
             © {new Date().getFullYear()} {t(profile.name)}
+          </p>
+          <p className="telemetry" aria-hidden="true">
+            <span className="pulse" /> naderico.pro · v2026.11
           </p>
           <p>{t(ui.footerBuiltWith)}</p>
         </div>

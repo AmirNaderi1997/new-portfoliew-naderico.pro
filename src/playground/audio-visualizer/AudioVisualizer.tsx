@@ -98,7 +98,7 @@ export default function AudioVisualizer() {
         voice: selectedVoice,
       });
       if (!result.audioBase64 || !result.mediaType)
-        throw new Error('Sarovi returned no audio');
+        throw new Error('The voice service returned no audio');
       const binary = atob(result.audioBase64);
       const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
       if (playbackUrlRef.current) URL.revokeObjectURL(playbackUrlRef.current);
@@ -288,8 +288,8 @@ export default function AudioVisualizer() {
     <div className="flex flex-col items-center gap-4">
       <p className="text-sm text-fg-muted">
         {language === 'fa'
-          ? 'میکروفون فقط با فشردن دکمه فعال می‌شود. برای تبدیل گفتار به متن، صدا به Sarovi فرستاده می‌شود.'
-          : 'Microphone access starts only after you press the button. Speech transcription sends audio to Sarovi.'}
+          ? 'میکروفون فقط با فشردن دکمه فعال می‌شود. برای تبدیل گفتار به متن، صدا به سرویس هوش مصنوعی ابر آروان فرستاده می‌شود.'
+          : 'Microphone access starts only after you press the button. Speech transcription sends audio to ArvanCloud AI.'}
       </p>
       {!active && (
         <div className="flex flex-wrap justify-center gap-3">

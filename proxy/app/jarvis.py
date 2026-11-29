@@ -22,6 +22,21 @@ log = logging.getLogger("art-proxy.jarvis")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
+def image_media_type(data: bytes) -> str | None:
+    """The media type of PNG, JPEG or WebP bytes, from their signature; None otherwise."""
+    if data.startswith(PNG_SIGNATURE):
+        return "image/png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+class ImageQuotaExhausted(UpstreamError):
+    """The provider answered 402: this key has no image budget left right now."""
+
+
 class ImageClient(Protocol):
     async def generate(self, prompt: str, *, size: str = "1536x1024") -> bytes: ...
 
@@ -75,7 +90,10 @@ class JarvisImageClient:
             raise UpstreamError("image upstream unreachable") from exc
 
         if response.status_code != 200:
-            log.warning("jarvis image returned HTTP %s (%s)", response.status_code, _error_code(response))
+            code = _error_code(response)
+            log.warning("jarvis image model=%s returned HTTP %s (%s)", self._model, response.status_code, code)
+            if response.status_code == 402:
+                raise ImageQuotaExhausted(f"image upstream {self._model} has no budget")
             raise UpstreamError(f"image upstream HTTP {response.status_code}")
 
         try:
@@ -83,28 +101,35 @@ class JarvisImageClient:
             if not isinstance(encoded, str) or len(encoded) > self.MAX_IMAGE_BYTES * 4 // 3 + 4:
                 raise ValueError("image data missing or too large")
             image = base64.b64decode(encoded, validate=True)
-            # The site only accepts PNG; a model that answers in another format is a failure.
-            if not image.startswith(PNG_SIGNATURE) or len(image) > self.MAX_IMAGE_BYTES:
-                raise ValueError("invalid PNG image")
+            # Models may ignore output_format (GPT Image 2.5 now answers JPEG): accept any
+            # real raster image the browser can show, and reject everything else.
+            if image_media_type(image) is None or len(image) > self.MAX_IMAGE_BYTES:
+                raise ValueError("not a PNG, JPEG or WebP image")
             return image
         except (ValueError, TypeError, KeyError, IndexError, binascii.Error) as exc:
+            log.warning("jarvis image model=%s returned unusable data: %s", self._model, exc)
             raise UpstreamError("image upstream returned invalid data") from exc
 
 
 class FallbackImageClient:
-    """Try each configured image client in order and return the first PNG."""
+    """Try each configured image client in order and return the first valid image."""
 
     def __init__(self, clients: list[ImageClient]) -> None:
         self._clients = clients
 
     async def generate(self, prompt: str, *, size: str = "1536x1024") -> bytes:
-        last: UpstreamError = UpstreamError("no image provider is configured")
+        errors: list[UpstreamError] = []
         for client in self._clients:
             try:
                 return await client.generate(prompt) if size == "1536x1024" else await client.generate(prompt, size=size)
             except UpstreamError as exc:
-                last = exc
-        raise last
+                errors.append(exc)
+        if not errors:
+            raise UpstreamError("no image provider is configured")
+        # Only call it a budget problem when every model refused for budget.
+        if all(isinstance(exc, ImageQuotaExhausted) for exc in errors):
+            raise errors[-1]
+        raise next(exc for exc in errors if not isinstance(exc, ImageQuotaExhausted))
 
 
 class NoCreditsError(UpstreamError):

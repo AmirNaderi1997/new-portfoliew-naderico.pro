@@ -7,7 +7,7 @@ services:
       # Some VPS providers expose DNS through a host-only resolver. This is
       # used only while installing image dependencies; runtime stays private.
       network: host
-    image: art-proxy:studio-20261128
+    image: art-proxy:studio-20261130
     restart: unless-stopped
     # uvicorn is PID 1; tini reaps Chrome helpers orphaned by a killed render.
     init: true
@@ -19,6 +19,10 @@ services:
       HTTPS_PROXY: ${DL_PROXY_URL:-}
       HTTP_PROXY: ${DL_PROXY_URL:-}
       NO_PROXY: api.jarvis.you,api.arvancloudai.ir,127.0.0.1,localhost
+      # Arvan speech-to-text key, mounted read-only from the VPS private directory.
+      ARVAN_API_KEY_FILE: /run/secrets/arvan_api_key
+    secrets:
+      - arvan_api_key
     # Bound to loopback only. Nginx on the same VPS is the only public entry point.
     ports:
       # Staged beside the existing systemd art proxy on 8787. Nginx switches
@@ -69,3 +73,6 @@ networks:
 
 volumes:
   art_proxy_data:
+secrets:
+  arvan_api_key:
+    file: /opt/portfolew-online/private/arvan-api-key

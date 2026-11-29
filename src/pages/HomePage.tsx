@@ -1,8 +1,9 @@
-import { SystemSculpture } from '../components/SystemSculpture';
 import { Link } from 'react-router-dom';
+import { ArrowUpRight, GitBranch, Mail, MessageSquareText, Sparkles } from 'lucide-react';
 
 import { featuredProjects } from '../content/projects';
 import { profile, pitch } from '../content/profile';
+import { bentoHeading, bentoNote, heroCopy, stackLine } from '../content/highlights';
 import { ProjectGrid } from '../components/ProjectGrid';
 import { Section } from '../components/Section';
 import { SkillGroups } from '../components/SkillGroups';
@@ -10,6 +11,10 @@ import { ROUTES } from '../routes';
 import { seo, ui } from '../i18n/ui';
 import { useLanguage } from '../i18n/useLanguage';
 import { useSeo } from '../seo/useSeo';
+import { Bento } from '../system/Bento';
+import { HeroVisual } from '../system/HeroVisual';
+import { Reveal } from '../system/Reveal';
+import { WordReveal } from '../system/WordReveal';
 
 export const HomePage = () => {
   const { t } = useLanguage();
@@ -21,119 +26,63 @@ export const HomePage = () => {
 
   return (
     <>
-      <section className="studio-hero">
-        <div className="studio-hero__copy">
-          <p className="studio-intro">
-            {t(profile.name)} <span> / </span> {t(profile.title)}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero__copy">
+          <p className="telemetry hero__status">
+            <span className="pulse" aria-hidden="true" />
+            {t(heroCopy.status)} · {t(profile.availability)} · {t(profile.location)}
           </p>
-          <h1>
-            {t({
-              en: 'Ideas, engineered into real products.',
-              fa: 'از یک ایده، تا محصولی واقعی.',
-            })}
-          </h1>
-          <p className="studio-pitch">{t(pitch)}</p>
-          <div className="studio-actions">
-            <Link to={ROUTES.projects} className="studio-button studio-button--primary">
+          <p className="hero__intro">
+            {t(profile.name)} <span aria-hidden="true">/</span> {t(profile.title)}
+          </p>
+          <div id="hero-title">
+            <WordReveal text={t(heroCopy.headline)} className="hero__title" />
+          </div>
+          <p className="hero__pitch">{t(pitch)}</p>
+          <div className="hero__actions">
+            <Link to={ROUTES.projects} className="btn btn--primary magnetic">
               {t(ui.heroViewProjects)}
-              <span aria-hidden="true">↗</span>
+              <ArrowUpRight aria-hidden="true" size={18} className="flip-rtl" />
             </Link>
-            <Link
-              to={ROUTES.playground}
-              className="studio-button studio-button--secondary"
-            >
-              {t({ en: 'Explore the playground', fa: 'کشف آزمایشگاه' })}
-              <span aria-hidden="true">✦</span>
+            <Link to={ROUTES.playground} className="btn btn--ghost">
+              {t(heroCopy.explore)}
+              <Sparkles aria-hidden="true" size={16} />
             </Link>
-          </div>
-          <div className="studio-availability">
-            <span aria-hidden="true" />
-            {t(profile.availability)}
-            <span className="studio-location">{t(profile.location)}</span>
           </div>
         </div>
-        <div className="studio-hero__visual">
-          <div className="studio-visual-caption">
-            {t({
-              en: 'Thoughtful systems. Tangible outcomes.',
-              fa: 'سیستم‌های سنجیده. نتیجه‌های واقعی.',
-            })}
-          </div>
-          <SystemSculpture />
-          <div className="studio-chip studio-chip--api">
-            <span>⌘</span>
-            <div>
-              <small>{t(ui.heroLayerApi)}</small>
-              <strong>FastAPI</strong>
-            </div>
-          </div>
-          <div className="studio-chip studio-chip--ai">
-            <span>✦</span>
-            <div>
-              <small>{t({ en: 'Intelligence, connected', fa: 'هوش یکپارچه' })}</small>
-              <strong>AI / LLM</strong>
-            </div>
-          </div>
-          <div className="studio-chip studio-chip--data">
-            <span>▤</span>
-            <div>
-              <small>{t(ui.heroLayerData)}</small>
-              <strong>PostgreSQL</strong>
-            </div>
-          </div>
-          <span className="studio-orbit studio-orbit--one" />
-          <span className="studio-orbit studio-orbit--two" />
-          <p className="studio-visual-foot">
-            {t({
-              en: 'Designed to connect. Built to work.',
-              fa: 'طراحی برای اتصال. ساختن برای عمل.',
-            })}
+        <div className="hero__visual">
+          <HeroVisual />
+          <p className="telemetry hero__caption" aria-hidden="true">
+            {t(heroCopy.coreCaption)}
           </p>
         </div>
       </section>
-      <div className="studio-stack" role="group" aria-label={t(ui.heroArchitectureLabel)}>
-        <p>
-          {t({
-            en: 'From the first API to the final experience.',
-            fa: 'از اولین API تا تجربهٔ نهایی.',
-          })}
-        </p>
-        <div>
-          <span>Python</span>
-          <span>FastAPI</span>
-          <span>React</span>
-          <span>PostgreSQL</span>
-          <span>Docker</span>
-        </div>
+
+      <div className="stack-ticker" role="group" aria-label={t(ui.heroArchitectureLabel)}>
+        <ul className="stack-ticker__track">
+          {stackLine.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <ul className="stack-ticker__track" aria-hidden="true">
+          {stackLine.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </div>
-      <section className="studio-lab">
-        <div>
-          <span className="studio-lab-icon" aria-hidden="true">
-            ✦
-          </span>
-          <h2>{t({ en: 'Less talking. More trying.', fa: 'کمتر حرف. بیشتر تجربه.' })}</h2>
-          <p>
-            {t({
-              en: 'Chat, create, download. Explore the tools I build, right here.',
-              fa: 'گفت‌وگو، ساختن، دانلود. ابزارهایی که می‌سازم را همین‌جا امتحان کنید.',
-            })}
-          </p>
-        </div>
-        <Link to={ROUTES.playground} className="studio-button studio-button--secondary">
-          {t(ui.navPlayground)}
-          <span aria-hidden="true">↗</span>
-        </Link>
-      </section>
+
+      <Section id="ship" title={t(bentoHeading)} description={t(bentoNote)}>
+        <Bento />
+      </Section>
+
       <Section
         id="featured"
         title={t(ui.featuredHeading)}
         description={t(ui.featuredNote)}
         action={
-          <Link
-            to={ROUTES.projects}
-            className="text-sm font-medium text-accent hover:text-accent-hover"
-          >
-            {t(ui.allProjectsLink)} →
+          <Link to={ROUTES.projects} className="text-link">
+            {t(ui.allProjectsLink)}
+            <ArrowUpRight aria-hidden="true" size={16} className="flip-rtl" />
           </Link>
         }
       >
@@ -144,11 +93,9 @@ export const HomePage = () => {
         id="skills"
         title={t(ui.skillsOverviewHeading)}
         action={
-          <Link
-            to={ROUTES.skills}
-            className="text-sm font-medium text-accent hover:text-accent-hover"
-          >
-            {t(ui.allSkillsLink)} →
+          <Link to={ROUTES.skills} className="text-link">
+            {t(ui.allSkillsLink)}
+            <ArrowUpRight aria-hidden="true" size={16} className="flip-rtl" />
           </Link>
         }
       >
@@ -156,29 +103,37 @@ export const HomePage = () => {
       </Section>
 
       <Section id="contact" title={t(ui.contactHeading)} description={t(ui.contactNote)}>
-        <ul className="contact-links flex flex-wrap gap-3 text-sm">
-          {profile.contacts.map((contact) => (
-            <li key={contact.kind}>
-              <a
-                href={contact.href}
-                dir="ltr"
-                className="font-medium text-accent underline decoration-dotted underline-offset-4 hover:text-accent-hover"
-                {...(contact.href.startsWith('http')
-                  ? { target: '_blank', rel: 'noreferrer noopener' }
-                  : {})}
-              >
-                {contact.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Reveal className="contact-panel glass">
+          <ul className="contact-links">
+            {profile.contacts.map((contact) => {
+              const Icon = contact.kind === 'github' ? GitBranch : Mail;
+              return (
+                <li key={contact.kind}>
+                  <a
+                    href={contact.href}
+                    dir="ltr"
+                    className="contact-link"
+                    {...(contact.href.startsWith('http')
+                      ? { target: '_blank', rel: 'noreferrer noopener' }
+                      : {})}
+                  >
+                    <Icon aria-hidden="true" size={18} />
+                    {contact.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
       </Section>
+
       <Link
         to={ROUTES.playgroundProject('ai-chatbot')}
-        className="fixed bottom-5 end-5 z-30 rounded-full bg-accent px-4 py-3 text-sm font-semibold text-accent-contrast shadow-lg"
+        className="ask-ai"
         aria-label={t({ en: 'Ask AI', fa: 'از هوش مصنوعی بپرسید' })}
       >
-        {t({ en: '✦ Ask AI', fa: '✦ از هوش مصنوعی بپرسید' })}
+        <MessageSquareText aria-hidden="true" size={18} />
+        <span>{t({ en: 'Ask AI', fa: 'از هوش مصنوعی بپرسید' })}</span>
       </Link>
     </>
   );
