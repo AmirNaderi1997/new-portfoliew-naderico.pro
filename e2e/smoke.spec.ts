@@ -161,6 +161,14 @@ test('system flow loads a live GIF, can pause, and follows the AI action on mobi
     expect(ai).not.toBeNull();
     expect(figure).not.toBeNull();
     expect(figure?.y).toBeGreaterThanOrEqual((ai?.y ?? 0) + (ai?.height ?? 0));
+  } else {
+    const figure = await page.locator('.system-flow').boundingBox();
+    const playground = await page.locator('.mosaic-playground').boundingBox();
+    expect(figure).not.toBeNull();
+    expect(playground).not.toBeNull();
+    expect((figure?.y ?? 0) + (figure?.height ?? 0)).toBeLessThanOrEqual(
+      playground?.y ?? 0,
+    );
   }
   await page.getByRole('button', { name: 'Pause animation' }).click();
   await expect(illustration).toHaveAttribute('src', /\.png$/);

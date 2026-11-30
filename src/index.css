@@ -2416,3 +2416,34 @@ html:lang(fa) .mosaic-intro h1 {
     display: none;
   }
 }
+@media (min-width: 761px) {
+  .hero-mosaic {
+    grid-template-rows: 420px minmax(180px, auto);
+  }
+  .hero-mosaic > .mosaic-playground {
+    grid-row: 2;
+    align-self: stretch;
+  }
+}
+@media (min-width: 761px) {
+  .mosaic-intro .system-flow {
+    display: flex;
+    flex-direction: column;
+    block-size: 420px;
+    min-block-size: 0;
+    margin: 0;
+  }
+  .system-flow picture {
+    flex: 1;
+    min-block-size: 0;
+  }
+  .mosaic-intro .system-flow img {
+    block-size: 100%;
+    max-block-size: none;
+    object-fit: contain;
+  }
+  .system-flow figcaption,
+  .system-flow .flow-control {
+    flex-shrink: 0;
+  }
+}
