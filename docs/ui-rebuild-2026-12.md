@@ -1,0 +1,81 @@
+# Portfolio UI rebuild — 2026-11-30
+
+## Scope and acceptance
+
+Rebuild the portfolio UI, preserve every current route, EN/FA content and API contract, verify it, deploy a frontend-only immutable release, open a PR and sync main after the merge conditions are met. The attached prompt names 26 project details and 13 demos; the actual current source has 22 portfolio projects and 12 demos (39 sitemap URLs). Preserve the actual inventory; do not invent missing entries.
+
+The chat started in the old portfolew Instagram-fix checkout. The requested repository is `AmirNaderi1997/new-portfoliew-naderico.pro`. Work is isolated in `/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild`, branch `ui-rebuild`, based on current GitHub main `e5fba73`. The original clone's pre-existing sitemap date edit and the unrelated old checkout's backend edits are preserved.
+
+Plan: current-source baseline → reference research → design → all-page implementation → functional and visual review → committed build → backup/new release/atomic switch → live checks → PR/CI/merge/local sync. Frontend and documentation only. No proxy, secrets, containers, Nginx configuration or protected motion recipe changes. If the motion gate remains inherited-red, do not bypass it or merge without owner sign-off.
+
+Acceptance: format, lint, unit tests, build; desktop/mobile Playwright and screenshot scripts; both themes and languages on all main pages; every current route traversed; 320/360px overflow; keyboard and reduced motion; same-origin API and health/ready before and after release. Compare gzip entry/CSS and aggregate assets to baseline. Roll back the symlink if live validation fails.
+
+## Tools
+
+Available native equivalents: frontend-design, modern-web-guidance (navbar/motion/css), agent-browser, visual-qa, UI/code/security/diff review skills, existing Playwright. Claude slash commands are tool-specific; equivalent installed skills are used here without installing duplicate plugins or changing the user's global MCP configuration. Context7 is not exposed in this session; verify any missing external detail against primary documentation if needed. No new runtime dependency planned. `RTK.md` and a repository AGENTS.md were not found in the checkout or its ancestors.
+
+## Baseline
+
+Initial stale checkout: lint, 195 tests and build passed. After fetching current main (two interrupted full GitHub transfers; filtered fetch succeeded), reran npm ci, lint, tests and build. Current baseline results and bundle sizes will be recorded after completion. Baseline terminal logs: `/tmp/portfolio-ui-baseline-current.log`.
+
+VPS read-only check: Nginx root is `/opt/portfolew-online/current-web`, symlink to `/opt/portfolew-online/releases/web-live-system-20261130`. Both `/api/health` and `/api/ready` pass; API container healthy. No server changes made during preflight.
+
+## Reference research
+
+Screenshots in `docs/references/` (ignored to avoid large third-party imagery in source control).
+
+- [Cara](https://cara.lekoarts.de): initially blank while scripts loaded; retry reached the real portfolio. Layered shape composition, strong sectional rhythm and simple project groups. Borrow a deliberate visual composition and generous spacing, not scroll-dependent content or decorative parallax throughout. Theme toggle available; desktop/mobile captures recorded.
+- [Chánh Đại](https://chanhdai.com): semantic structure and dense developer content are readable, but early screenshots show stylesheet delivery failure. Do not mistake that partial render for its intended visual design. Borrow clear section taxonomy, concise project disclosure and useful resume density. No star counts or testimonials are copied.
+- [Nuxt portfolio projects](https://portfolio-template.nuxt.dev/projects): desktop/mobile and both themes rendered. Restrained floating navigation, narrow readable introduction, generous space between project rows and consistent image geometry. Borrow hierarchy and readable project grouping; use original project-specific illustrations and working search/filter controls.
+
+Additional primary-source research delegated under the prompt's explicit conditional research-subagent authorization; findings pending.
+
+## Design brief: Product workshop
+
+A portfolio for an engineer who ships complete AI products. Make the actual products the visual material: editing timelines, app windows, document retrieval and connected services. One composed workshop illustration sits beside a large headline; the rest prioritizes project reading and browsing.
+
+Light: cool paper `#f7f8fc`, white surfaces, ink `#25283c`, muted slate `#5d637b`, cobalt `#4055ac`, pale lilac `#e8e5f6`, apricot `#f4d4b8`. Dark: ink `#171a29`, surfaces `#23273b`, foreground `#edf0ff`, muted `#b6bed4`, periwinkle `#b5c4ff`; illustration colors have matching dark surfaces. Retain semantic token names for every existing demo.
+
+Type: Inter for Latin body/display (the actual engineering portfolio benefits from compact, consistent forms); Vazirmatn for Persian with increased leading and no letter spacing. Display 40–76px, page title 36–60px, section 28–36px, body 16px, supporting metadata 14px. No all-caps telemetry decoration.
+
+Space: 4px base; 24px desktop columns and 16px mobile gutters; 96px desktop/64px mobile section rhythm; max content width 1200px. Distinct shapes for actions, illustration sheets and reading panels. Desktop home splits 55/45; featured projects use two columns with the lead project wider in emphasis, all indexes use consistent two/three-column grids; mobile stacks content in reading order.
+
+Home: identity, headline and two actions alongside an original product-stack composition; static technology line; selected projects; Persian/quality notes; playground invitation; skills and contact. Projects: strong title, compact filter workspace, clear results, original covers. Detail: wide visual cover beside title/status/description, then readable highlights and stack. Skills: grouped rows with clear category and tools. Resume: reading sheet with print action, full existing resume and contained table scroll. Playground: image gallery and working demos in a consistent tool frame. 404: clear recovery action.
+
+Motion: native scrolling and cursor; no autoplay marquee, grain, ambient drift or reveal that can hide content. A brief hero entrance only under no-preference; hover colors and focus states everywhere. Existing pointer-responsive lazy Three.js sculpture and CSS fallback can be reused inside the product composition, without continuous animation. The backend motion-generation pipeline is unrelated and untouched.
+
+Self-review: rejected the earlier glow/telemetry/bento treatment because it overwhelms this portfolio's practical product evidence. Use a single illustrative composition and quiet surrounding structure; avoid decorative stats, identical card shadows and repeated reveal animations.
+
+## Revised direction after owner review
+
+Owner rejected the restrained Product workshop preview and requested an integrated, colourful mosaic with charming geometric objects. Replaced the hero with a lilac introduction tile, peach sculpture tile, citron playground tile, blue chat tile and readable summary tile. Mobile brings two geometric tiles immediately after the headline/actions. Original SVG flower, orbit, modular tiles and star objects connect the brand, hero, capability notes and contact panel. Shared project covers, skill accents and page introductions carry this colour system through all routes. The full English/Persian language names remain accessible while compact visible labels free mobile header space. No deployment has occurred.
+
+## Minimal mosaic refinement
+
+Owner requested a minimal whole-site treatment with more interesting geometric backgrounds. Reading surfaces are now neutral, with lilac/sage/peach used selectively. One original SVG landscape of quarter-circle mosaic blocks, concentric arcs and a gridded quarter-disc sits behind every route; it is static, decorative, clipped to the viewport and ignores pointer events. Main panels retain readable opaque surfaces. Removed the obsolete workshop hero CSS and restored a static geometric WebGL fallback. Reduced display size, decorative objects, accent borders and navigation fills across the shared interface.
+
+Supplementary reference research completed: Brittany Chiang (selected work versus archive), Lee Robinson (short introduction with deeper reading), Josh W. Comeau (clear gallery naming), Rauno's Craft (explicit prototype/production destinations), Emil Kowalski (purposeful brief interaction feedback), Magic Portfolio (consistent case-study sequence), and the official Vazirmatn specimen/lab (script shaping and comfortable Persian leading). No third-party content or artwork imported.
+
+Final minimal-pass build: entry JavaScript 108.86 kB gzip versus baseline 159.38 kB; CSS 13.37 kB gzip versus 16.73 kB. New background is native SVG with no dependency or continuous animation. Formatting and diff whitespace checks pass. All 197 unit tests passed in the minimal pass. Current browser and main-page screenshot matrices are recorded in `/tmp/minimal-mosaic-e2e.log` and `/tmp/minimal-mosaic-screenshots.log`; completed counts to be appended after the runs. Production and GitHub publication remain pending.
+
+Completed minimal-pass validation: lint, 197 unit tests, format check, production build, and all 104 desktop/mobile browser tests passed. Persian Home at 320px has zero document overflow. Main-page screenshot coverage checks both languages, both themes and both viewport sizes, including 404. Selected reviewed captures use the `minimal-` filename prefix. The earlier two browser failures occurred while build output was being replaced during a running suite; the final unchanged build passes all 104 without modifying those tests.
+
+## Connected composition revision
+
+Owner clarified that the interface still felt disconnected. The shared shell now uses one continuous canvas: header, main and footer have aligned outer edges; hero content, geometric illustration and playground destination meet along shared grid lines. The summary and AI action are part of the main introduction rather than independent cards. Projects, skills, capability notes, contact, filters and tool frames use the same connected cell structure. Removed independent rounded panel surfaces in this revision; geometric shapes belong to the continuous background and illustration area. Pending browser review and validation of this latest revision.
+
+## Meaningful hero object
+
+Replaced the glossy torus knot at the owner's request with an original native SVG of three connected isometric layers: data, services and product. Soft lilac, sage and sand faces match the shared mosaic palette. Removed the surrounding orbit and star from this illustration, and added a localized caption. The new object is static, needs no Three.js import or WebGL fallback, and remains identical under reduced motion. The existing tech-globe demo retains its independent lazy Three.js dependency.
+
+## Animated diagram and release request
+
+Owner requested a live GIF representing data → service → product, directly below the AI link on mobile, and completion/publication of the UI. Added a reproducible SVG-to-GIF generator with sequential layer emphasis and a travelling signal. Light and dark assets have static posters; reduced-motion media uses the poster, and a visible pause/resume control swaps animation/static sources. The diagram now follows the AI link in the DOM and narrow layout; desktop keeps the illustration in the adjacent shared column. Updated deployment documentation to the observed immutable-release symlink process. Final validation and release details follow.
+
+## Release evidence
+
+Final code: format, lint, 199 unit tests and production build passed. The current source inventory has 39 sitemap routes; all 78 route/language visits passed. Added browser checks for real GIF loading, pause/resume, static reduced-motion source and placement below the AI action on mobile; all four passed. Full existing browser and exhaustive screenshot runs are completing separately.
+
+Code/security/simplification review: frontend presentation and its tests/docs only; no new dependency, API contract, content module, secret, raw HTML sink or third-party runtime script. Existing functional e2e assertions remain; screenshot coverage expands to all current demos and both themes/languages. Native GIF removes the hero's Three.js import and uses 396/393 kB light/dark assets plus 21 kB posters. Entry JS is 108.23 kB gzip (baseline 159.38); CSS 14.56 kB (baseline 16.73). The generator uses existing TypeScript, React, Playwright and local ffmpeg.
+
+The protected motion files are byte-unchanged in the diff. Running the motion release check from an archive of base main `e5fba73` reproduced `Motion source changed since visual acceptance`; this is inherited. No digests or release evidence were changed.

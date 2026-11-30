@@ -54,22 +54,22 @@ const PlaygroundDetail = ({
   });
 
   return (
-    <div>
+    <div className="tool-page">
       <Link
         to={ROUTES.playground}
         className="text-sm font-medium text-accent hover:text-accent-hover"
       >
-        <span aria-hidden="true">←</span> {t(ui.backToPlayground)}
+        {t(ui.backToPlayground)}
       </Link>
-      <h1 dir="ltr" className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+      <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
         {t(project.name)}
       </h1>
       <p className="mt-2 text-sm text-fg-muted">{t(project.summary)}</p>
-      <div className="mt-6" data-playground-preview>
+      <div className="tool-frame mt-6" data-playground-preview>
         <Suspense
           fallback={
             <div className="flex items-center justify-center py-20 text-fg-subtle">
-              Loading…
+              {t(ui.loading)}
             </div>
           }
         >

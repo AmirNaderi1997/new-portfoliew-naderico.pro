@@ -162,35 +162,36 @@ Prompts/README.md   Task handoff template
 
 ## Deployment
 
-The Playground now includes a Media Downloader and a general bilingual AI Chatbot.
-The downloader uses the existing `/api/dl/` FastAPI routes and a private Xray sidecar
-for YouTube/Instagram egress. The chatbot uses `/api/chat` with Sarovi streaming and
-portfolio retrieval only when a question concerns Amirhossein's work. The current
-deployment steps and Nginx switch are in [proxy/README.md](proxy/README.md).
+Nginx serves `/opt/portfolew-online/current-web`, a symlink to an immutable release
+under `/opt/portfolew-online/releases`. Clean React Router URLs fall back to
+`index.html`; `/api/` is forwarded to the existing backend on loopback port 8788.
+A frontend release does not require backend, container or Nginx changes.
 
-The live site is served from `/var/www/portfolew` by Nginx on the VPS. Nginx serves clean
-React Router URLs through `index.html`, redirects HTTP to HTTPS, and forwards `/api/` to
-the Compose-managed `art-proxy` container on loopback port `8788`. The Compose project
-lives at `/opt/portfolew-playground/proxy`; its private mode-`0600` `.env` and persistent
-`art_proxy_data` volume stay on the VPS. Certbot manages the TLS certificate.
-
-To publish a new frontend build from the working tree:
+Build from a clean, committed checkout with same-origin API paths:
 
 ```bash
+npm ci
 VITE_PLAYGROUND_API_URL=/api VITE_ART_API_URL=/api npm run build
-rsync -az --delete --no-owner --no-group dist/ root@188.121.111.13:/var/www/portfolew/
 ```
 
-Deploy only from a clean checkout pinned to the intended `main` commit. Before changing
-production, back up the current proxy files, mode-`0600` `.env`, frontend, and Nginx
-configuration, and tag the current `art-proxy` image for rollback. Then use
-`proxy/deploy/update-vps.sh` to update and rebuild `art-proxy`. Keep the VPS `.env`,
-`art_proxy_data` volume, TLS files, and rollback artifacts intact. Verify the exact
-container code/configuration, local and public health endpoints, recent logs, and the
-public Playground route without starting a paid generation.
+Before deployment, confirm the actual Nginx root and current symlink target, check
+`/api/health` and `/api/ready`, and archive the current release. Upload `dist/` to a
+new, uniquely named release directory. Never upload over the current release.
+Atomically replace the symlink with `ln -sfn <new-release> current-web.tmp` followed
+by `mv -T current-web.tmp current-web`, from `/opt/portfolew-online`.
 
-`.github/workflows/deploy.yml` still publishes a separate GitHub Pages build on pushes to
-`main`. It does not update the VPS.
+Record the prior release and backup path. Roll back by performing the same atomic
+symlink switch to the prior release. Verify deep links, assets, both languages and
+the API after switching. Nginx needs no reload when only the symlink changes.
+
+GitHub Pages publication is manual-only through `workflow_dispatch`; it does not
+update the VPS. Merge via PR under the repository's CI rules. The inherited motion
+checkpoint must not be refreshed merely to make a frontend PR green.
+
+The animated hero diagram is regenerated from its native SVG source with
+`node scripts/generate-system-flow.mjs`. It emits light/dark GIFs and static PNG
+posters in `public/illustrations/`. Reduced-motion users receive the poster, and
+other visitors can pause the animation.
 
 ## Secrets
 

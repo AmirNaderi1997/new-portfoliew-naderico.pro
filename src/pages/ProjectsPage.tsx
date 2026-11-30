@@ -10,7 +10,7 @@ import { useSeo } from '../seo/useSeo';
 
 const chipClass = (active: boolean): string =>
   [
-    'rounded-full border px-3 py-1.5 text-xs font-medium transition-colors',
+    'filter-chip rounded-full border px-3 py-1.5 text-sm font-medium transition-colors',
     active
       ? 'border-accent bg-accent-soft text-accent'
       : 'border-border-subtle bg-surface text-fg-muted hover:bg-surface-hover hover:text-fg',
@@ -64,16 +64,14 @@ export const ProjectsPage = () => {
 
   return (
     <>
-      <header className="motion-rise">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          {t(ui.projectsHeading)}
-        </h1>
+      <header className="page-intro">
+        <h1 className="page-title">{t(ui.projectsHeading)}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-fg-muted sm:text-base">
           {t(ui.projectsIntro)}
         </p>
       </header>
 
-      <div className="mt-8 space-y-5">
+      <div className="project-filters">
         <div>
           <label
             htmlFor="project-search"

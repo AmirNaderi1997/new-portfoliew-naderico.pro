@@ -1,99 +1,107 @@
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
+import { useLanguage } from '../i18n/useLanguage';
+import { ui } from '../i18n/ui';
+import { useTheme } from '../theme/useTheme';
+/** Three connected product layers: data, services and an application, in one small system. */
+export const SystemLayersVector = () => (
+  <svg
+    className="system-sculpture system-layers"
+    viewBox="0 0 360 320"
+    fill="none"
+    aria-hidden="true"
+  >
+    <ellipse cx="180" cy="279" rx="109" ry="18" className="layers-shadow" />
+    <path d="M82 207 180 261 278 207M180 103v158" className="layers-connector" />
 
-/** A small, pointer-responsive sculpture. The CSS sphere remains when WebGL is unavailable. */
+    <g transform="translate(180 220)">
+      <path
+        d="m0-67 119 64v13L0 76-119 10V-3L0-67Z"
+        className="layer-edge layer-edge-data"
+      />
+      <rect
+        x="-72"
+        y="-72"
+        width="144"
+        height="144"
+        rx="13"
+        transform="matrix(.83 .45 -.83 .45 0 -3)"
+        className="layer-face layer-data"
+      />
+      <path d="m-38 0 38 20L38 0" className="layer-detail" />
+      <circle cy="20" r="5" className="layer-node" />
+      <circle cx="-38" r="5" className="layer-node" />
+      <circle cx="38" r="5" className="layer-node" />
+    </g>
+
+    <path d="M85 153v42M275 153v42" className="layers-connector" />
+    <g transform="translate(180 159)">
+      <path
+        d="m0-67 119 64v13L0 76-119 10V-3L0-67Z"
+        className="layer-edge layer-edge-service"
+      />
+      <rect
+        x="-72"
+        y="-72"
+        width="144"
+        height="144"
+        rx="13"
+        transform="matrix(.83 .45 -.83 .45 0 -3)"
+        className="layer-face layer-service"
+      />
+      <path d="m-31-9 42 23m-23-33 43 23" className="layer-detail" />
+    </g>
+
+    <path d="M85 92v42M275 92v42" className="layers-connector" />
+    <g transform="translate(180 98)">
+      <path
+        d="m0-67 119 64v13L0 76-119 10V-3L0-67Z"
+        className="layer-edge layer-edge-app"
+      />
+      <rect
+        x="-72"
+        y="-72"
+        width="144"
+        height="144"
+        rx="13"
+        transform="matrix(.83 .45 -.83 .45 0 -3)"
+        className="layer-face layer-app"
+      />
+      <rect
+        x="-29"
+        y="-29"
+        width="58"
+        height="58"
+        rx="8"
+        transform="matrix(.83 .45 -.83 .45 0 -3)"
+        className="layer-core"
+      />
+      <path d="m-13-3 13 7 13-7" className="layer-core-mark" />
+    </g>
+    <circle cx="180" cy="19" r="5" className="layer-node" />
+    <path d="M180 29v9" className="layers-connector" />
+  </svg>
+);
+
 export const SystemSculpture = () => {
-  const host = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const element = host.current;
-    if (
-      !element ||
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ||
-      /jsdom/i.test(navigator.userAgent)
-    )
-      return;
-    let disposed = false;
-    let cleanup = () => {};
-    void import('three')
-      .then((THREE) => {
-        if (disposed) return;
-        let renderer: InstanceType<typeof THREE.WebGLRenderer>;
-        try {
-          renderer = new THREE.WebGLRenderer({
-            alpha: true,
-            antialias: true,
-            powerPreference: 'low-power',
-          });
-        } catch {
-          return;
-        }
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
-        renderer.setClearColor(0x000000, 0);
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-        camera.position.z = 8.5;
-        const geometry = new THREE.TorusKnotGeometry(1.25, 0.43, 128, 24, 2, 3);
-        const material = new THREE.MeshPhysicalMaterial({
-          color: 0x6684fa,
-          metalness: 0.22,
-          roughness: 0.2,
-          clearcoat: 1,
-          clearcoatRoughness: 0.15,
-        });
-        const knot = new THREE.Mesh(geometry, material);
-        knot.rotation.set(0.4, 0.3, -0.3);
-        scene.add(knot);
-        scene.add(new THREE.HemisphereLight(0xdce7ff, 0x302345, 3));
-        const key = new THREE.DirectionalLight(0xffffff, 6);
-        key.position.set(-3, 4, 5);
-        scene.add(key);
-        const rim = new THREE.DirectionalLight(0xffb78f, 5);
-        rim.position.set(4, -1, 2);
-        scene.add(rim);
-        element.appendChild(renderer.domElement);
-        element.classList.add('sculpture--ready');
-        const render = () => renderer.render(scene, camera);
-        const resize = new ResizeObserver(() => {
-          const { width, height } = element.getBoundingClientRect();
-          if (!width || !height) return;
-          renderer.setSize(width, height);
-          camera.aspect = width / height;
-          camera.updateProjectionMatrix();
-          render();
-        });
-        resize.observe(element);
-        const move = (event: PointerEvent) => {
-          const rect = element.getBoundingClientRect();
-          knot.rotation.y = 0.3 + ((event.clientX - rect.left) / rect.width - 0.5) * 0.8;
-          knot.rotation.x = 0.4 + ((event.clientY - rect.top) / rect.height - 0.5) * 0.5;
-          render();
-        };
-        const reset = () => {
-          knot.rotation.set(0.4, 0.3, -0.3);
-          render();
-        };
-        element.addEventListener('pointermove', move);
-        element.addEventListener('pointerleave', reset);
-        render();
-        cleanup = () => {
-          resize.disconnect();
-          element.removeEventListener('pointermove', move);
-          element.removeEventListener('pointerleave', reset);
-          geometry.dispose();
-          material.dispose();
-          renderer.dispose();
-          renderer.domElement.remove();
-          element.classList.remove('sculpture--ready');
-        };
-      })
-      .catch(() => {});
-    return () => {
-      disposed = true;
-      cleanup();
-    };
-  }, []);
+  const [paused, setPaused] = useState(false);
+  const { t } = useLanguage();
+  const { theme } = useTheme();
+  const base = `${import.meta.env.BASE_URL}illustrations/system-flow-${theme}`;
   return (
-    <div className="system-sculpture" ref={host} aria-hidden="true">
-      <div className="sculpture-fallback" />
-    </div>
+    <figure className="mosaic-object system-flow">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcSet={`${base}.png`} />
+        <img
+          src={`${base}.${paused ? 'png' : 'gif'}`}
+          width="360"
+          height="320"
+          alt={t(ui.systemLayers)}
+        />
+      </picture>
+      <figcaption>{t(ui.systemLayers)}</figcaption>
+      <button type="button" onClick={() => setPaused(!paused)} className="flow-control">
+        {t(paused ? ui.playAnimation : ui.pauseAnimation)}
+      </button>
+    </figure>
   );
 };

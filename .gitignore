@@ -47,3 +47,10 @@ coverage/
 *.sqlite3*
 *.pem
 *.key
+
+# Local reference captures and exhaustive UI matrices
+/docs/references/
+/docs/screenshots/ui-rebuild/matrix/
+/docs/screenshots/ui-rebuild/live/
+# Intermediate design previews; selected final evidence lives in after/.
+/docs/screenshots/ui-rebuild/*.png

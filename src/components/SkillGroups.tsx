@@ -13,7 +13,7 @@ export const SkillGroups = ({ compact = false }: { compact?: boolean }) => {
   const groups = compact ? skillGroups.slice(0, 6) : skillGroups;
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className={`skill-groups${compact ? ' skill-groups-compact' : ''}`}>
       {groups.map((group) => {
         const shown = compact ? group.skills.slice(0, 6) : group.skills;
         const hidden = group.skills.length - shown.length;

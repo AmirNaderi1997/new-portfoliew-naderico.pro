@@ -5,6 +5,11 @@ import type { Localized } from '../content/types';
  * Resume content lives in src/content; nothing here duplicates it.
  */
 export const ui = {
+  pauseAnimation: { en: 'Pause animation', fa: 'توقف حرکت' },
+  playAnimation: { en: 'Play animation', fa: 'پخش حرکت' },
+  systemLayers: { en: 'Data, services, product', fa: 'داده، سرویس، محصول' },
+  askAi: { en: 'Ask AI', fa: 'از هوش مصنوعی بپرسید' },
+  loading: { en: 'Loading…', fa: 'در حال بارگذاری…' },
   skipToContent: { en: 'Skip to content', fa: 'پرش به محتوا' },
   switchLanguage: { en: 'Change language', fa: 'تغییر زبان' },
   switchTheme: { en: 'Change theme', fa: 'تغییر پوسته' },

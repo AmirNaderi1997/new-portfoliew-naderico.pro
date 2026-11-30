@@ -14,7 +14,7 @@ export const NotFoundPage = () => {
   });
 
   return (
-    <div className="motion-rise py-10">
+    <div className="not-found py-10">
       <p className="text-sm font-semibold text-accent">404</p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight">{t(ui.notFoundTitle)}</h1>
       <p className="mt-3 text-sm text-fg-muted">{t(ui.notFoundBody)}</p>

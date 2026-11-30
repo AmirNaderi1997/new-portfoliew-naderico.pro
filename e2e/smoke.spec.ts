@@ -142,3 +142,38 @@ test.describe('layout and accessibility', () => {
     await expect(canonical).toHaveAttribute('href', `${SITE_URL}/projects`);
   });
 });
+
+test('system flow loads a live GIF, can pause, and follows the AI action on mobile', async ({
+  page,
+}) => {
+  await visit(page, '/');
+  const illustration = page.getByRole('img', { name: 'Data, services, product' });
+  await expect(illustration).toHaveJSProperty('complete', true);
+  expect(
+    await illustration.evaluate((image: HTMLImageElement) => image.naturalWidth),
+  ).toBe(360);
+  await expect(illustration).toHaveAttribute('src', /\.gif$/);
+  if ((page.viewportSize()?.width ?? 1440) <= 760) {
+    const ai = await page
+      .getByRole('link', { name: 'Ask AI', exact: true })
+      .boundingBox();
+    const figure = await illustration.boundingBox();
+    expect(ai).not.toBeNull();
+    expect(figure).not.toBeNull();
+    expect(figure?.y).toBeGreaterThanOrEqual((ai?.y ?? 0) + (ai?.height ?? 0));
+  }
+  await page.getByRole('button', { name: 'Pause animation' }).click();
+  await expect(illustration).toHaveAttribute('src', /\.png$/);
+  await page.getByRole('button', { name: 'Play animation' }).click();
+  await expect(illustration).toHaveAttribute('src', /\.gif$/);
+});
+
+test('system flow selects its static poster under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await visit(page, '/');
+  const illustration = page.getByRole('img', { name: 'Data, services, product' });
+  await expect
+    .poll(() => illustration.evaluate((image: HTMLImageElement) => image.currentSrc))
+    .toMatch(/\.png$/);
+  await expect(page.getByRole('button', { name: 'Pause animation' })).toBeHidden();
+});
