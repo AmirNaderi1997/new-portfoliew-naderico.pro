@@ -81,3 +81,26 @@ Code/security/simplification review: frontend presentation and its tests/docs on
 The protected motion files are byte-unchanged in the diff. Running the motion release check from an archive of base main `e5fba73` reproduced `Motion source changed since visual acceptance`; this is inherited. No digests or release evidence were changed.
 
 Final visual review caught a desktop GIF/playground overlap before activation. The illustration now occupies its own fixed desktop grid row with a bounded flexible image area, while mobile keeps normal flow below the AI action. A browser assertion proves the desktop figure ends before the playground link begins. All four animation/layout checks passed after this fix. The exhaustive 153 screenshot checks passed, followed by a refreshed eight-variant Home matrix after the desktop fix. Selected main-page evidence is committed under `docs/screenshots/ui-rebuild/after/`.
+
+## Production outcome — 2026-11-30
+
+- Live site: https://naderico.pro.
+- Deployed source: `365dfd11f99d917975b12b654439f217c3b99e00`, built with npm ci and same-origin `/api` in a clean detached checkout. Public `/release.json` records this commit and the 53 file hashes, all verified before activation.
+- Active release: `/opt/portfolew-online/releases/ui-mosaic-20261130-365dfd1`.
+- Previous release: `/opt/portfolew-online/releases/web-live-system-20261130`.
+- Frontend backup: `/root/backups/web-before-ui-mosaic-20261130-22b4705.tgz`.
+- Atomic switch of `current-web` completed. No Nginx configuration/reload, backend, container, secret, certificate or firewall changes were made.
+- Initial live checks passed: exact release manifest; GIF/poster hashes; main deep links with language queries; API health and ready.
+- Real browser: 24 live main-route/language/theme combinations passed with no horizontal overflow. Persian mobile GIF loads at 360px natural width with zero page overflow. Real YouTube preview returned title, author and available formats through the unchanged downloader API. No media job or paid AI generation was started.
+- Final local validation: format, lint, 199 unit tests, build; all 108 browser tests passed on the final unchanged build. Exhaustive screenshot run: 153 passed; final Home refresh after the desktop row correction: eight passed. All 78 sitemap route/language visits passed.
+- GitHub frontend lint/test/build and browser smoke jobs passed for the deployed source. The inherited motion checkpoint remains failed, independently reproduced on base main. PR: https://github.com/AmirNaderi1997/new-portfoliew-naderico.pro/pull/1. Merge is held under the original prompt's CI/sign-off condition; no gate was bypassed.
+
+Rollback (on the VPS, preserving all releases and data):
+
+```bash
+cd /opt/portfolew-online
+ln -s /opt/portfolew-online/releases/web-live-system-20261130 current-web.rollback-365dfd1.tmp
+mv -T current-web.rollback-365dfd1.tmp current-web
+```
+
+Selected live proof is committed in `docs/screenshots/ui-rebuild/after/`; the exhaustive local and live screenshot matrices remain ignored. The original local clone's existing sitemap edit and the old unrelated checkout's backend edits remain preserved.

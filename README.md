@@ -13,7 +13,7 @@ typeface changes with the language.
 - **Stack:** React 19 · React Router · Vite · TypeScript · Tailwind CSS v4
 - **Tests:** Vitest + Testing Library (jsdom) and Playwright (real browser)
 - **Fonts:** Inter (English), Vazirmatn (Persian)
-- **Theme:** dark-first, with a light mode toggle
+- **Theme:** light and dark modes, with the choice persisted
 - **Deploy:** Nginx on the VPS; the GitHub Pages workflow remains available
 
 The site is driven entirely by typed content derived from the resumes in `content/`.
@@ -201,10 +201,7 @@ environment file; never put it in Git or a `VITE_` variable. See `proxy/README.m
 
 ## Current status
 
-**Stage 2 — pages, design and the full resume.** All 26 projects and all 15 skill groups
-from the resume are mapped, with a detail page per project, a filterable projects index, a
-skills page, and a printable resume page rendered from the markdown itself. Dark-first
-design with a light toggle, verified in a real browser in both languages at 1280px and
-360px — see `docs/screenshots/`.
-
-Next: the Playground (`RoadMap.md`, Stage 3). The nav slot is already in place.
+The portfolio has 22 resume projects, 15 skill groups and 12 working Playground demos.
+The connected mosaic UI supports English/Persian, RTL, both themes and a printable
+resume. The data → service → product diagram is a small looping GIF with pause/resume
+and a static reduced-motion poster. See [the rebuild and release evidence](docs/ui-rebuild-2026-12.md).
