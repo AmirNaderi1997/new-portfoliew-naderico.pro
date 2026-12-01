@@ -2,83 +2,75 @@ import { useState } from 'react';
 import { useLanguage } from '../i18n/useLanguage';
 import { ui } from '../i18n/ui';
 import { useTheme } from '../theme/useTheme';
-/** Three connected product layers: data, services and an application, in one small system. */
+
+/** A causal pipeline: incoming data, a processing service, and an assembled product. */
 export const SystemLayersVector = () => (
   <svg
     className="system-sculpture system-layers"
-    viewBox="0 0 360 320"
+    viewBox="0 0 480 260"
     fill="none"
     aria-hidden="true"
   >
-    <ellipse cx="180" cy="279" rx="109" ry="18" className="layers-shadow" />
-    <path d="M82 207 180 261 278 207M180 103v158" className="layers-connector" />
-
-    <g transform="translate(180 220)">
-      <path
-        d="m0-67 119 64v13L0 76-119 10V-3L0-67Z"
-        className="layer-edge layer-edge-data"
-      />
-      <rect
-        x="-72"
-        y="-72"
-        width="144"
-        height="144"
-        rx="13"
-        transform="matrix(.83 .45 -.83 .45 0 -3)"
-        className="layer-face layer-data"
-      />
-      <path d="m-38 0 38 20L38 0" className="layer-detail" />
-      <circle cy="20" r="5" className="layer-node" />
-      <circle cx="-38" r="5" className="layer-node" />
-      <circle cx="38" r="5" className="layer-node" />
+    <path d="M94 130H196M284 130H340" className="pipeline-line" />
+    <path d="m186 125 8 5-8 5m144-10 8 5-8 5" className="pipeline-line" />
+    <g className="pipeline-data">
+      {[0, 1, 2].map((index) => (
+        <g
+          key={index}
+          className="pipeline-datum"
+          transform={`translate(${34 + index * 9} ${71 + index * 34})`}
+        >
+          <rect width="56" height="24" rx="7" className="pipeline-data-face" />
+          <circle cx="11" cy="12" r="3" className="pipeline-ink" />
+          <path d="M21 9h23M21 15h15" className="pipeline-detail" />
+        </g>
+      ))}
     </g>
-
-    <path d="M85 153v42M275 153v42" className="layers-connector" />
-    <g transform="translate(180 159)">
-      <path
-        d="m0-67 119 64v13L0 76-119 10V-3L0-67Z"
-        className="layer-edge layer-edge-service"
-      />
-      <rect
-        x="-72"
-        y="-72"
-        width="144"
-        height="144"
-        rx="13"
-        transform="matrix(.83 .45 -.83 .45 0 -3)"
-        className="layer-face layer-service"
-      />
-      <path d="m-31-9 42 23m-23-33 43 23" className="layer-detail" />
+    <rect x="196" y="83" width="88" height="94" rx="22" className="pipeline-service" />
+    <g transform="translate(240 130)">
+      <g className="pipeline-gear">
+        <path
+          d="m-8-29 3-7h10l3 7 9 4 7-2 7 7-2 8 4 8 7 3v10l-7 3-4 9 2 7-7 7-8-2-8 4-3 7H-5l-3-7-9-4-7 2-7-7 2-8-4-8-7-3v-10l7-3 4-9-2-7 7-7 8 2 8-4Z"
+          className="pipeline-gear-face"
+        />
+        <circle r="12" className="pipeline-gear-hole" />
+      </g>
     </g>
-
-    <path d="M85 92v42M275 92v42" className="layers-connector" />
-    <g transform="translate(180 98)">
-      <path
-        d="m0-67 119 64v13L0 76-119 10V-3L0-67Z"
-        className="layer-edge layer-edge-app"
+    <rect x="340" y="67" width="112" height="126" rx="13" className="pipeline-window" />
+    <path d="M340 91h112" className="pipeline-detail" />
+    <circle cx="353" cy="79" r="2.5" className="pipeline-ink" />
+    <circle cx="363" cy="79" r="2.5" className="pipeline-ink" />
+    <g className="pipeline-output">
+      <rect
+        x="352"
+        y="104"
+        width="88"
+        height="40"
+        rx="6"
+        className="pipeline-product-main"
       />
       <rect
-        x="-72"
-        y="-72"
-        width="144"
-        height="144"
-        rx="13"
-        transform="matrix(.83 .45 -.83 .45 0 -3)"
-        className="layer-face layer-app"
+        x="352"
+        y="153"
+        width="39"
+        height="25"
+        rx="5"
+        className="pipeline-product-small"
       />
       <rect
-        x="-29"
-        y="-29"
-        width="58"
-        height="58"
-        rx="8"
-        transform="matrix(.83 .45 -.83 .45 0 -3)"
-        className="layer-core"
+        x="400"
+        y="153"
+        width="40"
+        height="25"
+        rx="5"
+        className="pipeline-product-small"
       />
-      <path d="m-13-3 13 7 13-7" className="layer-core-mark" />
     </g>
-    <circle cx="180" cy="19" r="5" className="layer-node" />
-    <path d="M180 29v9" className="layers-connector" />
+    <g className="pipeline-success">
+      <circle cx="443" cy="72" r="14" className="pipeline-check-face" />
+      <path d="m437 72 4 4 8-8" className="pipeline-check" />
+    </g>
+    <g className="pipeline-packets" />
   </svg>
 );
 
@@ -93,12 +85,16 @@ export const SystemSculpture = () => {
         <source media="(prefers-reduced-motion: reduce)" srcSet={`${base}.png`} />
         <img
           src={`${base}.${paused ? 'png' : 'gif'}`}
-          width="360"
-          height="320"
+          width="480"
+          height="260"
           alt={t(ui.systemLayers)}
         />
       </picture>
-      <figcaption>{t(ui.systemLayers)}</figcaption>
+      <figcaption className="flow-legend">
+        <span>{t(ui.flowData)}</span>
+        <span>{t(ui.flowService)}</span>
+        <span>{t(ui.flowProduct)}</span>
+      </figcaption>
       <button type="button" onClick={() => setPaused(!paused)} className="flow-control">
         {t(paused ? ui.playAnimation : ui.pauseAnimation)}
       </button>

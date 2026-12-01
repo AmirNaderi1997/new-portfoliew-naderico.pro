@@ -104,3 +104,21 @@ mv -T current-web.rollback-365dfd1.tmp current-web
 ```
 
 Selected live proof is committed in `docs/screenshots/ui-rebuild/after/`; the exhaustive local and live screenshot matrices remain ignored. The original local clone's existing sitemap edit and the old unrelated checkout's backend edits remain preserved.
+
+## Critical design pass — 2026-12-01
+
+Audience: a recruiter, collaborator or potential client deciding whether to inspect Amirhossein's engineering work. Primary task: understand the work quickly, open a real project, or try a working tool.
+
+Observed live at 1440px: the abstract hero and stack labels consume nearly the first screen; all five project cards have equal visual weight, leaving an unbalanced final row; the generic Playground invitation is repeated; contact is buried below long skill lists. The palette and shared canvas are coherent, but product evidence needs stronger hierarchy. These are rendered observations, not traffic measurements.
+
+Plan: retain the minimal connected mosaic, Inter/Vazirmatn and lilac/sage/sand palette. Give the actual AI Render project a leading case-study panel with existing resume metrics, then present the other four selected projects together. Add named entry points to AI Chat and Media Downloader; keep résumé/contact actions visible. Retain the requested GIF after the AI action in mobile reading order, with reduced-motion and pause controls.
+
+Animation revision: a six-second causal sequence, not a generic floating object. Data blocks travel into a service; the processing gear turns; an application window assembles and confirms completion. Stages are legible in a static poster and localized text, with continuous but restrained movement in the GIF. No new claims, dependencies, provider calls, trackers or promises of visitor growth.
+
+Design review before build: concentrate the expressive treatment on the real lead project and the process animation. Avoid another uniform card grid or adding more decorative badges. Use the existing factual content, clear action labels and the continuous page frame to keep the result specific to this engineering portfolio. `/design` is not an installed skill name; frontend-design, ui-review and visual-qa are the available equivalents being applied.
+
+Critical-pass implementation: lead AI Render case-study panel with existing resume metrics, four remaining selected projects in a balanced grid, concrete AI Chat/Media Downloader entry points and an early email contact action. Existing summaries remain present. The lead case now has h2 hierarchy; the content test explicitly expects that hierarchy while retaining every project assertion. New browser coverage checks that a real project entry point appears within the first screen and that all five selected works remain represented.
+
+The new GIF is 480×260, 120 frames over six seconds, with moving data blocks, a turning processing gear and progressively assembled product UI. Light/dark assets are about 363/371 kB versus the previous 396/393 kB; static posters are about 8.5/8.7 kB. No new dependency or tracking was added. Validation: 199 unit tests, 110 browser tests and 56 main-page screenshot checks passed; final Home/smoke refresh follows the last small tool-label typography adjustment. No backend or protected motion-generation source changed.
+
+After the final typography edit, all 36 focused smoke checks and all eight Home screenshot variants passed. The main functional suite remains unweakened; the one changed heading-level expectation records the intentional lead-case hierarchy. The GIF dimension assertion is updated to the actual new 480px asset, and the desktop non-overlap assertion now checks disjoint rectangles in the new side-by-side composition.

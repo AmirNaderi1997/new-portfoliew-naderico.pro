@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { FlaskConical, Mail, MessageSquareText } from 'lucide-react';
+import { Mail, MessageSquareText, Download } from 'lucide-react';
 
-import { featuredProjects } from '../content/projects';
+import { featuredProjects, projectBySlug } from '../content/projects';
 import { profile, pitch } from '../content/profile';
 import { heroCopy, highlights, stackLine } from '../content/highlights';
+import { ProjectArtwork } from '../components/ProjectArtwork';
 import { ProjectGrid } from '../components/ProjectGrid';
 import { SystemSculpture } from '../components/SystemSculpture';
 import { GeometricObject } from '../components/GeometricObject';
@@ -16,10 +17,12 @@ import { useSeo } from '../seo/useSeo';
 
 export const HomePage = () => {
   const { t } = useLanguage();
+  const lead = projectBySlug(highlights.aiRender.id);
+  const email = profile.contacts.find((contact) => contact.kind === 'email');
   useSeo({ title: t(seo.homeTitle), description: t(seo.homeDescription), path: '' });
 
   return (
-    <>
+    <div className="portfolio-home">
       <section className="hero-mosaic" aria-labelledby="hero-title">
         <div className="mosaic-intro">
           <div className="intro-topline">
@@ -28,6 +31,14 @@ export const HomePage = () => {
           </div>
           <h1 id="hero-title">{t(heroCopy.headline)}</h1>
           <p className="mosaic-summary">{t(pitch)}</p>
+          <Link className="hero-proof" to={ROUTES.project(highlights.aiRender.id)}>
+            <span>AI Render</span>
+            {highlights.aiRender.metrics.slice(1, 2).map((metric) => (
+              <span key={metric.value}>
+                {t(metric.label)}: {metric.value}
+              </span>
+            ))}
+          </Link>
           <div className="hero-actions">
             <Link to={ROUTES.projects} className="button button-primary">
               {t(ui.heroViewProjects)}
@@ -45,16 +56,56 @@ export const HomePage = () => {
           <div className="intro-location">
             <span className="availability">{t(profile.availability)}</span>
             <span>{t(profile.location)}</span>
+            {email && (
+              <a className="hero-contact" href={email.href}>
+                {t(ui.talkProject)}
+              </a>
+            )}
           </div>
         </div>
-        <Link to={ROUTES.playground} className="mosaic-playground">
-          <GeometricObject shape="flower" />
+        {lead && (
+          <article className="hero-case">
+            <div className="hero-case-art">
+              <ProjectArtwork slug={lead.slug} />
+            </div>
+            <div className="hero-case-copy">
+              <p className="case-context">{t(ui.startHere)}</p>
+              <h2>
+                <Link to={ROUTES.project(lead.slug)}>{t(lead.name)}</Link>
+              </h2>
+              <p className="case-outcome">{t(highlights.aiRender.title)}</p>
+              <p className="case-description">{t(lead.summary)}</p>
+              <dl className="case-evidence">
+                {highlights.aiRender.metrics.map((metric) => (
+                  <div key={metric.value}>
+                    <dt>{t(metric.label)}</dt>
+                    <dd>{metric.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="case-destination">{t(ui.readCaseStudy)}</p>
+            </div>
+          </article>
+        )}
+        <aside
+          className="mosaic-playground quick-tools"
+          aria-labelledby="quick-tools-title"
+        >
+          <h2 id="quick-tools-title">{t(ui.tryTools)}</h2>
           <div>
-            <span>{t(ui.navPlayground)}</span>
-            <p>{t(highlights.playground.title)}</p>
+            <Link to={ROUTES.playgroundProject('ai-chatbot')}>
+              <MessageSquareText aria-hidden="true" size={19} />
+              <span>{t(ui.tryChat)}</span>
+            </Link>
+            <Link to={ROUTES.playgroundProject('media-downloader')}>
+              <Download aria-hidden="true" size={19} />
+              <span>{t(ui.tryDownloader)}</span>
+            </Link>
           </div>
-          <FlaskConical size={22} aria-hidden="true" />
-        </Link>
+          <Link className="text-link" to={ROUTES.playground}>
+            {t(heroCopy.explore)}
+          </Link>
+        </aside>
       </section>
 
       <div
@@ -77,7 +128,11 @@ export const HomePage = () => {
           </Link>
         }
       >
-        <ProjectGrid projects={featuredProjects} />
+        <ProjectGrid
+          projects={featuredProjects.filter(
+            (project) => project.slug !== highlights.aiRender.id,
+          )}
+        />
       </Section>
 
       <div className="practice-notes">
@@ -91,17 +146,6 @@ export const HomePage = () => {
           </section>
         ))}
       </div>
-
-      <section className="lab-invitation">
-        <GeometricObject shape="flower" />
-        <div>
-          <h2>{t(highlights.playground.title)}</h2>
-          <p>{t(highlights.playground.body)}</p>
-        </div>
-        <Link to={ROUTES.playground} className="button button-primary">
-          {t(heroCopy.explore)}
-        </Link>
-      </section>
 
       <Section
         id="skills"
@@ -136,6 +180,6 @@ export const HomePage = () => {
           </ul>
         </div>
       </Section>
-    </>
+    </div>
   );
 };

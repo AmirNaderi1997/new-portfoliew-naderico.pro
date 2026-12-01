@@ -5,6 +5,15 @@ import type { Localized } from '../content/types';
  * Resume content lives in src/content; nothing here duplicates it.
  */
 export const ui = {
+  flowData: { en: 'Data', fa: 'داده' },
+  flowService: { en: 'Service', fa: 'سرویس' },
+  flowProduct: { en: 'Product', fa: 'محصول' },
+  startHere: { en: 'Start with this project', fa: 'از این پروژه شروع کنید' },
+  readCaseStudy: { en: 'Explore the project', fa: 'دیدن جزئیات پروژه' },
+  tryTools: { en: 'Try something I built', fa: 'چیزی که ساخته‌ام را امتحان کنید' },
+  tryChat: { en: 'AI chat', fa: 'گفت‌وگو با هوش مصنوعی' },
+  tryDownloader: { en: 'Media downloader', fa: 'دانلودر رسانه' },
+  talkProject: { en: 'Talk about a project', fa: 'دربارهٔ یک پروژه صحبت کنیم' },
   pauseAnimation: { en: 'Pause animation', fa: 'توقف حرکت' },
   playAnimation: { en: 'Play animation', fa: 'پخش حرکت' },
   systemLayers: { en: 'Data, services, product', fa: 'داده، سرویس، محصول' },
@@ -106,8 +115,8 @@ export const ui = {
   // Playground
   playgroundHeading: { en: 'Playground', fa: 'آزمایشگاه' },
   playgroundIntro: {
-    en: 'Small, fun, interactive projects that run entirely in your browser.',
-    fa: 'پروژه‌های کوچک، سرگرم‌کننده و تعاملی که کاملاً در مرورگر شما اجرا می‌شوند.',
+    en: 'Try AI chat, media tools, games and browser experiments.',
+    fa: 'گفت‌وگو با هوش مصنوعی، ابزارهای رسانه، بازی‌ها و تجربه‌های مرورگری را امتحان کنید.',
   },
   backToPlayground: { en: 'Back to playground', fa: 'بازگشت به آزمایشگاه' },
 
