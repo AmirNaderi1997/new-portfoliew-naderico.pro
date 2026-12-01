@@ -289,7 +289,7 @@ with the final PR/CI receipt. Real visual inspection covered desktop English/lig
 and 360px Persian/dark, including the final one-row header and single-video layout.
 
 Final local checks: the twelve new desktop/mobile media+clock browser cases passed;
-the other 44 focused smoke cases passed. The full CI suite is retained and runs on
+the other 36 focused smoke cases passed. The full CI suite is retained and runs on
 the final commit. A final mobile-header correction keeps the brand/language/theme
 controls on one row at 360px. Selected screenshots are
 `after/single-motion-en-light.png` and `after/single-motion-fa-dark.png`.
