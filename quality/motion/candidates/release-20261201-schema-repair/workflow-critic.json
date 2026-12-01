@@ -1,0 +1,218 @@
+{
+  "critic": "independent",
+  "reviewType": "source-compatibility-attestation",
+  "reviewedAtUtc": "2026-12-01T11:15:24.792662+00:00",
+  "referenceId": "openmontage-hook",
+  "verdict": "pass",
+  "verdictScope": "The previously accepted exact 15-second silent media retains its prior visual assessment after this independently audited planner-only change. This verdict does not claim a new render, new visual scoring, a live provider success, a five-second film, deployment success, or completion of the user's requested live films.",
+  "scores": {
+    "research_fidelity": 10,
+    "reference_fidelity": 9,
+    "concept_specificity": 9,
+    "product_authenticity": 10,
+    "mobile_readability": 9,
+    "composition": 9,
+    "motion_causality": 9,
+    "material_restraint": 10
+  },
+  "averageScore": 9.375,
+  "hardFailures": [],
+  "visualScoresReusedUnchanged": true,
+  "newVisualReviewPerformed": false,
+  "newRenderPerformed": false,
+  "priorExactMediaVisualJudgment": {
+    "criticPath": "/private/tmp/portfolio-motion-review-20261201/workflow-restored/critic.json",
+    "criticSha256": "1b63894ee1e9e0458f7504e1fa32eb586402479b596f82f0e632eeffa08a95a6",
+    "permanentCriticPath": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/quality/motion/candidates/release-20261201/workflow/critic.json",
+    "permanentCriticSha256": "1b63894ee1e9e0458f7504e1fa32eb586402479b596f82f0e632eeffa08a95a6",
+    "originalReviewMethod": {
+      "independence": "Reviewer did not build either candidate. Builder hash/restoration claims were not treated as visual acceptance; historical baseline critic scores were not read or reused. Earlier rejected candidate reviews remain unchanged.",
+      "sourcesRead": [
+        "new candidate research-brief.md",
+        "new candidate research-manifest.json",
+        "new candidate render-brief.json",
+        "new candidate reference-observations.md",
+        "new candidate plan.json",
+        "new candidate composition.html animation/source excerpts",
+        "new candidate captions SRT",
+        "new candidate probe.json",
+        "repository baseline plans"
+      ],
+      "mediaInspection": "Fresh ffmpeg decode of each new MP4 through all frames; independent 2 fps temporal sheets; twelve selected frames per candidate at 360x640 phone scale. Compared actual visible framing, object identities, transitions and endpoint with freshly decoded repository baseline-9 and produce-v5 media and the bundled openmontage-hook / openmontage-claude-pipeline MP4 temporal sheets inspected in this independent review session. This is sampled visual frame review, not real-time playback or audio listening.",
+      "workflowTransitionSeconds": [
+        0.1,
+        1.5,
+        4.4,
+        4.8,
+        5.2,
+        5.6,
+        6.0,
+        6.4,
+        7.6,
+        10.6,
+        12.5,
+        14.5
+      ],
+      "produceTransitionSeconds": [
+        0.1,
+        2.5,
+        3.8,
+        5.5,
+        10.1,
+        10.65,
+        11.1,
+        11.5,
+        11.9,
+        12.3,
+        13.0,
+        14.5
+      ],
+      "evidenceDirectory": "/private/tmp/portfolio-motion-review-20261201/independent-decoded-fresh2",
+      "scopeLimit": "Silent technical visual proof for these fictional abstract regression fixtures only. No production-provider acceptance, narration-listening certification, paid calls or deployment. Encoding and composition hashes do not supply visual quality points."
+    }
+  },
+  "candidateMedia": {
+    "video": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/quality/motion/candidates/release-20261201/workflow/video.mp4",
+    "path": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/quality/motion/candidates/release-20261201/workflow/video.mp4",
+    "sha256": "55a769aec2f9e081ab97e8227d2cdad749d31938320b840681f7a713cec8813f",
+    "contactSheet": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/quality/motion/candidates/release-20261201/workflow/contact.png",
+    "contactSheetSha256": "30d7303aed65d3832714afe5d3dc1684f6283a960abcb57a6d78a3dbf98360a2",
+    "probe": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/quality/motion/candidates/release-20261201/workflow/probe.json",
+    "probeSha256": "d3172335294d7f6d6ec3ad804dba5e41c8a7b488b490786d837e22ded4bc5229"
+  },
+  "sourceCompatibility": {
+    "status": "verified for existing accepted fixture",
+    "repository": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild",
+    "sourceHead": "abb99304b28da3eb073facac98a4808b0682dcb1",
+    "patchPath": "/private/tmp/portfolio-home-motions-20261201/schema-repair.patch",
+    "patchSha256": "85c534a34ac42e1c8f6505e2ef6ef3c862ff0f0cd6dc8337d3a7e1fcb8d114e9",
+    "directorSha256": "2174d40d1e44ae2b7b62256a3e7e105f7b45d54e98f19ae3668759bcb12925d2",
+    "testSourceSha256": "49433dba3ebaf14b6815ea406382325fb66839e5319dc11d8819f50c1ec8386e",
+    "priorProvenancePath": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/quality/motion/candidates/release-20261201/workflow/provenance.json",
+    "priorProvenanceSha256": "cc94b9f35a51640f2a6f8c8b53a14f75bf8911206e364b36765fec5fb77f140a",
+    "provenanceTrackedInputCount": 48,
+    "changedProvenanceInputs": [
+      "proxy/app/motion_director.py"
+    ],
+    "unchangedProvenanceInputCount": 47,
+    "acceptedPackageByteComparisons": {
+      "video.mp4": true,
+      "contact.png": true,
+      "probe.json": true,
+      "plan.json": true,
+      "composition.html": true,
+      "rendered-composition.html": true,
+      "critic.json": true
+    },
+    "currentComposerReproducesAcceptedRawComposition": true,
+    "compositionSha256": "6a6ba719107dbbac61e0db99e096b5c7cde9f714802e2c8b18f413d3de9cb0ce",
+    "compositionVerificationMethod": "Independently imported current app.motion_models.MotionPlan and app.motion_compose.compose_storyboard; validated the permanent candidate plan and composed FORMATS[reel] at 15 seconds with en/fa; compared full generated UTF-8 bytes with accepted composition.html. Both exact comparisons passed.",
+    "deterministicRenderInputsUnchanged": "All 47 other provenance inputs match their recorded SHA-256, including models, composer, renderer, recipes, assets, fonts, sanitizer, transitions, subtitles, package requirements and Dockerfile.",
+    "rerenderRequiredForThisAttestation": false,
+    "rerenderReason": "The media bytes are identical to this reviewer's accepted media, unchanged deterministic render inputs are verified, and current composition generation is identical. A fresh visual render would not establish live planner/provider success and is unnecessary for retention of the exact-media judgment."
+  },
+  "codeReview": {
+    "status": "no actionable correctness defect found in the scoped Jarvis schema-repair change",
+    "actionableFindings": [],
+    "bounds": [
+      "schema_repair_used is local to one _run and shared by every ask invocation in its fallback chain; it is set before repair, allowing at most one extra logical compose/generate call for schema correction in that chain.",
+      "Jarvis repairs only DirectorError messages originating from the bounded storyboard MotionPlan ValidationError handler. UpstreamError, malformed JSON, forbidden HTML keys, missing narration, timing and sanitizer errors do not activate this new retry.",
+      "Original and repair storyboard calls both request 3000 output tokens. A corrected response follows the same normalization, MotionPlan validation, narration/timing checks, local composition and parse_motion_plan sanitizer path.",
+      "First-answer fallback ordering and 402 handling are unchanged. Production text/HTML role factories remain Jarvis-only; the retained legacy Sarovi branch is not enabled by this patch.",
+      "This is one additional logical schema call per _run, not one physical HTTP request or a job-wide call/spend guarantee. Existing JarvisTextClient transport retries remain present and unchanged."
+    ],
+    "sourceEvidence": [
+      {
+        "path": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/proxy/app/motion_director.py",
+        "lines": "858-926",
+        "reason": "shared one-repair flag, schema-only Jarvis guard, fixed token cap and unchanged validate/compose/parse path"
+      },
+      {
+        "path": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/proxy/app/motion_director.py",
+        "lines": "216-245",
+        "reason": "unchanged fallback and no-credits behavior"
+      },
+      {
+        "path": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/proxy/app/motion_director.py",
+        "lines": "340-356",
+        "reason": "full parsed plan validation and sanitizer remain required"
+      },
+      {
+        "path": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/proxy/app/motion_text.py",
+        "lines": "8-28",
+        "reason": "Jarvis-only role factories"
+      },
+      {
+        "path": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/proxy/app/jarvis.py",
+        "lines": "189-240",
+        "reason": "pre-existing low-level transport retries, unaffected by this patch"
+      },
+      {
+        "path": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/proxy/tests/test_motion.py",
+        "lines": "352-386",
+        "reason": "schema correction, cross-fallback bound and upstream-no-schema-retry coverage"
+      },
+      {
+        "path": "/Users/amirhossein/Documents/Projects/new-portfoliew-ui-rebuild/proxy/tests/test_motion.py",
+        "lines": "788-808",
+        "reason": "invalid storyboard still rejected and composer sentinel forbids premature composition"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "check": "independent focused pytest",
+      "result": "11 passed, 1 unrelated Starlette/AnyIO deprecation warning in 0.26s",
+      "scope": "Four Jarvis repair/rejection tests, Jarvis-only factory/legacy-override tests and full immutable workflow checkpoint test file; keys unset; no live providers."
+    },
+    {
+      "check": "independent malformed JSON and forbidden HTML-key cases",
+      "result": "Both rejected with exactly one logical generate call; schema repair not activated."
+    },
+    {
+      "check": "independent fallback schema correction",
+      "result": "Primary upstream failure used one call; fallback invalid schema then valid schema used two calls; successful validated plan."
+    },
+    {
+      "check": "independent sanitizer after schema correction",
+      "result": "Invalid storyboard then corrected storyboard, with a mocked local composition containing an external script: sanitizer rejected, exactly two calls. The initial reviewer test payload was too short and hit the model length gate first; the corrected full-length unsafe fixture verified the sanitizer path."
+    },
+    {
+      "check": "independent current composer identity",
+      "result": "Both generated raw documents exactly match permanent accepted files."
+    },
+    {
+      "check": "reviewed red/green logs supplied by builder",
+      "result": "Red log records 2 failed and 1 passed before repair; targeted log records 4 passed after repair. These logs were inspected, not independently rerun against the old source."
+    },
+    {
+      "check": "completed full motion regression suite supplied by builder",
+      "path": "/tmp/portfolio-jarvis-schema-final.log",
+      "sha256": "68ec415596e94cbd9503b92b0ad89af05f5403ea5a59f9599df59d194d48cc88",
+      "result": "520 passed, 1 unrelated warning in 156.04s. Final completed log inspected; this reviewer did not repeat the full suite."
+    },
+    {
+      "check": "independent git diff --check",
+      "result": "Passed for proxy/app/motion_director.py and proxy/tests/test_motion.py."
+    }
+  ],
+  "notes": [
+    "These eight scores and the mean are reused verbatim from this reviewer's earlier independent exact-media visual judgment, after fresh byte comparisons. No new or increased visual scores are assigned.",
+    "Fresh source audit and independent deterministic composition reproduction support retention of the existing accepted media assessment. Historical critics and provenance files are not rewritten.",
+    "The proposed change affects how a planner may correct one schema-invalid response. It does not alter the accepted fixture plans, recipes, assets, renderer or media. It also does not prove that a live model will return a usable correction.",
+    "The two reported VPS Jarvis attempts failed planning and produced no video; those failures are user/parent-provided context, not independently certified by this source-only review. These existing media remain 15-second silent technical fixtures, not the requested new real five-second production films.",
+    "No provider calls, Sarovi use, repository edits, deployment or runtime mutations were performed by this reviewer."
+  ],
+  "limitations": [
+    "No fresh live planner/provider/UI execution.",
+    "No five-second render or acceptance.",
+    "No audio-listening certification.",
+    "No deployed-source verification by this reviewer.",
+    "Compatibility is bound to the exact source/media hashes recorded here; later changes invalidate the attestation."
+  ],
+  "releaseCriteria": {
+    "minimumEveryCategory": 9,
+    "minimumMean": 9,
+    "noHardFailures": true
+  }
+}

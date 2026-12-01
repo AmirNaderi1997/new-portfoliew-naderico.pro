@@ -1,0 +1,30 @@
+{
+  "id": "09fd546a14db413d867654eb0c28ba9f",
+  "status": "failed",
+  "progress": 0.0,
+  "format": "square",
+  "duration": 5,
+  "category": "general",
+  "category_confidence": 1.0,
+  "category_reason": "Selected by you",
+  "title": "From Net to Cube",
+  "video_size": null,
+  "error": "failed",
+  "stage": "planning",
+  "audio": {
+    "mode": "none",
+    "language": "en",
+    "voice": "",
+    "voice_gender": "female",
+    "tone": "warm",
+    "subtitles": "none",
+    "reason": "",
+    "user_set": ["audio_mode", "subtitles"],
+    "mode_used": "",
+    "music_model": "",
+    "timing_method": "",
+    "note": ""
+  },
+  "quality": null,
+  "files": null
+}

@@ -1,0 +1,94 @@
+{
+  "critic": "independent",
+  "referenceId": "openmontage-claude-pipeline",
+  "verdict": "reject",
+  "scores": {
+    "research_fidelity": 3,
+    "reference_fidelity": 4,
+    "concept_specificity": 3,
+    "product_authenticity": 10,
+    "mobile_readability": 8,
+    "composition": 8,
+    "motion_causality": 3,
+    "material_restraint": 7
+  },
+  "hardFailures": [
+    "Requested causal service mechanism is absent: no clearly tracked input token travels into a gate and no three organized golden output blocks emerge. A central purple perforated shape rotates and morphs while small outline symbols appear/fade. This does not depict request processing causing a structured response.",
+    "Candidate does not use the documented connected pipeline mechanism or a convincing equivalent: the central object stays in roughly one place while cycling square/ring outlines; surrounding orbital arcs and an occasional inner symbol do not establish connected input, processing and output stages.",
+    "A pale purple cast-shadow ellipse is visibly used beneath the shape. The skill explicitly prohibits colored shadows. The film is otherwise flat, without glow or glass."
+  ],
+  "notes": [
+    "The actual request specifies one purple token moving along a line into a geometric processing gate and emerging as three organized golden blocks. The current source and web media contain no visible three-block golden result. Mustard and peach are also absent from the dominant visible artwork.",
+    "Fresh frames show one large purple rounded square with a round aperture at 0–0.4s; the aperture shifts toward the lower-left during rotation; the outer shape becomes a ring around 1.5–2.1s, returns toward a rounded square around 2.5–3.5s, then becomes a large circle with a low circular cutout by 4–4.9s. Small outlined squares/circles appear and fade inside it. The repeated deformation is observable, but does not demonstrate the requested processing causality.",
+    "The ending holds a purple circular body with a low opening. It is not a structured response or three golden blocks. No subtitle or external service label could establish an action that the film does not show.",
+    "At 360x270 the large purple silhouette reads clearly and has a confident footprint. Faint outline symbols and orbit arcs are less legible; some arcs cross the original square boundary. The primary silhouette is not clipped in the inspected web frames.",
+    "Compared with freshly decoded openmontage-claude-pipeline, the candidate lacks the reference's sequentially connected work surfaces, visible progress from stage to stage and meaningful output. Similar purple coloration or a centered ring does not constitute mechanism fidelity.",
+    "No fabricated real product, dashboard, person, metrics, prices or proof appear. Product authenticity receives 10 for this bounded abstract context only. That does not offset the missed conceptual request.",
+    "Arithmetic mean is 5.75, with multiple categories below 8 and hard failures present. Reject under the supplied frontend-sample criterion. No backend release score or 9.5 claim is involved.",
+    "Honest alternative description: a rotating purple shape and aperture morph study. It can illustrate that the actual tool rendered geometric motion, but cannot honestly be presented as a service-processing or data-transformation demonstration. The original review remains rejected; relabeling alone does not establish a skill-floor pass."
+  ],
+  "improvements": [
+    "Any separately authorized future generation must visibly preserve one input token, its passage through a distinct gate, and a stable three-block golden output; the current media must not be locally reauthored to imply this occurred.",
+    "Remove decorative orbiting arcs unless they trace a necessary route, and use neutral rather than purple cast shadow.",
+    "Do not publish this exact film under a claim that a request becomes an organized response. If retained as a tool-capability artifact, describe only its visible shape morphing and preserve the failed-brief verdict."
+  ],
+  "averageScore": 5.75,
+  "reviewMethod": {
+    "independence": "Reviewer did not author, render, deploy or package the candidate. No provider calls, repository edits or source-media edits were made.",
+    "protocol": "Applied motion-graphics references/visual-critic.md and critic-output template. Read generation request/provenance, research/manifest/render brief/reference observations and probe; inspected supplied contact/temporal sheets.",
+    "freshMediaInspection": "Decoded the complete current source and web streams with ffmpeg, independently extracted source at 320x320 and padded web at 360x270, and inspected both fresh timestamped sheets. Freshly decoded openmontage-claude-pipeline at 2 fps and inspected it for causal-reference comparison.",
+    "timestampsSeconds": [
+      0,
+      0.2,
+      0.4,
+      0.65,
+      0.9,
+      1.2,
+      1.5,
+      1.8,
+      2.1,
+      2.5,
+      3,
+      3.5,
+      4,
+      4.5,
+      4.9
+    ],
+    "evidenceDirectory": "/private/tmp/portfolio-home-motions-20261201/service/independent-review",
+    "technicalVerification": "Both files are five seconds and 150 frames at 30fps. Source is 1080x1080; web is 1440x1080 and video-only. Actual source/web SHA-256 values match generation.json.",
+    "limits": "Sampled temporal visual inspection, not continuous real-time playback or audio listening. Provenance is read from local generation records and hash-checked; reviewer did not independently verify VPS/provider routing. Full-page integration has not been reviewed."
+  },
+  "candidateMedia": {
+    "video": "/private/tmp/portfolio-home-motions-20261201/service/video.mp4",
+    "path": "/private/tmp/portfolio-home-motions-20261201/service/video.mp4",
+    "sha256": "b90c547db9e42818e9e46ee5f7a208717bd7298b3a0d4fc4d71dded96b7a64fb",
+    "contactSheet": "/private/tmp/portfolio-home-motions-20261201/service/contact.png",
+    "contactSheetSha256": "1193f265af18fbe3f7e8ade4b9c2bb9e6a5168b84c0b6f934baae722c5d4f018",
+    "probe": "/private/tmp/portfolio-home-motions-20261201/service/probe.json",
+    "probeSha256": "f6b89890951ba9bbbed71a9ead7cf61a42db0b0331b0f18d4d451f992cef7798"
+  },
+  "sourceMedia": {
+    "video": "/private/tmp/portfolio-home-motions-20261201/service/source-video.mp4",
+    "sha256": "63d085e6b2bce82e9b5cfb71df6701ae027812b37abd3efeb488c078e2876262",
+    "jobId": "33449c0dad1a41d9851f41494eab83f3",
+    "generationRecord": "/private/tmp/portfolio-home-motions-20261201/service/generation.json",
+    "generationRecordSha256": "f6a8d0253e19613f6699d3a8a799c75781dd20ce3eee077bd9415f740ba3167b"
+  },
+  "alternativeScopeAssessment": {
+    "description": "Abstract rotating purple shape and aperture morph study",
+    "doesNotDemonstrate": [
+      "Service processing",
+      "Input-to-three-organized-output transformation",
+      "Data processing"
+    ],
+    "separateSkillPassEstablished": false,
+    "reason": "The original brief and scores are retained. The generic shape cycling, decorative orbits and prohibited colored shadow do not establish independent acceptance under an alternative label."
+  },
+  "releaseCriteria": {
+    "scope": "frontend five-second Home service sample only",
+    "minimumEveryCategory": 8,
+    "minimumMean": 8.5,
+    "noHardFailures": true
+  },
+  "reviewedAtUtc": "2026-12-01T11:58:14.512572+00:00"
+}

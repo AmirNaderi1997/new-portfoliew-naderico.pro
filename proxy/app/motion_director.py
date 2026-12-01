@@ -535,12 +535,12 @@ class MotionDirector:
 
     @property
     def can_critique(self) -> bool:
-        return any(getattr(client, "provider", "") == "sarovi" and
+        return any(getattr(client, "provider", "") == "jarvis" and
                    callable(getattr(client, "generate_images", None)) for client in self._clients)
 
     async def critique(self, *, brief: str, plan: MotionPlan, frames: list[bytes]) -> CreativeCritique | None:
-        """One Sarovi vision review; Jarvis is reserved for the HTML writer."""
-        client = next((item for item in self._clients if getattr(item, "provider", "") == "sarovi" and
+        """One optional vision review through the configured Jarvis motion client."""
+        client = next((item for item in self._clients if getattr(item, "provider", "") == "jarvis" and
                        callable(getattr(item, "generate_images", None))), None)
         if client is None or len(frames) != 4:
             return None
@@ -857,7 +857,10 @@ class MotionDirector:
 
     async def _run(self, user: str, spec: FormatSpec, duration: int, *, narration_required: bool = False,
                    speech_pacing: bool = False, visual: str = "motion") -> MotionPlan:
+        schema_repair_used = False
+
         async def ask(client: TextClient) -> MotionPlan:
+            nonlocal schema_repair_used
             if getattr(client, "provider", "") in {"jarvis", "sarovi"} and getattr(client, "model", ""):
                 async def compose(request: str) -> MotionPlan:
                     if speech_pacing:
@@ -900,14 +903,20 @@ class MotionDirector:
                     return parse_motion_plan(json.dumps({**validated.model_dump(exclude={"html"}), "html": document}, ensure_ascii=False),
                                              spec, duration, narration_required=narration_required)
 
-                if getattr(client, "provider", "") == "sarovi" and str(client.model).endswith("sonnet-5"):
+                provider = getattr(client, "provider", "")
+                if provider == "jarvis" or (provider == "sarovi" and str(client.model).endswith("sonnet-5")):
                     try:
                         return await compose(user)
                     except DirectorError as exc:
-                        # Retry the stronger model once with a bounded schema hint. Do not send
-                        # its previous full response back or pay Haiku to repeat the same mistake.
+                        if provider == "jarvis" and not str(exc).startswith("storyboard failed validation ("):
+                            raise
+                        # One schema repair across the whole fallback chain. The corrected
+                        # response passes all original validation, sanitizer and media gates.
+                        if schema_repair_used:
+                            raise
+                        schema_repair_used = True
                         reason = str(exc)[:240]
-                        log.info("motion storyboard retrying sarovi Sonnet (%s)", reason)
+                        log.info("motion storyboard retrying %s/%s once (%s)", provider, client.model, reason)
                         return await compose(user + "\nYour previous storyboard was rejected: " + reason
                                              + ". Return the COMPLETE corrected JSON storyboard, with no HTML.")
                 return await compose(user)

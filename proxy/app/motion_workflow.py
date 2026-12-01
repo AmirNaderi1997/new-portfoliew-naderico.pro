@@ -3,6 +3,7 @@ from __future__ import annotations
 import html
 import re
 from .motion_models import MotionPlan
+from . import motion_workflow_reference as reference
 
 _WORKFLOW = re.compile(r"\b(?:tasks?|workflow|teamwork|daily plan|team(?:'s)? work|scattered work)\b|گردش.?کار|وظایف|کارهای تیم|برنامه.?روز", re.I)
 
@@ -33,6 +34,8 @@ def _title_size(title: str) -> int:
 
 
 def workflow_markup(lang: str = "en", items: list[str] | None = None, team: list[str] | None = None) -> str:
+    if not items and not team:
+        return reference.workflow_markup()
     lang = lang if lang in _ITEMS else "en"
     items = (list(items or []) + _ITEMS[lang])[:6] if len(items or []) < 6 else list(items)[:6]
     team = (list(team or []) + _TEAM[lang])[:3] if len(team or []) < 3 else list(team)[:3]
@@ -129,7 +132,9 @@ def workflow_headline_size(text: str, compact: bool) -> int | None:
     return 68 if compact else 92
 
 
-def workflow_tweens(duration: int, has_background: bool, scene_starts: list[float] | None = None, *, rtl: bool = False) -> list[str]:
+def workflow_tweens(duration: int, has_background: bool, scene_starts: list[float] | None = None, *, rtl: bool = False, detailed: bool = True) -> list[str]:
+    if not detailed:
+        return reference.workflow_tweens(duration, has_background)
     # Each rectangle stays the same object from scattered source to finished plan.
     # Six tasks organize into three paired lanes; connections and priorities follow.
     tweens = ["tl.set('#world',{scale:1.08},0);"]

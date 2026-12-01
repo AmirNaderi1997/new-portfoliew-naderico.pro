@@ -12,6 +12,7 @@ from .motion_models import FormatSpec, MotionPlan, Scene
 from .motion_dynamic import effect_markup, effect_tweens, motion_pace, resolved_effect
 from .motion_produce import PRODUCE_CSS, is_produce_delivery, produce_colors, produce_markup, produce_tweens
 from .motion_workflow import WORKFLOW_CSS, is_workflow, workflow_headline_size, workflow_markup, workflow_tweens
+from . import motion_workflow_reference
 
 
 _MODE_WORDS = {
@@ -410,7 +411,8 @@ def _mechanism_tweens(plan: MotionPlan, duration: int, has_background: bool, sce
     if is_produce_delivery(plan):
         return produce_tweens(duration)
     if mechanism == "assembly" and is_workflow(plan):
-        return workflow_tweens(duration, has_background, [float(scene.start) for scene in plan.scenes], rtl=lang == "fa")
+        return workflow_tweens(duration, has_background, [float(scene.start) for scene in plan.scenes],
+                               rtl=lang == "fa", detailed=bool(plan.concept.items or plan.concept.team))
     if mechanism == "assembly" and visual_only:
         return _visual_assembly_tweens(duration, has_background)
     camera = {
@@ -741,7 +743,8 @@ html,body{{margin:0;background:var(--bg);color:var(--fg);font-family:'{font}',sa
 .language-editorial .subject-symbol{{stroke-width:6}}
 .topology-diagonal .data-bars{{transform:skewY(-8deg)}}.topology-split_field .morph-core{{left:12%}}.topology-layered_depth .editorial-block{{transform:rotate(-8deg)}}
 """
-    style += WORKFLOW_CSS
+    style += (motion_workflow_reference.WORKFLOW_CSS
+              if workflow and not (plan.concept.items or plan.concept.team) else WORKFLOW_CSS)
     if footage:
         style += (".background-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"
                   "#root{background:#101014;background-image:none}"

@@ -14,10 +14,8 @@ export const SkillsPage = () => {
 
   return (
     <>
-      <header className="motion-rise">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          {t(ui.skillsHeading)}
-        </h1>
+      <header className="page-intro">
+        <h1 className="page-title">{t(ui.skillsHeading)}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-fg-muted sm:text-base">
           {t(ui.skillsIntro)}
         </p>

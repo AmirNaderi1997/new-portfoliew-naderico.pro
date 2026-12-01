@@ -26,12 +26,10 @@ export const ResumePage = () => {
     <>
       <header
         data-print="hide"
-        className="motion-rise flex flex-wrap items-end justify-between gap-4"
+        className="page-intro flex flex-wrap items-end justify-between gap-4"
       >
         <div>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {t(ui.resumeHeading)}
-          </h1>
+          <h1 className="page-title">{t(ui.resumeHeading)}</h1>
           <p className="mt-2 text-sm text-fg-subtle">{t(ui.printHint)}</p>
         </div>
         <button
@@ -48,8 +46,15 @@ export const ResumePage = () => {
         file renders as a document on screen and as a CV on paper. `prose-table` keeps
         the skills table readable at 360px by letting it scroll rather than squashing.
       */}
-      <div className="resume mt-10 max-w-3xl">
-        <Markdown remarkPlugins={[remarkGfm]}>{hideBrackets(RESUME[language])}</Markdown>
+      <div className="resume mt-10">
+        <Markdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            h1: ({ children }) => <h2 className="resume-name">{children}</h2>,
+          }}
+        >
+          {hideBrackets(RESUME[language])}
+        </Markdown>
       </div>
     </>
   );

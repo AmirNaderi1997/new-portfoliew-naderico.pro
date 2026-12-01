@@ -1,0 +1,81 @@
+{
+  "critic": "independent",
+  "referenceId": "openmontage-hook",
+  "verdict": "pass",
+  "scores": {
+    "research_fidelity": 9,
+    "reference_fidelity": 8,
+    "concept_specificity": 8,
+    "product_authenticity": 10,
+    "mobile_readability": 9,
+    "composition": 8,
+    "motion_causality": 8,
+    "material_restraint": 10
+  },
+  "hardFailures": [],
+  "notes": [
+    "Actual decoded source and web media show three consistent flat shapes: a lilac arch, mustard circle and peach quarter-disc. They separate, reveal matching target silhouettes and curved guides, then rotate/translate into one balanced geometric mark. No words, fabricated UI, logos, metrics, people or unsupported product proof appear.",
+    "At 0–0.4s the three shapes overlap in a compact starting cluster; by 0.9–1.5s they have separated. Around 1.8–2.5s the target geometry and connecting guide curves become visible. By 3.5s all three pieces have aligned; by 4.5–4.9s a fine bounding square and small anchor dot hold the final pattern. This is visible assembly/state change rather than only a camera zoom.",
+    "The connected-world and consolidation mechanism is a legitimate abstract inheritance from openmontage-hook. The candidate uses much simpler camera grammar and less developed causal work than the reference: matching silhouettes cue where objects belong, while the actual motion is a direct placement rather than an elaborate transformation. Reference fidelity and motion causality are therefore 8, not reference-level 9–10 claims.",
+    "At 360x270 web destination scale the silhouettes and colors are immediately distinguishable. The thin dotted targets and guides are faint and not reliably readable, but the large pieces alone carry the essential gather-and-align action. No essential text requires reading.",
+    "The final mark is centered and stable, with ample warm-paper breathing room. It occupies about one third of the padded web width; acceptable for a small integrated portfolio study, though the target/frame detail is under-scaled and the final footprint could be more confident. Composition is 8.",
+    "The data-to-pattern label is interpretive: the film visibly communicates scattered pieces becoming an ordered pattern, but does not show real data, a chart or a uniquely identifiable data-processing operation. Concept specificity is 8 because this could also represent general organization or design assembly.",
+    "The requested lilac/mustard/peach and warm flat surface are present. No glow, gradients, glass, neon or luminous accents are visible. Material restraint is 10 within this bounded abstract brief; product authenticity is 10 because no authentic external product is claimed or imitated.",
+    "The opening contains a short hold before separation, so it only partially follows the research note to open already in action. The overall five-second sequence remains readable and finishes with a settled result.",
+    "Arithmetic mean is 8.75, every category is >=8, and no hard failure was observed. This passes the frontend-sample criterion only. It supplies no new backend pipeline-family score or 9.5 source-pipeline acceptance."
+  ],
+  "improvements": [
+    "For a future separately authorized generation, make the opening immediately active and enlarge the final assembled pattern modestly within the original tool output.",
+    "Make guide paths more legible or remove reliance on them; a brief contact/locking consequence would make the causal assembly stronger.",
+    "Use external page copy to describe the abstraction accurately as pieces becoming an ordered pattern, rather than implying real data analysis."
+  ],
+  "averageScore": 8.75,
+  "reviewMethod": {
+    "independence": "Reviewer did not author, render, deploy or package the film. No provider calls or repository edits were made.",
+    "protocol": "Read motion-graphics references/visual-critic.md and templates/critic-output.example.json; inspected candidate research/manifest/render brief/reference observations, generation.json, actual job-status artifact, supplied contact/temporal sheets and current source/web media.",
+    "freshMediaInspection": "Decoded the complete current source-video.mp4 and video.mp4 streams with ffmpeg, then independently extracted timestamped source frames at 320x320 and padded-web frames at 360x270. Inspected both fresh sheets. Freshly decoded openmontage-hook into a 2 fps comparison sheet and inspected its contact sheet.",
+    "timestampsSeconds": [
+      0,
+      0.2,
+      0.4,
+      0.65,
+      0.9,
+      1.2,
+      1.5,
+      1.8,
+      2.1,
+      2.5,
+      3,
+      3.5,
+      4,
+      4.5,
+      4.9
+    ],
+    "evidenceDirectory": "/private/tmp/portfolio-home-motions-20261201/data/independent-review",
+    "technicalVerification": "Both source and web are five seconds and 150 frames at 30fps. Source is 1080x1080; web is 1440x1080 and has no audio stream. Actual SHA-256 values match generation.json.",
+    "limits": "Sampled temporal visual inspection, not continuous real-time playback or audio listening. Job provenance was read from supplied local API/status artifacts and hash-checked; reviewer did not independently access the VPS or establish provider billing/routing. Full page integration has not been reviewed."
+  },
+  "candidateMedia": {
+    "video": "/private/tmp/portfolio-home-motions-20261201/data/video.mp4",
+    "path": "/private/tmp/portfolio-home-motions-20261201/data/video.mp4",
+    "sha256": "394182266e88b56cf60396c0364ce0f4ae4524bac4625b2f7ebd1ec56faf92ca",
+    "contactSheet": "/private/tmp/portfolio-home-motions-20261201/data/contact.png",
+    "contactSheetSha256": "c3a51d505c638d63aeacb58f1af6163ca39fed5034f3e6e4b798a9faa83397c9",
+    "probe": "/private/tmp/portfolio-home-motions-20261201/data/probe.json",
+    "probeSha256": "e91c8fcc79e2450307fb9f6f7a75c8b4057aa9ae41ebaff6e3d9e7909e69d3be"
+  },
+  "sourceMedia": {
+    "video": "/private/tmp/portfolio-home-motions-20261201/data/source-video.mp4",
+    "sha256": "1b79bc4e7cde3e0b58e9d16eb13c1545ef5d004f705d48d066a3175d9f103910",
+    "jobId": "c4029216bddd420ca9ec6206fa2fc0b5",
+    "generationRecord": "/private/tmp/portfolio-home-motions-20261201/data/generation.json",
+    "generationRecordSha256": "29da23d83498c467a6687422aaf956943aa2ce00ecfce84bcd359df0cd848686"
+  },
+  "releaseCriteria": {
+    "scope": "frontend five-second Home sample only",
+    "minimumEveryCategory": 8,
+    "minimumMean": 8.5,
+    "noHardFailures": true
+  },
+  "reviewedAtUtc": "2026-12-01T11:56:32.460678+00:00"
+}

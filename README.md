@@ -13,7 +13,7 @@ typeface changes with the language.
 - **Stack:** React 19 · React Router · Vite · TypeScript · Tailwind CSS v4
 - **Tests:** Vitest + Testing Library (jsdom) and Playwright (real browser)
 - **Fonts:** Inter (English), Vazirmatn (Persian)
-- **Theme:** dark-first, with a light mode toggle
+- **Theme:** local-time automatic mode (07:00–19:00 light, night dark), plus persisted light/dark overrides
 - **Deploy:** Nginx on the VPS; the GitHub Pages workflow remains available
 
 The site is driven entirely by typed content derived from the resumes in `content/`.
@@ -162,48 +162,45 @@ Prompts/README.md   Task handoff template
 
 ## Deployment
 
-The Playground now includes a Media Downloader and a general bilingual AI Chatbot.
-The downloader uses the existing `/api/dl/` FastAPI routes and a private Xray sidecar
-for YouTube/Instagram egress. The chatbot uses `/api/chat` with Sarovi streaming and
-portfolio retrieval only when a question concerns Amirhossein's work. The current
-deployment steps and Nginx switch are in [proxy/README.md](proxy/README.md).
+Nginx serves `/opt/portfolew-online/current-web`, a symlink to an immutable release
+under `/opt/portfolew-online/releases`. Clean React Router URLs fall back to
+`index.html`; `/api/` is forwarded to the existing backend on loopback port 8788.
+A frontend release does not require backend, container or Nginx changes.
 
-The live site is served from `/var/www/portfolew` by Nginx on the VPS. Nginx serves clean
-React Router URLs through `index.html`, redirects HTTP to HTTPS, and forwards `/api/` to
-the Compose-managed `art-proxy` container on loopback port `8788`. The Compose project
-lives at `/opt/portfolew-playground/proxy`; its private mode-`0600` `.env` and persistent
-`art_proxy_data` volume stay on the VPS. Certbot manages the TLS certificate.
-
-To publish a new frontend build from the working tree:
+Build from a clean, committed checkout with same-origin API paths:
 
 ```bash
+npm ci
 VITE_PLAYGROUND_API_URL=/api VITE_ART_API_URL=/api npm run build
-rsync -az --delete --no-owner --no-group dist/ root@188.121.111.13:/var/www/portfolew/
 ```
 
-Deploy only from a clean checkout pinned to the intended `main` commit. Before changing
-production, back up the current proxy files, mode-`0600` `.env`, frontend, and Nginx
-configuration, and tag the current `art-proxy` image for rollback. Then use
-`proxy/deploy/update-vps.sh` to update and rebuild `art-proxy`. Keep the VPS `.env`,
-`art_proxy_data` volume, TLS files, and rollback artifacts intact. Verify the exact
-container code/configuration, local and public health endpoints, recent logs, and the
-public Playground route without starting a paid generation.
+Before deployment, confirm the actual Nginx root and current symlink target, check
+`/api/health` and `/api/ready`, and archive the current release. Upload `dist/` to a
+new, uniquely named release directory. Never upload over the current release.
+Atomically replace the symlink with `ln -sfn <new-release> current-web.tmp` followed
+by `mv -T current-web.tmp current-web`, from `/opt/portfolew-online`.
 
-`.github/workflows/deploy.yml` still publishes a separate GitHub Pages build on pushes to
-`main`. It does not update the VPS.
+Record the prior release and backup path. Roll back by performing the same atomic
+symlink switch to the prior release. Verify deep links, assets, both languages and
+the API after switching. Nginx needs no reload when only the symlink changes.
+
+GitHub Pages publication is manual-only through `workflow_dispatch`; it does not
+update the VPS. Merge via PR under the repository's CI rules. The inherited motion
+checkpoint must not be refreshed merely to make a frontend PR green.
+
+The animated hero diagram is regenerated from its native SVG source with
+`node scripts/generate-system-flow.mjs`. It emits light/dark GIFs and static PNG
+posters in `public/illustrations/`. Reduced-motion users receive the poster, and
+other visitors can pause the animation.
 
 ## Secrets
 
 The frontend has no secrets. Anything prefixed `VITE_` is compiled into the public bundle
-and visible to every visitor. The proxy holds its Sarovi key only in the server-side
-environment file; never put it in Git or a `VITE_` variable. See `proxy/README.md`.
+and visible to every visitor. Provider keys remain only in the server-side environment; motion generation uses Jarvis only; never put it in Git or a `VITE_` variable. See `proxy/README.md`.
 
 ## Current status
 
-**Stage 2 — pages, design and the full resume.** All 26 projects and all 15 skill groups
-from the resume are mapped, with a detail page per project, a filterable projects index, a
-skills page, and a printable resume page rendered from the markdown itself. Dark-first
-design with a light toggle, verified in a real browser in both languages at 1280px and
-360px — see `docs/screenshots/`.
-
-Next: the Playground (`RoadMap.md`, Stage 3). The nav slot is already in place.
+The portfolio has 22 resume projects, 15 skill groups and 12 working Playground demos.
+The connected mosaic UI supports English/Persian, RTL, both themes and a printable
+resume. The data → service → product diagram is a small looping GIF with pause/resume
+and a static reduced-motion poster. Home also includes one real five-second VPS-generated motion sample, with pause/resume, viewport pausing and a static poster. Theme defaults follow the visitor's local clock, with a manual override. See [the rebuild and release evidence](docs/ui-rebuild-2026-12.md).

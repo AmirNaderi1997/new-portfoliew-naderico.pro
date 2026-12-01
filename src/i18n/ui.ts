@@ -5,9 +5,41 @@ import type { Localized } from '../content/types';
  * Resume content lives in src/content; nothing here duplicates it.
  */
 export const ui = {
+  flowData: { en: 'Data', fa: 'داده' },
+  flowService: { en: 'Service', fa: 'سرویس' },
+  flowProduct: { en: 'Product', fa: 'محصول' },
+  startHere: { en: 'Start with this project', fa: 'از این پروژه شروع کنید' },
+  readCaseStudy: { en: 'Explore the project', fa: 'دیدن جزئیات پروژه' },
+  tryTools: { en: 'Try something I built', fa: 'چیزی که ساخته‌ام را امتحان کنید' },
+  tryChat: { en: 'AI chat', fa: 'گفت‌وگو با هوش مصنوعی' },
+  tryDownloader: { en: 'Media downloader', fa: 'دانلودر رسانه' },
+  talkProject: { en: 'Talk about a project', fa: 'دربارهٔ یک پروژه صحبت کنیم' },
+  pauseAnimation: { en: 'Pause animation', fa: 'توقف حرکت' },
+  playAnimation: { en: 'Play animation', fa: 'پخش حرکت' },
+  playPreview: { en: 'Play preview', fa: 'پخش پیش‌نمایش' },
+  pausePreview: { en: 'Pause preview', fa: 'توقف پیش‌نمایش' },
+  motionNote: {
+    en: 'A five-second study made with my motion tool.',
+    fa: 'یک نمونهٔ پنج‌ثانیه‌ای، ساخته‌شده با ابزار موشن من.',
+  },
+  motionData: { en: 'Pieces finding their place', fa: 'از پراکندگی تا نظم' },
+  motionDuration: { en: '5 seconds', fa: '۵ ثانیه' },
+  motionCreate: { en: 'Make your own motion', fa: 'موشن خودت را بساز' },
+  motionPlaybackError: {
+    en: 'The preview could not play. Try the play button again.',
+    fa: 'پیش‌نمایش پخش نشد. دکمهٔ پخش را دوباره بزنید.',
+  },
+  systemLayers: { en: 'Data, services, product', fa: 'داده، سرویس، محصول' },
+  askAi: { en: 'Ask AI', fa: 'از هوش مصنوعی بپرسید' },
+  loading: { en: 'Loading…', fa: 'در حال بارگذاری…' },
   skipToContent: { en: 'Skip to content', fa: 'پرش به محتوا' },
   switchLanguage: { en: 'Change language', fa: 'تغییر زبان' },
   switchTheme: { en: 'Change theme', fa: 'تغییر پوسته' },
+  themeAuto: { en: 'Auto', fa: 'خودکار' },
+  themeSchedule: {
+    en: 'Local time: light 07:00–19:00, dark at night',
+    fa: 'ساعت محلی: ۷ تا ۱۹ روشن، شب‌ها تاریک',
+  },
   themeDark: { en: 'Dark', fa: 'تاریک' },
   themeLight: { en: 'Light', fa: 'روشن' },
 
@@ -101,8 +133,8 @@ export const ui = {
   // Playground
   playgroundHeading: { en: 'Playground', fa: 'آزمایشگاه' },
   playgroundIntro: {
-    en: 'Small, fun, interactive projects that run entirely in your browser.',
-    fa: 'پروژه‌های کوچک، سرگرم‌کننده و تعاملی که کاملاً در مرورگر شما اجرا می‌شوند.',
+    en: 'Try AI chat, media tools, games and browser experiments.',
+    fa: 'گفت‌وگو با هوش مصنوعی، ابزارهای رسانه، بازی‌ها و تجربه‌های مرورگری را امتحان کنید.',
   },
   backToPlayground: { en: 'Back to playground', fa: 'بازگشت به آزمایشگاه' },
 

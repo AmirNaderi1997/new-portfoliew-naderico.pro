@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "status": "RESEARCH_READY",
+  "createdAt": "2026-12-01T10:30:00.729Z",
+  "cacheKey": "32a85046776a59c7ac79146b6a8fa74ab2145162d73a67f33b5189202e1bd8c7",
+  "researchMode": "abstract",
+  "visualMode": "abstract",
+  "product": "Produce delivery regression fixture",
+  "referenceId": "openmontage-claude-pipeline",
+  "brief": "/private/tmp/portfolio-motion-review-20261201/produce-production-path/.promptible/research-brief.md",
+  "briefSha": "830a68d802a975ce6735fc5bce2e6bcdead9bc8d74d9fd067d688a20af58da72",
+  "sources": [],
+  "logos": [],
+  "surfaces": []
+}

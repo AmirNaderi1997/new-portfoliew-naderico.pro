@@ -1,0 +1,17 @@
+{
+  "commit": "34f089c969a1d7a739f9a96582acc86d8b18bf5c",
+  "image": "sha256:bd594a31544e978641c06076fa36bf339b79fee4c4b2847883c648c03428dbaf",
+  "rollback": "art-proxy:before-jarvis-schema-20261201-34f089c",
+  "stage": "/opt/portfolew-playground/releases/jarvis-schema-20261201-34f089c",
+  "runtimeFiles": {
+    "motion_director.py": "2174d40d1e44ae2b7b62256a3e7e105f7b45d54e98f19ae3668759bcb12925d2",
+    "motion_compose.py": "c35e2633308fc3744e403c97af7049a3eaf8a4e40248a13a4de41a46697ac293",
+    "motion_workflow.py": "e480ca1e9a8ceeaecc923f8a32129ab507c43d6d46afadfc6843a150982bdc13",
+    "motion_workflow_reference.py": "b14770ae801c8e5e5d2172c564fe35d3da3ca2889139270f3a9dca5dafb8b671"
+  },
+  "envUnchanged": true,
+  "unrelatedMotionModulesUnchanged": true,
+  "readiness": "passed",
+  "providerPolicy": "Jarvis only",
+  "activeJobsBeforeCutover": 0
+}

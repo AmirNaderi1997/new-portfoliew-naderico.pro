@@ -1,0 +1,30 @@
+{
+  "id": "87b2f9d3f1ea41c0b850babedba254c6",
+  "status": "failed",
+  "progress": 0.0,
+  "format": "square",
+  "duration": 5,
+  "category": "general",
+  "category_confidence": 1.0,
+  "category_reason": "Selected by you",
+  "title": "Leaf Journey",
+  "video_size": null,
+  "error": "failed",
+  "stage": "planning",
+  "audio": {
+    "mode": "none",
+    "language": "en",
+    "voice": "",
+    "voice_gender": "female",
+    "tone": "warm",
+    "subtitles": "none",
+    "reason": "",
+    "user_set": ["audio_mode", "subtitles"],
+    "mode_used": "",
+    "music_model": "",
+    "timing_method": "",
+    "note": ""
+  },
+  "quality": null,
+  "files": null
+}

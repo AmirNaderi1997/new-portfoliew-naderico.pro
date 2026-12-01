@@ -1,6 +1,6 @@
 # Design direction — "Live System"
 
-Status: implemented (Nov 2026). Owner: Amirhossein Naderi. Applies to every page, EN + FA, dark + light.
+Status: historical direction, superseded by the [connected mosaic rebuild](ui-rebuild-2026-12.md). Owner: Amirhossein Naderi. Applies to every page, EN + FA, dark + light.
 
 ## 1. Research: five reference portfolios
 

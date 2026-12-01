@@ -93,7 +93,10 @@ describe('home page renders the content model', () => {
     expect(screen.getByText(pitch.en)).toBeInTheDocument();
     for (const project of featuredProjects) {
       expect(
-        screen.getByRole('heading', { level: 3, name: project.name.en }),
+        screen.getByRole('heading', {
+          level: project.slug === 'ai-render' ? 2 : 3,
+          name: project.name.en,
+        }),
       ).toBeInTheDocument();
     }
   });

@@ -10,11 +10,7 @@ export const LanguageSwitch = () => {
   const { language, setLanguage, t } = useLanguage();
 
   return (
-    <div
-      className="flex items-center gap-0.5 rounded-full border border-border-subtle bg-surface p-0.5"
-      role="group"
-      aria-label={t(ui.switchLanguage)}
-    >
+    <div className="language-switch" role="group" aria-label={t(ui.switchLanguage)}>
       {LANGUAGES.map((option) => {
         const active = option === language;
         return (
@@ -24,6 +20,7 @@ export const LanguageSwitch = () => {
             onClick={() => setLanguage(option)}
             aria-pressed={active}
             lang={option}
+            aria-label={LANGUAGE_NAME[option]}
             className={[
               'rounded-full px-2.5 py-1 text-xs font-medium transition-colors',
               active
@@ -31,7 +28,7 @@ export const LanguageSwitch = () => {
                 : 'text-fg-muted hover:bg-surface-hover hover:text-fg',
             ].join(' ')}
           >
-            {LANGUAGE_NAME[option]}
+            {option === 'en' ? 'EN' : 'فا'}
           </button>
         );
       })}

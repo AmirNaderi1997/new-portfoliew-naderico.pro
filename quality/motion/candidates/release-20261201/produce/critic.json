@@ -1,0 +1,90 @@
+{
+  "critic": "independent",
+  "referenceId": "openmontage-claude-pipeline",
+  "verdict": "pass",
+  "scores": {
+    "research_fidelity": 10,
+    "reference_fidelity": 9,
+    "concept_specificity": 10,
+    "product_authenticity": 10,
+    "mobile_readability": 9,
+    "composition": 9,
+    "motion_causality": 9,
+    "material_restraint": 10
+  },
+  "hardFailures": [],
+  "notes": [
+    "Current visible film follows the exact conceptual source: a distinctive veined olive leaf, terracotta carton, farm rows, winding route and simple home. The Persian scene headings and supplied accepted subtitle lines are visible; there are no invented real products, people, metrics, prices or proof.",
+    "The mechanism is specific to the stated farm-to-doorstep idea rather than an interchangeable editorial template: the same leaf descends into the open carton, flaps close around it, the same parcel travels past the farm to the home, the door opens, and the original leaf reappears when the carton opens. That complete concept-specific chain earns 10 for concept specificity within this fictional fixture.",
+    "Phone-scale transition inspection at 10.1, 10.65, 11.1, 11.5 and 11.9s shows the same carton approaching the persistent home, descending and settling at the doorway step. At 12.3s the door has opened; at 13s the flaps open; the leaf and open carton hold clearly by 14.5s. No disappearance, object substitution, blank handoff or abrupt house replacement was observed.",
+    "The framing has materially recovered from the earlier inspected candidate: the leaf/carton/house group is large enough to lead the phone frame and the heading/subtitle form a close lower information group. The final doorway group and two-line CTA are visibly comparable to the inspected produce-v5 baseline.",
+    "Persian headline shapes, essential silhouette and caption strings are readable at 360x640 with no observed overlap or clipping in the reviewed frames. The subtitles add the accepted narrative phrasing rather than repeating each heading verbatim.",
+    "Bundled openmontage-claude-pipeline supplies a justified connected-world inheritance: close subject, camera follow along one route, sequential work/state changes and a settled output. The adaptation preserves that mechanism in a flat farm-delivery illustration without inventing product UI.",
+    "Research fidelity and abstract authenticity earn 10 because the visible identity/action match the supplied conceptual evidence without fabricated proof. Material restraint earns 10 for flat cream/olive/terracotta/ink and quiet shadows, without prohibited glow/neon/glass effects. Reference fidelity, readability, composition and causality remain 9: the camera is simpler than the reference and the parcel's hovering travel is schematic rather than a developed physical transport action.",
+    "Independent arithmetic mean is exactly 9.5, every category is >=9, and no hard failure is present. This meets the supplied produce release floor exactly; no rounding or historical-score substitution was used."
+  ],
+  "improvements": [
+    "Optional polish: strengthen the route/contact-shadow relationship during hovering travel and hold the final step contact slightly longer before the door opens. The present abstract approach/landing remains understandable.",
+    "Treat this acceptance as specific to these rendered bytes and the fictional regression brief. Actual production narration, audio quality and provider behavior require separate evidence."
+  ],
+  "reviewMethod": {
+    "independence": "Reviewer did not build either candidate. Builder hash/restoration claims were not treated as visual acceptance; historical baseline critic scores were not read or reused. Earlier rejected candidate reviews remain unchanged.",
+    "sourcesRead": [
+      "new candidate research-brief.md",
+      "new candidate research-manifest.json",
+      "new candidate render-brief.json",
+      "new candidate reference-observations.md",
+      "new candidate plan.json",
+      "new candidate composition.html animation/source excerpts",
+      "new candidate captions SRT",
+      "new candidate probe.json",
+      "repository baseline plans"
+    ],
+    "mediaInspection": "Fresh ffmpeg decode of each new MP4 through all frames; independent 2 fps temporal sheets; twelve selected frames per candidate at 360x640 phone scale. Compared actual visible framing, object identities, transitions and endpoint with freshly decoded repository baseline-9 and produce-v5 media and the bundled openmontage-hook / openmontage-claude-pipeline MP4 temporal sheets inspected in this independent review session. This is sampled visual frame review, not real-time playback or audio listening.",
+    "workflowTransitionSeconds": [
+      0.1,
+      1.5,
+      4.4,
+      4.8,
+      5.2,
+      5.6,
+      6.0,
+      6.4,
+      7.6,
+      10.6,
+      12.5,
+      14.5
+    ],
+    "produceTransitionSeconds": [
+      0.1,
+      2.5,
+      3.8,
+      5.5,
+      10.1,
+      10.65,
+      11.1,
+      11.5,
+      11.9,
+      12.3,
+      13.0,
+      14.5
+    ],
+    "evidenceDirectory": "/private/tmp/portfolio-motion-review-20261201/independent-decoded-fresh2",
+    "scopeLimit": "Silent technical visual proof for these fictional abstract regression fixtures only. No production-provider acceptance, narration-listening certification, paid calls or deployment. Encoding and composition hashes do not supply visual quality points."
+  },
+  "candidateMedia": {
+    "video": "/private/tmp/portfolio-motion-review-20261201/produce-production-path/video.mp4",
+    "path": "/private/tmp/portfolio-motion-review-20261201/produce-production-path/video.mp4",
+    "sha256": "57d9702596192b090bbaa157bf4fa34d1b251fabb93e7e53d7b7db15eedfc700",
+    "contactSheet": "/private/tmp/portfolio-motion-review-20261201/produce-production-path/contact.png",
+    "contactSheetSha256": "c2835c9d7308dfe9a2a665ae44055e8dc036dc34f9e98b37877156850c23c64d",
+    "probe": "/private/tmp/portfolio-motion-review-20261201/produce-production-path/probe.json",
+    "probeSha256": "2eac9cb4da04e82e533db3f3094b2f17bac89b66530dba23e31fe03195e46c78"
+  },
+  "averageScore": 9.5,
+  "releaseCriteria": {
+    "minimumEveryCategory": 9,
+    "minimumMean": 9.5,
+    "noHardFailures": true
+  }
+}

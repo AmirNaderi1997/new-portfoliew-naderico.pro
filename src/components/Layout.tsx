@@ -7,8 +7,8 @@ import { ui } from '../i18n/ui';
 import { useLanguage } from '../i18n/useLanguage';
 import { LanguageSwitch } from './LanguageSwitch';
 import { ThemeToggle } from './ThemeToggle';
-import { Cursor } from '../system/Cursor';
-import { SmoothScroll } from '../system/SmoothScroll';
+import { GeometricObject } from './GeometricObject';
+import { MosaicBackdrop } from './MosaicBackdrop';
 
 const navItemClass = ({ isActive }: { isActive: boolean }): string =>
   [
@@ -29,19 +29,12 @@ export const Layout = ({ children }: { children: ReactNode }) => {
   const { t } = useLanguage();
 
   return (
-    <div className="flex min-h-screen flex-col text-start">
-      <div className="ambient" aria-hidden="true" data-print="hide">
-        <span className="ambient__blob ambient__blob--signal" />
-        <span className="ambient__blob ambient__blob--ice" />
-        <span className="ambient__blob ambient__blob--heat" />
-      </div>
-      <div className="grain" aria-hidden="true" data-print="hide" />
-      <SmoothScroll />
-      <Cursor />
+    <div className="site-shell flex min-h-screen flex-col text-start">
+      <MosaicBackdrop />
       <a
         href="#main"
         data-print="hide"
-        className="absolute start-3 top-3 z-50 -translate-y-24 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-contrast transition-transform focus:translate-y-0"
+        className="skip-link absolute start-3 top-3 z-50 -translate-y-24 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-contrast transition-transform focus:translate-y-0"
       >
         {t(ui.skipToContent)}
       </a>
@@ -54,7 +47,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
             className="site-brand me-auto inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight"
           >
             <span className="site-brand__mark" aria-hidden="true">
-              AN
+              <GeometricObject shape="tiles" />
             </span>
             <span className="site-brand__name">{t(profile.name)}</span>
           </Link>
@@ -63,7 +56,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
             aria-label={t(ui.mainNavigation)}
             className="site-nav order-last w-full sm:order-none sm:w-auto"
           >
-            <ul className="site-nav__list -ms-2 flex flex-wrap items-center gap-0.5">
+            <ul className="site-nav__list flex flex-wrap items-center gap-0.5">
               <li>
                 <NavLink to={ROUTES.home} end className={navItemClass}>
                   {t(ui.navHome)}
@@ -113,9 +106,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
           <p>
             © {new Date().getFullYear()} {t(profile.name)}
-          </p>
-          <p className="telemetry" aria-hidden="true">
-            <span className="pulse" /> naderico.pro · v2026.11
           </p>
           <p>{t(ui.footerBuiltWith)}</p>
         </div>

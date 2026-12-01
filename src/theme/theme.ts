@@ -1,10 +1,11 @@
 export type Theme = 'dark' | 'light';
+export type ThemePreference = Theme | 'auto';
 
 export const THEMES: readonly Theme[] = ['dark', 'light'];
 
 export const STORAGE_KEY = 'portfolew:theme';
 
-/** A bright studio by default; returning visitors keep their chosen theme. */
+/** Fallback for non-browser callers; browser defaults follow the local clock. */
 export const DEFAULT_THEME: Theme = 'light';
 
 /**
@@ -22,22 +23,33 @@ const storage = (): Storage | null => {
 export const isTheme = (value: unknown): value is Theme =>
   typeof value === 'string' && (THEMES as readonly string[]).includes(value);
 
-export const resolveInitialTheme = (): Theme => {
+/** Local wall-clock hours; no location permission or network request is needed. */
+export const scheduledTheme = (now = new Date()): Theme =>
+  now.getHours() >= 7 && now.getHours() < 19 ? 'light' : 'dark';
+
+export const resolveInitialPreference = (): ThemePreference => {
   try {
     const stored = storage()?.getItem(STORAGE_KEY);
-    if (isTheme(stored)) return stored;
+    if (isTheme(stored) || stored === 'auto') return stored;
   } catch {
-    // Private browsing or blocked storage: fall through to the default.
+    /* Unavailable storage still gets the local schedule. */
   }
-  return DEFAULT_THEME;
+  return 'auto';
+};
+
+export const resolveInitialTheme = (): Theme => {
+  const preference = resolveInitialPreference();
+  return preference === 'auto' ? scheduledTheme() : preference;
 };
 
 /** `data-theme` drives the token overrides in index.css. */
 export const applyThemeToDocument = (theme: Theme): void => {
   document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme);
 };
 
-export const persistTheme = (theme: Theme): void => {
+export const persistTheme = (theme: ThemePreference): void => {
   try {
     storage()?.setItem(STORAGE_KEY, theme);
   } catch {
