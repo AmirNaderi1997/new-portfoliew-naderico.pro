@@ -1,0 +1,49 @@
+{
+  "jobId": "33449c0dad1a41d9851f41494eab83f3",
+  "api": "https://naderico.pro/api/motion",
+  "request": {
+    "prompt": "Visual-only process in one continuous world: one purple token moves along a line into a large geometric processing gate; it rotates through the gate and emerges as three organized golden blocks. Action causes the change. Warm off-white, lilac, mustard, peach. Final hold. No text, numbers, UI, logos, glow or gradients.",
+    "lang": "en",
+    "format": "square",
+    "visual": "motion",
+    "duration": 5,
+    "category": "general",
+    "style": "minimal",
+    "audio_mode": "none",
+    "voice": "auto",
+    "language": "auto",
+    "subtitles": "none"
+  },
+  "sourceVideoSha256": "63d085e6b2bce82e9b5cfb71df6701ae027812b37abd3efeb488c078e2876262",
+  "generation": "Real current public tool on VPS; Jarvis only",
+  "durationSeconds": 5,
+  "webPackaging": {
+    "command": [
+      "ffmpeg",
+      "-y",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-i",
+      "/private/tmp/portfolio-home-motions-20261201/service/source-video.mp4",
+      "-vf",
+      "pad=1440:1080:180:0:color=0xf8f2e8",
+      "-an",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "slow",
+      "-crf",
+      "20",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "/private/tmp/portfolio-home-motions-20261201/service/video.mp4"
+    ],
+    "sourceUnchangedSha256": "63d085e6b2bce82e9b5cfb71df6701ae027812b37abd3efeb488c078e2876262",
+    "webSha256": "b90c547db9e42818e9e46ee5f7a208717bd7298b3a0d4fc4d71dded96b7a64fb",
+    "paddingColor": "0xf8f2e8",
+    "scope": "Same complete square film, uncropped, padded with source background; silent audio stream removed; web transcode only. No scene edits or replacement motion."
+  }
+}

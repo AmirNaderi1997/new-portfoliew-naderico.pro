@@ -20,3 +20,7 @@ docs/motion-samples/creative/review-2026-10-23/*.composition.html
 # Hashed visual acceptance artifacts retain their reviewed bytes.
 quality/motion/baseline-9/
 quality/motion/candidates/
+
+# Exact source media, probes and independent critic receipts for the Home film.
+docs/motion-samples/home-20261201/data/
+docs/motion-samples/home-20261201/rejected-service/

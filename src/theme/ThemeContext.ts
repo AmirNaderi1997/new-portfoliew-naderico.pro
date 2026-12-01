@@ -1,9 +1,11 @@
 import { createContext } from 'react';
 
-import type { Theme } from './theme';
+import type { Theme, ThemePreference } from './theme';
 
 export type ThemeContextValue = {
   theme: Theme;
+  preference: ThemePreference;
+  setPreference: (preference: ThemePreference) => void;
   setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
 };

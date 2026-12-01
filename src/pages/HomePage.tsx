@@ -7,6 +7,7 @@ import { heroCopy, highlights, stackLine } from '../content/highlights';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import { ProjectGrid } from '../components/ProjectGrid';
 import { SystemSculpture } from '../components/SystemSculpture';
+import { MotionStudy } from '../components/MotionStudy';
 import { GeometricObject } from '../components/GeometricObject';
 import { Section } from '../components/Section';
 import { SkillGroups } from '../components/SkillGroups';
@@ -117,6 +118,20 @@ export const HomePage = () => {
           <span key={item}>{item}</span>
         ))}
       </div>
+
+      <section className="motion-showcase" aria-labelledby="motion-study-heading">
+        <div className="motion-showcase-copy">
+          <h2 id="motion-study-heading">{t(ui.motionData)}</h2>
+          <p>{t(ui.motionNote)}</p>
+          <Link
+            to={`${ROUTES.playgroundProject('generative-art')}?mode=motion`}
+            className="text-link"
+          >
+            {t(ui.motionCreate)}
+          </Link>
+        </div>
+        <MotionStudy />
+      </section>
 
       <Section
         id="featured"

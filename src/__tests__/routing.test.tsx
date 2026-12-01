@@ -131,13 +131,17 @@ describe('routing', () => {
 });
 
 describe('theme', () => {
-  it('starts light and toggles to dark, persisting the choice', async () => {
+  it('keeps a saved light choice and lets the visitor select dark', async () => {
+    window.localStorage.setItem(THEME_KEY, 'light');
     const user = userEvent.setup();
     renderAt('/');
 
     expect(document.documentElement.dataset.theme).toBe('light');
 
-    await user.click(screen.getByRole('button', { name: /change theme/i }));
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: /change theme/i }),
+      'dark',
+    );
 
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(window.localStorage.getItem(THEME_KEY)).toBe('dark');

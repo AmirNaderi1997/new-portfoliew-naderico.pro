@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f7f9fd" />
 
     <title>Amirhossein Naderi — Python Backend &amp; AI Engineer</title>
@@ -46,14 +47,18 @@
     </script>
 
     <!--
-      Applied before first paint so a visitor who chose light mode does not see a dark
-      flash. The app's ThemeProvider is the source of truth from hydration onwards.
+      Apply the saved choice or local day/night schedule before first paint.
+      ThemeProvider keeps the clock and explicit overrides current afterwards.
     -->
     <script>
+      var hour = new Date().getHours();
+      document.documentElement.dataset.theme = hour >= 7 && hour < 19 ? 'light' : 'dark';
+      document.documentElement.dataset.themePreference = 'auto';
       try {
         var stored = localStorage.getItem('portfolew:theme');
         if (stored === 'light' || stored === 'dark') {
           document.documentElement.dataset.theme = stored;
+          document.documentElement.dataset.themePreference = stored;
         }
         var lang = localStorage.getItem('portfolew:language');
         if (lang === 'fa' || lang === 'en') {
@@ -61,8 +66,11 @@
           document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
         }
       } catch (error) {
-        /* Private browsing: the defaults above stand. */
+        /* Unavailable storage still follows the local clock. */
       }
+      document.documentElement.style.colorScheme = document.documentElement.dataset.theme;
+      document.querySelector('meta[name="color-scheme"]').content =
+        document.documentElement.dataset.theme;
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

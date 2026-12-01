@@ -13,7 +13,7 @@ typeface changes with the language.
 - **Stack:** React 19 · React Router · Vite · TypeScript · Tailwind CSS v4
 - **Tests:** Vitest + Testing Library (jsdom) and Playwright (real browser)
 - **Fonts:** Inter (English), Vazirmatn (Persian)
-- **Theme:** light and dark modes, with the choice persisted
+- **Theme:** local-time automatic mode (07:00–19:00 light, night dark), plus persisted light/dark overrides
 - **Deploy:** Nginx on the VPS; the GitHub Pages workflow remains available
 
 The site is driven entirely by typed content derived from the resumes in `content/`.
@@ -196,12 +196,11 @@ other visitors can pause the animation.
 ## Secrets
 
 The frontend has no secrets. Anything prefixed `VITE_` is compiled into the public bundle
-and visible to every visitor. The proxy holds its Sarovi key only in the server-side
-environment file; never put it in Git or a `VITE_` variable. See `proxy/README.md`.
+and visible to every visitor. Provider keys remain only in the server-side environment; motion generation uses Jarvis only; never put it in Git or a `VITE_` variable. See `proxy/README.md`.
 
 ## Current status
 
 The portfolio has 22 resume projects, 15 skill groups and 12 working Playground demos.
 The connected mosaic UI supports English/Persian, RTL, both themes and a printable
 resume. The data → service → product diagram is a small looping GIF with pause/resume
-and a static reduced-motion poster. See [the rebuild and release evidence](docs/ui-rebuild-2026-12.md).
+and a static reduced-motion poster. Home also includes one real five-second VPS-generated motion sample, with pause/resume, viewport pausing and a static poster. Theme defaults follow the visitor's local clock, with a manual override. See [the rebuild and release evidence](docs/ui-rebuild-2026-12.md).

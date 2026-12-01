@@ -54,7 +54,11 @@ type Mode = 'image' | 'motion';
 export default function GenerativeArt() {
   const { language } = useLanguage();
   const t = (en: string, fa: string) => (language === 'fa' ? fa : en);
-  const [mode, setMode] = useState<Mode>(readGeneratorMode);
+  const [mode, setMode] = useState<Mode>(() =>
+    new URLSearchParams(window.location.search).get('mode') === 'motion'
+      ? 'motion'
+      : readGeneratorMode(),
+  );
   const modes: { value: Mode; label: string }[] = [
     { value: 'image', label: t('Image', 'تصویر') },
     { value: 'motion', label: t('Motion video', 'ویدیوی موشن') },

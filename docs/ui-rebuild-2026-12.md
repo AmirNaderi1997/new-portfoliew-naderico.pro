@@ -233,3 +233,63 @@ STOP-point approval under the initial prompt. After approval: recheck active job
 image/source state, retain rollback image/source, deploy only art-proxy, verify source
 hashes/env consistency/readiness, then generate and independently review real films.
 The current public frontend remains `9e96d43`; new Home sample code is not published.
+
+## Final scope: one real film and clock-based theme — 2026-12-01
+
+The owner approved the prepared backend deployment, then narrowed the visual request:
+“dont generate other 2 just 1 is enough just polish and use time line houres to change
+automatically dark mode and stop”. Only the first accepted real film is used. No
+new generation was submitted after this scope change; a read-only check confirmed
+zero active jobs. A workflow film had already finished and was left unused/unreviewed.
+The original data/service/product hero GIF remains part of the existing design.
+
+The approved four-file backend packet from `34f089c` is deployed as image
+`sha256:bd594a31544e978641c06076fa36bf339b79fee4c4b2847883c648c03428dbaf`.
+The previous image/source were retained; only art-proxy was recreated. Environment
+values are unchanged, all 47 protected runtime files match the accepted source
+receipt, and health/readiness passed. Rollback image is
+`art-proxy:before-jarvis-schema-20261201-34f089c`; source backup and deployment receipt
+are in `/opt/portfolew-playground/releases/jarvis-schema-20261201-34f089c`.
+The first build's bytecode-permission failure occurred before any live cutover;
+validation was redirected to a temporary cache prefix, then build/cutover passed.
+
+Home now presents one integrated two-part study: short bilingual copy and a single
+large geometric film. The mobile version stacks the copy and film on the continuous
+canvas. Job `c4029216bddd420ca9ec6206fa2fc0b5` is an actual 5-second 1080×1080/30fps
+Jarvis-only public-tool output. Web packaging pads the complete square without crop,
+removes the silent audio track and compresses it to 186,464 bytes; the poster is 4,316
+bytes. The exact original film, request/status, hashes, probe and independent critic
+are retained under `docs/motion-samples/home-20261201/data/`. Its independent score
+is 8.75 with every category at least 8, no hard failures and skill delivery authorization.
+It is an abstract assembly study, not a claim of real data analysis or new 9.5 backend
+release quality. Rejected/failed real attempts are documented, not displayed.
+
+Playback respects reduced motion, provides a visible keyboard-accessible control,
+defers the media source until near the viewport and pauses outside the viewport or
+in a hidden tab. The action opens the actual motion tab via `?mode=motion` and does
+not itself submit a generation. During browser verification, the new preview control
+was given a distinct accessible name from the existing hero GIF. Its control now
+follows the displayed play/pause state, avoiding an autoplay/click race; viewport
+checks require the configured 20 percent intersection rather than only edge contact.
+
+Theme now defaults to the visitor's local clock: light 07:00–19:00, dark otherwise.
+The open page refreshes its clock within a minute and immediately on focus/visibility
+return. The compact native selector offers Auto/Light/Dark; explicit choices persist
+and Auto can be restored. Storage changes synchronize across tabs. Initial HTML
+applies the same schedule/override before first paint, even if storage is blocked,
+and keeps the native color scheme consistent. Existing saved manual choices remain
+manual. The mobile selector uses a clock/sun/moon icon while preserving the native
+accessible selection control, keeping the header on one row.
+
+Validation after the final functional changes: 206 frontend unit tests passed,
+format/lint/build passed. The first browser run used an offline local API build and
+was stopped; it is not acceptance evidence. The corrected test build uses the same
+API configuration as CI. Full browser and focused final-media results are recorded
+with the final PR/CI receipt. Real visual inspection covered desktop English/light
+and 360px Persian/dark, including the final one-row header and single-video layout.
+
+Final local checks: the twelve new desktop/mobile media+clock browser cases passed;
+the other 44 focused smoke cases passed. The full CI suite is retained and runs on
+the final commit. A final mobile-header correction keeps the brand/language/theme
+controls on one row at 360px. Selected screenshots are
+`after/single-motion-en-light.png` and `after/single-motion-fa-dark.png`.

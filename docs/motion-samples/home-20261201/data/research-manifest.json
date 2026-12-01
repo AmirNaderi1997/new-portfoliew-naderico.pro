@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "status": "RESEARCH_READY",
+  "createdAt": "2026-12-01T11:50:29.197Z",
+  "cacheKey": "34ec9f8f2590fde9f434400d0392a9082eb1395162a8d82c1fdb59e82abb23db",
+  "researchMode": "abstract",
+  "visualMode": "abstract",
+  "product": "Portfolio data motion study",
+  "referenceId": "openmontage-hook",
+  "brief": "/private/tmp/portfolio-home-motions-20261201/data/.promptible/research-brief.md",
+  "briefSha": "e2a1b674672c52b65caa61019b5c9dd06791693545b44e7842d3cdd4e14675ef",
+  "sources": [],
+  "logos": [],
+  "surfaces": []
+}

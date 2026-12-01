@@ -126,7 +126,7 @@ test.describe('layout and accessibility', () => {
   test('the theme toggle switches to light mode', async ({ page }) => {
     await visit(page, '/');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await page.getByRole('button', { name: /change theme/i }).click();
+    await page.getByRole('combobox', { name: /change theme/i }).selectOption('light');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   });
 
