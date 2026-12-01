@@ -122,3 +122,19 @@ Critical-pass implementation: lead AI Render case-study panel with existing resu
 The new GIF is 480×260, 120 frames over six seconds, with moving data blocks, a turning processing gear and progressively assembled product UI. Light/dark assets are about 363/371 kB versus the previous 396/393 kB; static posters are about 8.5/8.7 kB. No new dependency or tracking was added. Validation: 199 unit tests, 110 browser tests and 56 main-page screenshot checks passed; final Home/smoke refresh follows the last small tool-label typography adjustment. No backend or protected motion-generation source changed.
 
 After the final typography edit, all 36 focused smoke checks and all eight Home screenshot variants passed. The main functional suite remains unweakened; the one changed heading-level expectation records the intentional lead-case hierarchy. The GIF dimension assertion is updated to the actual new 480px asset, and the desktop non-overlap assertion now checks disjoint rectangles in the new side-by-side composition.
+
+## Critical-pass production outcome — 2026-12-01
+
+Deployed code commit `9e96d43407d934c2663595a438e7b1cef76962f4` from a clean checkout after npm ci/build. Active release: `/opt/portfolew-online/releases/ui-focus-20261201-9e96d43`. Previous release: `/opt/portfolew-online/releases/ui-mosaic-20261130-365dfd1`. Backup: `/root/backups/web-before-focus-20261201-9e96d43.tgz`. All 53 release-file hashes passed before activation; live manifest, diagram assets, routes and API health/ready passed after activation. No backend, Nginx, container or private configuration changed.
+
+Real-browser verification after activation passed 24 page/language/theme combinations. The new GIF loads at 480px natural width, and pause/resume works on the live site. All pages had zero document overflow at the tested viewport. Selected live proof is recorded under `after/focus-live-*`.
+
+Frontend CI lint/test/build passed for the deployed code; browser smoke is being tracked in the PR. The unrelated inherited Motion quality checkpoint remains red, so the PR remains open without bypassing the original merge condition. No traffic increase has been measured or claimed; this pass improves the visible evidence, hierarchy, direct tool entry points and contact path.
+
+To roll back on the VPS:
+
+```bash
+cd /opt/portfolew-online
+ln -s /opt/portfolew-online/releases/ui-mosaic-20261130-365dfd1 current-web.focus-rollback.tmp
+mv -T current-web.focus-rollback.tmp current-web
+```
