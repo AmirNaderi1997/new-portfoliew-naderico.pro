@@ -45,3 +45,21 @@ caption-layout error. An initial local harness mistakenly scaled every scene; it
 rejected reviews were retained in scratch evidence and were not accepted into the
 release. The new Persian captions use the existing produce-v5 fixture's exact copy
 and timing, rather than duplicating scene headings.
+
+## Jarvis schema correction — 2026-12-01
+
+Two real five-second square jobs submitted through the public tool failed at planning:
+Opus returned a field shape rejected at `concept.beats`; the fallback omitted required
+storyboard fields. No generated film came from either attempt. The new planner repair
+permits one schema-correction call per `_run` fallback chain for Jarvis, at the existing
+3,000 output-token bound. It still rejects invalid plans before composition, then runs
+all normal sanitizer/render/media checks. Transport-level network retries are unchanged.
+Production factories remain Jarvis-only and do not fall back to a legacy Sarovi key.
+
+`candidates/release-20261201-schema-repair/` contains fresh independent source-compatibility
+attestations for the exact existing media. The critic verified all media/recipe bytes,
+the one-file source delta, unchanged output from both fixture plans and the new bounded
+repair tests. Scores are retained from the same previously inspected films; none were
+increased and no new five-second output or production success is claimed. Historical
+critics remain unchanged. No fresh render is asserted or needed for this exact-media
+compatibility review. Production deployment and real post-repair acceptance are pending.

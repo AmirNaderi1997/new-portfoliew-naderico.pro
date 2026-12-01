@@ -1,0 +1,17 @@
+{
+  "id": "cd3de2176d0748188f65f8634e09f0d3",
+  "status": "failed",
+  "progress": 0.0,
+  "format": "square",
+  "duration": 5,
+  "category": "general",
+  "category_confidence": 0.0,
+  "category_reason": "",
+  "title": "",
+  "video_size": null,
+  "error": "unavailable",
+  "stage": "planning",
+  "audio": null,
+  "quality": null,
+  "files": null
+}

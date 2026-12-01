@@ -29,7 +29,7 @@
     "proxy/app/motion_dynamic.py": "837d0cd7a865eb97050ee2bdc9331b57b38ed46bc5d6e6d3f788de1e47c688f7",
     "proxy/app/motion_workflow.py": "e480ca1e9a8ceeaecc923f8a32129ab507c43d6d46afadfc6843a150982bdc13",
     "proxy/app/motion_text.py": "c646bfce0af2a4e8305555df709067dcadc1c25246f277ed23032d74d61e7d02",
-    "proxy/app/motion_director.py": "bab45ede64f753d74474514f9c4c37b7e0d5f6d7afef4b2dd1fe598cae3377fa",
+    "proxy/app/motion_director.py": "2174d40d1e44ae2b7b62256a3e7e105f7b45d54e98f19ae3668759bcb12925d2",
     "proxy/app/motion_assets/chrome-offline.sh": "6d75444cd2fc9bfef32974c22db513e6817d2937d03f4621c786772e5f306539",
     "proxy/app/motion_assets/gsap.min.js": "c174bfce53a729418d57a8ad8625e7247c793a22fef8e2851e3cfa3de9cd8280",
     "proxy/app/motion_assets/fonts.css": "5b060b1e1c2bd8f9af99962e8883c069b09c4500e237662c6d477b7df1936a66",
@@ -129,6 +129,64 @@
         "quality/motion/candidates/release-20261201/produce/subtitles.fa.srt": "8c585467c8f3242fa7c294991910b7d166bfd407dfe809d6534af7dda1d241f6",
         "quality/motion/candidates/release-20261201/produce/research-manifest.json": "d348b3d33a95c26a1bb2f7db357bc4a0337f53e0d8187372afca23d1fb0add5b",
         "quality/motion/candidates/release-20261201/produce/rendered-composition.html": "6aa13035eaabcdc98035a1675ee1bab21e4cc83d3cedc148d0b8480fb5b5efd3"
+      }
+    },
+    {
+      "family": "workflow-baseline",
+      "version": "20261201-jarvis-schema-repair",
+      "requiredMean": 9,
+      "video": "quality/motion/candidates/release-20261201/workflow/video.mp4",
+      "review": "quality/motion/candidates/release-20261201-schema-repair/workflow-critic.json",
+      "probe": "quality/motion/candidates/release-20261201/workflow/probe.json",
+      "files": {
+        "quality/motion/candidates/release-20261201/workflow/reference-observations.md": "6b0c06e2157e1e6109b80cae8436cd0f9d97e5acdd6878aa7b265d12509c179e",
+        "quality/motion/candidates/release-20261201/workflow/render-brief.json": "9ca9d24ddc2a14997ab14bf41b44b3b458539f15e091ac0b0d610875ed2da122",
+        "quality/motion/candidates/release-20261201/workflow/plan.json": "a363153703387a35560d804e9b5eaec488a089ee66e2a8824d29c7e4fdcc66df",
+        "quality/motion/candidates/release-20261201/workflow/composition.html": "6a6ba719107dbbac61e0db99e096b5c7cde9f714802e2c8b18f413d3de9cb0ce",
+        "quality/motion/candidates/release-20261201/workflow/provenance.json": "cc94b9f35a51640f2a6f8c8b53a14f75bf8911206e364b36765fec5fb77f140a",
+        "quality/motion/candidates/release-20261201/workflow/research-brief.md": "09e9376f09ba8d86f8241dba5c3f57c05005d3a9aef1ce7122f94feab0e855ab",
+        "quality/motion/candidates/release-20261201/workflow/temporal.png": "29ffb168fd4cd223e06a78ed815719054523c726dd340fdd8a8a21f90cfb34ba",
+        "quality/motion/candidates/release-20261201/workflow/video.mp4": "55a769aec2f9e081ab97e8227d2cdad749d31938320b840681f7a713cec8813f",
+        "quality/motion/candidates/release-20261201/workflow/contact.png": "30d7303aed65d3832714afe5d3dc1684f6283a960abcb57a6d78a3dbf98360a2",
+        "quality/motion/candidates/release-20261201/workflow/check.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "quality/motion/candidates/release-20261201/workflow/critic.json": "1b63894ee1e9e0458f7504e1fa32eb586402479b596f82f0e632eeffa08a95a6",
+        "quality/motion/candidates/release-20261201/workflow/probe.json": "d3172335294d7f6d6ec3ad804dba5e41c8a7b488b490786d837e22ded4bc5229",
+        "quality/motion/candidates/release-20261201/workflow/subtitles.en.srt": "ba004328651d1e250da055f7ec73442ae456280463b397074db5f3d0818c60fc",
+        "quality/motion/candidates/release-20261201/workflow/research-manifest.json": "0e2d788fb2f34c83211f71ef6fde44ac377ad549b02e4e1fc662967c425ba08c",
+        "quality/motion/candidates/release-20261201/workflow/rendered-composition.html": "2e633424512498f2e56a82bd2bb6970f878d96e1f6e2744a5895c50e6822da86",
+        "quality/motion/candidates/release-20261201-schema-repair/workflow-critic.json": "a782bd1324d07865bda0844ca360d88ea350c747878cafbbc41d9694cbbbb58f",
+        "quality/motion/candidates/release-20261201-schema-repair/composition-compatibility.json": "74001a2503cb1702dc54d4743195f30553783716418412206e1d56cf2807116f",
+        "quality/motion/candidates/release-20261201-schema-repair/schema-repair.patch": "85c534a34ac42e1c8f6505e2ef6ef3c862ff0f0cd6dc8337d3a7e1fcb8d114e9",
+        "quality/motion/candidates/release-20261201-schema-repair/provenance.json": "938ee825652820325de7af247869ba757e427a97b6414c67d0dc5556fd9f1d10"
+      }
+    },
+    {
+      "family": "produce-delivery-fa",
+      "version": "20261201-jarvis-schema-repair",
+      "requiredMean": 9.5,
+      "video": "quality/motion/candidates/release-20261201/produce/video.mp4",
+      "review": "quality/motion/candidates/release-20261201-schema-repair/produce-critic.json",
+      "probe": "quality/motion/candidates/release-20261201/produce/probe.json",
+      "files": {
+        "quality/motion/candidates/release-20261201/produce/reference-observations.md": "6b0c06e2157e1e6109b80cae8436cd0f9d97e5acdd6878aa7b265d12509c179e",
+        "quality/motion/candidates/release-20261201/produce/render-brief.json": "f0ef7c8d040229cec36d2e47b618c5e8ba360983cdde73eb91db2458f057f6fc",
+        "quality/motion/candidates/release-20261201/produce/plan.json": "00d4b8d488234ba96329c4c1dc645c75d3d338740be85b9f565be305d728be7d",
+        "quality/motion/candidates/release-20261201/produce/composition.html": "51687bc30fc7661d8c25f68db46105599a1c13d345ea2e3e8c3a9e6e871d4d3b",
+        "quality/motion/candidates/release-20261201/produce/provenance.json": "bc3666e20e6138981a9e62b186df4081875fc641e4b5b3cecab5ff892e7e7afa",
+        "quality/motion/candidates/release-20261201/produce/research-brief.md": "830a68d802a975ce6735fc5bce2e6bcdead9bc8d74d9fd067d688a20af58da72",
+        "quality/motion/candidates/release-20261201/produce/temporal.png": "10cbfe14ddb348211010f2fb207087db501cc5f8120e678a442c782363422294",
+        "quality/motion/candidates/release-20261201/produce/video.mp4": "57d9702596192b090bbaa157bf4fa34d1b251fabb93e7e53d7b7db15eedfc700",
+        "quality/motion/candidates/release-20261201/produce/contact.png": "c2835c9d7308dfe9a2a665ae44055e8dc036dc34f9e98b37877156850c23c64d",
+        "quality/motion/candidates/release-20261201/produce/check.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "quality/motion/candidates/release-20261201/produce/critic.json": "028d55556874d057d6975383099ef36a42ba9111570ab29823780de8bb605098",
+        "quality/motion/candidates/release-20261201/produce/probe.json": "2eac9cb4da04e82e533db3f3094b2f17bac89b66530dba23e31fe03195e46c78",
+        "quality/motion/candidates/release-20261201/produce/subtitles.fa.srt": "8c585467c8f3242fa7c294991910b7d166bfd407dfe809d6534af7dda1d241f6",
+        "quality/motion/candidates/release-20261201/produce/research-manifest.json": "d348b3d33a95c26a1bb2f7db357bc4a0337f53e0d8187372afca23d1fb0add5b",
+        "quality/motion/candidates/release-20261201/produce/rendered-composition.html": "6aa13035eaabcdc98035a1675ee1bab21e4cc83d3cedc148d0b8480fb5b5efd3",
+        "quality/motion/candidates/release-20261201-schema-repair/produce-critic.json": "902adccb7bcfba4a94cfcec8c09da168196f0501f9f13441f0f433c2bdda195e",
+        "quality/motion/candidates/release-20261201-schema-repair/composition-compatibility.json": "74001a2503cb1702dc54d4743195f30553783716418412206e1d56cf2807116f",
+        "quality/motion/candidates/release-20261201-schema-repair/schema-repair.patch": "85c534a34ac42e1c8f6505e2ef6ef3c862ff0f0cd6dc8337d3a7e1fcb8d114e9",
+        "quality/motion/candidates/release-20261201-schema-repair/provenance.json": "938ee825652820325de7af247869ba757e427a97b6414c67d0dc5556fd9f1d10"
       }
     }
   ]

@@ -349,6 +349,43 @@ def test_sarovi_storyboard_normalizes_descriptive_enums_and_narration_list():
     assert plan.html.startswith("<!doctype html>")
 
 
+def test_jarvis_repairs_one_schema_rejection_without_relaxing_validation():
+    value = {key: val for key, val in json.loads(plan_json()).items() if key != "html"}
+    invalid = json.loads(json.dumps(value))
+    invalid['concept']['beats'] = {'unexpected': 'mapping'}
+    client = ScriptedText(json.dumps(invalid), json.dumps(value))
+    client.provider, client.model = 'jarvis', 'CLAUDE_OPUS_5_5'
+    plan = asyncio.run(MotionDirector(client)._run('English (en)', REEL, 10))
+    assert len(client.calls) == 2
+    assert 'concept.beats:list_type' in client.calls[1][1]
+    assert 'COMPLETE corrected JSON storyboard' in client.calls[1][1]
+    assert client.calls[1][2] == 3000
+    assert plan.concept.beats == []
+    assert plan.html.startswith('<!doctype html>')
+
+
+def test_jarvis_schema_repair_is_bounded_across_fallback_models():
+    invalid = json.dumps({'title': 'Missing scenes and palette'})
+    primary = ScriptedText(invalid, invalid)
+    primary.provider, primary.model = 'jarvis', 'CLAUDE_OPUS_5_5'
+    fallback = ScriptedText(invalid)
+    fallback.provider, fallback.model = 'jarvis', 'CLAUDE_SONNET_5_5'
+    with pytest.raises(DirectorError, match='storyboard failed validation'):
+        asyncio.run(MotionDirector(primary, fallback)._run('English (en)', REEL, 10))
+    assert len(primary.calls) == 2
+    assert len(fallback.calls) == 1
+
+
+def test_jarvis_upstream_failure_uses_fallback_without_schema_retry():
+    value = {key: val for key, val in json.loads(plan_json()).items() if key != 'html'}
+    primary = ScriptedText(UpstreamError('unavailable'))
+    primary.provider, primary.model = 'jarvis', 'CLAUDE_OPUS_5_5'
+    fallback = ScriptedText(json.dumps(value))
+    fallback.provider, fallback.model = 'jarvis', 'CLAUDE_SONNET_5_5'
+    asyncio.run(MotionDirector(primary, fallback)._run('English (en)', REEL, 10))
+    assert len(primary.calls) == len(fallback.calls) == 1
+
+
 def test_sarovi_sonnet_repairs_one_rejected_storyboard_before_fallback():
     complete = json.loads(plan_json())
     storyboard = {key: value for key, value in complete.items() if key != "html"}
@@ -748,8 +785,13 @@ def test_recent_style_history_uses_successful_jobs_only(tmp_path):
     store.close()
 
 
-def test_jarvis_storyboard_must_validate_before_composition():
+def test_jarvis_storyboard_must_validate_before_composition(monkeypatch):
     requests = []
+
+    def reject_invalid_composition(*args, **kwargs):
+        pytest.fail('A rejected storyboard must never reach composition')
+
+    monkeypatch.setattr('app.motion_director.compose_storyboard', reject_invalid_composition)
 
     def handler(request: httpx.Request) -> httpx.Response:
         requests.append(request)
@@ -761,7 +803,9 @@ def test_jarvis_storyboard_must_validate_before_composition():
     with pytest.raises(DirectorError, match="storyboard failed validation"):
         asyncio.run(MotionDirector(client).direct(prompt="a bakery", lang="en", spec=REEL,
                                                    duration=10, style="auto", category="product_promo"))
-    assert len(requests) == 1
+    # One bounded schema repair is allowed; both invalid replies must be rejected.
+    assert len(requests) == 2
+    assert all(json.loads(request.content)['max_tokens'] == 3000 for request in requests)
 
 
 # --- Jarvis text client --------------------------------------------------------------

@@ -857,7 +857,10 @@ class MotionDirector:
 
     async def _run(self, user: str, spec: FormatSpec, duration: int, *, narration_required: bool = False,
                    speech_pacing: bool = False, visual: str = "motion") -> MotionPlan:
+        schema_repair_used = False
+
         async def ask(client: TextClient) -> MotionPlan:
+            nonlocal schema_repair_used
             if getattr(client, "provider", "") in {"jarvis", "sarovi"} and getattr(client, "model", ""):
                 async def compose(request: str) -> MotionPlan:
                     if speech_pacing:
@@ -900,14 +903,20 @@ class MotionDirector:
                     return parse_motion_plan(json.dumps({**validated.model_dump(exclude={"html"}), "html": document}, ensure_ascii=False),
                                              spec, duration, narration_required=narration_required)
 
-                if getattr(client, "provider", "") == "sarovi" and str(client.model).endswith("sonnet-5"):
+                provider = getattr(client, "provider", "")
+                if provider == "jarvis" or (provider == "sarovi" and str(client.model).endswith("sonnet-5")):
                     try:
                         return await compose(user)
                     except DirectorError as exc:
-                        # Retry the stronger model once with a bounded schema hint. Do not send
-                        # its previous full response back or pay Haiku to repeat the same mistake.
+                        if provider == "jarvis" and not str(exc).startswith("storyboard failed validation ("):
+                            raise
+                        # One schema repair across the whole fallback chain. The corrected
+                        # response passes all original validation, sanitizer and media gates.
+                        if schema_repair_used:
+                            raise
+                        schema_repair_used = True
                         reason = str(exc)[:240]
-                        log.info("motion storyboard retrying sarovi Sonnet (%s)", reason)
+                        log.info("motion storyboard retrying %s/%s once (%s)", provider, client.model, reason)
                         return await compose(user + "\nYour previous storyboard was rejected: " + reason
                                              + ". Return the COMPLETE corrected JSON storyboard, with no HTML.")
                 return await compose(user)

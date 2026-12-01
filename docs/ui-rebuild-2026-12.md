@@ -180,3 +180,56 @@ not grant a subjective score to all prompts or the explicit-detail workflow path
 The public frontend remains the verified `9e96d43` release. The repaired backend has
 not been deployed. Owner visual sign-off remains required before merging the newly
 guarded pipeline changes under the original rebuild prompt.
+
+## Real five-second Home samples and Jarvis schema repair — 2026-12-01
+
+The owner requested several five-second Home samples, clarified that generation must
+use the actual motion tool on the VPS, and explicitly said “dont use sarovi”. Local
+Remotion tool preparation was set aside before any new films were rendered. The new
+Home gallery remains an unpublished local draft; it contains no fabricated samples.
+
+Read-only VPS checks showed healthy/ready services, a three-second minimum duration,
+no active jobs, and all 27 live motion modules matching the pre-repair source snapshot.
+The runtime image is `sha256:4f0ef39da8dc7e91e8f3be0cc191a764429db910f8d1e5be2f8922cc38af5471`
+(`art-proxy:studio-20261130`). The original motion checkpoint repair at `abb9930`
+passed both GitHub CI runs 46628673561 and 46628665101 in all three jobs.
+
+Two real UI submissions (5s,1080×1080, minimal, general, silent, no subtitles) used
+Jarvis Opus/Sonnet and both failed at planning. First job
+`abc4bfdd29c74415b1b6ecca66546285` hit `concept.beats:list_type` on Opus and missing
+scenes/palette on fallback. A simplified three-beat brief, job
+`cd3de2176d0748188f65f8634e09f0d3`, hit the same Opus field rejection and missing
+scene duration/archetype fields on fallback. Exact status receipts are in
+`docs/motion-samples/home-20261201/`. No video exists for either. Further paid
+submissions were stopped. No Sarovi call, provider change, server mutation or local
+replacement film was used.
+
+The existing bounded schema-correction path applied only to the old Sarovi Sonnet
+route. The proposed repair enables it for current Jarvis clients: one additional
+logical correction per planning fallback chain, 3,000 output tokens, with all original
+schema/sanitizer/media checks retained. It does not coerce invalid beats or invent
+missing scene fields. The existing transport retry behavior is unchanged.
+
+Regression evidence: two new tests failed before the patch; three new schema tests
+then passed. The existing rejection test now expects exactly two invalid attempts
+and includes a failing composer sentinel to prove neither reaches composition.
+The final full backend run passed 520 tests. The provider-migration suite separately
+passed 10 tests including a new test that a legacy Sarovi key cannot become a motion
+fallback when Jarvis is missing. The unpublished gallery draft also passed 199 frontend
+unit tests, lint and its initial build; actual-media/browser acceptance is pending.
+
+A fresh independent audit found no scoped correctness defect. It verified that 47 of
+48 provenance inputs are unchanged, that the director delta is only the bounded
+schema repair, and that both accepted fixture compositions regenerate byte for byte.
+New separate compatibility attestations retain the exact same media judgments
+(9.375 workflow, 9.5 produce), without new ratings, fresh-render assertions, or claims
+about live generation. The unchanged release checker passes the extended receipts.
+
+A local deployment packet contains only four runtime files (director, composer,
+workflow, preserved workflow reference), a thin-image Dockerfile and pinned-image/file
+manifest. No environment, dependencies or service settings are changed. This packet
+has not been uploaded or applied. Backend/container deployment requires the owner's
+STOP-point approval under the initial prompt. After approval: recheck active jobs and
+image/source state, retain rollback image/source, deploy only art-proxy, verify source
+hashes/env consistency/readiness, then generate and independently review real films.
+The current public frontend remains `9e96d43`; new Home sample code is not published.

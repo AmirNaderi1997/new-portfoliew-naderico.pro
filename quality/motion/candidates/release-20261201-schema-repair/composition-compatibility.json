@@ -1,0 +1,12 @@
+{
+  "workflow": {
+    "compositionIdentical": true,
+    "compositionSha256": "6a6ba719107dbbac61e0db99e096b5c7cde9f714802e2c8b18f413d3de9cb0ce",
+    "videoSha256": "55a769aec2f9e081ab97e8227d2cdad749d31938320b840681f7a713cec8813f"
+  },
+  "produce": {
+    "compositionIdentical": true,
+    "compositionSha256": "51687bc30fc7661d8c25f68db46105599a1c13d345ea2e3e8c3a9e6e871d4d3b",
+    "videoSha256": "57d9702596192b090bbaa157bf4fa34d1b251fabb93e7e53d7b7db15eedfc700"
+  }
+}

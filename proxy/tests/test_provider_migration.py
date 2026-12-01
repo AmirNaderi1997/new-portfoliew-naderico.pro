@@ -37,6 +37,14 @@ def test_all_motion_roles_use_jarvis_without_sarovi_key():
         assert all(c.provider == "jarvis" for c in group)
     assert ms.text_providers == ("jarvis",)
 
+
+def test_motion_never_falls_back_to_sarovi_when_jarvis_is_missing():
+    settings = Settings(jarvis_api_key="", sarovi_api_key="must-not-be-used")
+    ms = MotionSettings()
+    assert build_text_clients(settings, ms) == ([], [], [])
+    assert build_html_clients(settings, ms) == []
+    assert ms.director_models("sarovi") == ()
+
 @pytest.mark.asyncio
 async def test_arvan_synthesis_and_jarvis_transcription_are_separate():
     requests = []
