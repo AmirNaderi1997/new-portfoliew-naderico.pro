@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "status": "RESEARCH_READY",
+  "createdAt": "2026-12-01T10:29:36.796Z",
+  "cacheKey": "a5e0bd7086a7376cc98c9a8d36455af80b4f7df2790a747762654e8be9c8e730",
+  "researchMode": "abstract",
+  "visualMode": "abstract",
+  "product": "Workflow regression fixture",
+  "referenceId": "openmontage-hook",
+  "brief": "/private/tmp/portfolio-motion-review-20261201/workflow-restored/.promptible/research-brief.md",
+  "briefSha": "09e9376f09ba8d86f8241dba5c3f57c05005d3a9aef1ce7122f94feab0e855ab",
+  "sources": [],
+  "logos": [],
+  "surfaces": []
+}

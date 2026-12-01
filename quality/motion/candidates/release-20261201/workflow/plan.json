@@ -1,0 +1,80 @@
+{
+  "protected_quotes": [],
+  "category": "general",
+  "category_confidence": 0.0,
+  "category_reason": "",
+  "title": "FlowDesk",
+  "concept": {
+    "visual_metaphor": "Scattered team tasks gather into one clear daily plan",
+    "motif": "Related tasks form a connected workflow",
+    "palette_rationale": "coral shapes on warm paper with deep ink",
+    "visual_mode": "abstract",
+    "camera_motion": "drift",
+    "mechanism": "assembly",
+    "surface": "warm_light",
+    "spatial_topology": "layered_depth",
+    "graphic_language": "cut_paper",
+    "camera_grammar": "follow",
+    "transition_grammar": "object_morph",
+    "energy": "medium",
+    "rhythm": "building",
+    "depth": "layered",
+    "accent_effect": "assemble",
+    "transition_strength": "balanced",
+    "asset_strategy": "abstract",
+    "beats": [],
+    "items": [],
+    "team": []
+  },
+  "scenes": [
+    {
+      "text": "Work, scattered.",
+      "start": 0.0,
+      "duration": 3.75,
+      "transition": "cut",
+      "archetype": "masked-text",
+      "visual_action": "gather",
+      "visual_symbol": "none"
+    },
+    {
+      "text": "Bring it together.",
+      "start": 3.75,
+      "duration": 3.75,
+      "transition": "cut",
+      "archetype": "tile-reveal",
+      "visual_action": "travel",
+      "visual_symbol": "none"
+    },
+    {
+      "text": "Meet FlowDesk.",
+      "start": 7.5,
+      "duration": 3.75,
+      "transition": "cut",
+      "archetype": "radial",
+      "visual_action": "shift",
+      "visual_symbol": "none"
+    },
+    {
+      "text": "Join the waitlist.",
+      "start": 11.25,
+      "duration": 3.75,
+      "transition": "cut",
+      "archetype": "colour-block",
+      "visual_action": "resolve",
+      "visual_symbol": "none"
+    }
+  ],
+  "palette": [
+    "#EEE8DC",
+    "#20201E",
+    "#C4492D"
+  ],
+  "fonts": [
+    "Inter"
+  ],
+  "background_image_prompt": null,
+  "shots": [],
+  "keyframe_prompt": null,
+  "html": "<!doctype html>\n<html lang='en' dir='ltr'>\n<head>\n<meta charset='UTF-8'>\n<title>Stop scrolling</title>\n<style>\n:root{--bg:#0d0b14;--fg:#f5efe6;--accent:#ff4d2e;--ink2:#9b94b5}\nhtml,body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif}\n#root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg)}\n.layer{position:absolute;inset:0}\n.scene{position:absolute;inset:0}\n.canvas{position:absolute;inset:0;overflow:hidden;background:var(--bg)}\n.safe{position:absolute;left:64px;right:64px;top:250px;bottom:340px;display:flex;flex-direction:column;justify-content:center}\n.glow{position:absolute;width:1400px;height:1400px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,46,.38) 0%,rgba(255,77,46,0) 62%)}\n.ghost{position:absolute;left:-40px;top:520px;font:400 760px/0.8 'Bebas Neue',sans-serif;color:#fff;opacity:.07;white-space:nowrap}\n.rule{height:6px;background:var(--accent);transform-origin:left center}\n.hook{font:400 260px/0.9 'Bebas Neue',sans-serif;text-transform:uppercase;margin:0}\n.hook span{display:block}\n.label{font:600 34px/1 'Space Grotesk',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-bottom:36px}\n.big{font:400 210px/0.9 'Bebas Neue',sans-serif;margin:0}\n.body{font:500 54px/1.25 'Inter',sans-serif;max-width:900px;margin:36px 0 0}\n.accent{color:var(--accent)}\n.stat{font:400 460px/0.85 'Bebas Neue',sans-serif;color:var(--accent);margin:0}\n.cta{display:inline-block;margin-top:56px;padding:34px 64px;border-radius:999px;background:var(--accent);color:#fff;font:700 60px/1 'Space Grotesk',sans-serif}\n</style>\n</head>\n<body>\n<div id='root' data-composition-id='main' data-start='0' data-width='1080' data-height='1920' data-duration='10'>\n  <div class='layer' id='bg'>\n    <div class='glow' id='glow' style='left:-300px;top:-200px'></div>\n    <div class='ghost' id='ghost'>NOW</div>\n  </div>\n\n  <section class='clip scene' id='s1' data-start='0' data-duration='3.4'>\n    <div class='canvas'>\n      <div class='safe'>\n        <div class='label' id='s1-label'>Your feed, interrupted</div>\n        <h1 class='hook'><span id='s1-a'>Stop</span><span id='s1-b' class='accent'>scrolling.</span></h1>\n        <div class='rule' id='s1-rule' style='width:520px;margin-top:48px'></div>\n      </div>\n    </div>\n  </section>\n\n  <section class='clip scene' id='s2' data-start='3.4' data-duration='3.4'>\n    <div class='canvas'>\n      <div class='safe'>\n        <div class='label' id='s2-label'>The average scroll</div>\n        <p class='stat' id='s2-num'>0</p>\n        <p class='big' id='s2-unit'>seconds to hook them</p>\n        <p class='body' id='s2-body'>Win the first three seconds and the rest of the video earns its attention.</p>\n      </div>\n    </div>\n  </section>\n\n  <section class='clip scene' id='s3' data-start='6.8' data-duration='3.2'>\n    <div class='canvas'>\n      <div class='safe'>\n        <h2 class='big' id='s3-a'>Make every</h2>\n        <h2 class='big accent' id='s3-b'>second count.</h2>\n        <div><span class='cta' id='s3-cta'>Start creating</span></div>\n      </div>\n    </div>\n  </section>\n</div>\n<script>\nconst tl = gsap.timeline({ paused: true });\nconst counter = { v: 0 };\n/* persistent background: breathing glow + drifting ghost word */\ntl.fromTo('#glow', { scale: 0.85, x: 0 }, { scale: 1.15, x: 220, duration: 10, ease: 'sine.inOut' }, 0);\ntl.fromTo('#ghost', { x: 0 }, { x: -260, duration: 10, ease: 'none' }, 0);\n/* scene 1: slam in, hold, throw out */\ntl.from('#s1-label', { opacity: 0, xPercent: -15, duration: 0.6, ease: 'power2.out' }, 0.15);\ntl.from('#s1-a', { xPercent: -110, opacity: 0, duration: 0.5, ease: 'expo.out' }, 0.25);\ntl.from('#s1-b', { scale: 1.9, opacity: 0, duration: 0.45, ease: 'back.out(2)' }, 0.6);\ntl.from('#s1-rule', { scaleX: 0, duration: 0.7, ease: 'power4.out' }, 1.0);\n/* scene 2: count-up stat — transition tweens (push-left) injected by code */\ntl.from('#s2-label', { opacity: 0, y: 24, duration: 0.4, ease: 'power2.out' }, 3.9);\ntl.from('#s2-num', { yPercent: 40, opacity: 0, duration: 0.55, ease: 'power4.out' }, 4.0);\ntl.to(counter, { v: 3, duration: 1.2, ease: 'power2.out', onUpdate: () => { document.getElementById('s2-num').textContent = Math.round(counter.v); } }, 4.1);\ntl.from('#s2-unit', { xPercent: 12, opacity: 0, duration: 0.5, ease: 'circ.out' }, 4.5);\ntl.from('#s2-body', { opacity: 0, y: 30, duration: 0.6, ease: 'sine.out' }, 5.0);\n/* scene 3: payoff + CTA — transition tweens (zoom-through) injected by code */\ntl.from('#s3-a', { yPercent: 100, opacity: 0, duration: 0.5, ease: 'power4.out' }, 6.95);\ntl.from('#s3-b', { yPercent: 100, opacity: 0, duration: 0.5, ease: 'power4.out' }, 7.2);\ntl.from('#s3-cta', { scale: 0.4, opacity: 0, duration: 0.6, ease: 'back.out(2.4)' }, 7.8);\ntl.to('#s3-cta', { scale: 1.06, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 8.5);\nwindow.__timelines['main'] = tl;\n</script>\n</body>\n</html>",
+  "narration": null
+}

@@ -29,6 +29,26 @@ def test_approved_workflow_composition_has_not_changed():
     )
 
 
+def test_workflow_without_details_does_not_invent_task_titles_or_people():
+    plan = MotionPlan.model_validate_json((BASE / 'plan.json').read_text())
+    for language in ('en', 'fa'):
+        document = compose_storyboard(plan, FORMATS['reel'], 15, lang=language)
+        assert all(f"id='task-{i}'" in document for i in range(6))
+        assert "class='task-title'" not in document
+        assert "class='member-name'" not in document
+        assert "Fix login bug" not in document and "Sara" not in document
+
+
+def test_explicit_workflow_details_keep_the_named_composition():
+    plan = MotionPlan.model_validate_json((BASE / 'plan.json').read_text())
+    plan.concept.items = ['Design & research', 'Implement API', 'Review', 'Test', 'Release', 'Document']
+    plan.concept.team = ['Ava', 'Amir', 'Mina']
+    document = compose_storyboard(plan, FORMATS['reel'], 15, lang='en')
+    assert 'Design &amp; research' in document
+    assert all(name in document for name in plan.concept.items[1:] + plan.concept.team)
+    assert "class='member-name'" in document
+
+
 def test_release_gate_rejects_score_inflation_and_unreviewed_media(tmp_path):
     import runpy
     import pytest

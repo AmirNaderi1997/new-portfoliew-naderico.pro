@@ -535,12 +535,12 @@ class MotionDirector:
 
     @property
     def can_critique(self) -> bool:
-        return any(getattr(client, "provider", "") == "sarovi" and
+        return any(getattr(client, "provider", "") == "jarvis" and
                    callable(getattr(client, "generate_images", None)) for client in self._clients)
 
     async def critique(self, *, brief: str, plan: MotionPlan, frames: list[bytes]) -> CreativeCritique | None:
-        """One Sarovi vision review; Jarvis is reserved for the HTML writer."""
-        client = next((item for item in self._clients if getattr(item, "provider", "") == "sarovi" and
+        """One optional vision review through the configured Jarvis motion client."""
+        client = next((item for item in self._clients if getattr(item, "provider", "") == "jarvis" and
                        callable(getattr(item, "generate_images", None))), None)
         if client is None or len(frames) != 4:
             return None

@@ -138,3 +138,45 @@ cd /opt/portfolew-online
 ln -s /opt/portfolew-online/releases/ui-mosaic-20261130-365dfd1 current-web.focus-rollback.tmp
 mv -T current-web.focus-rollback.tmp current-web
 ```
+
+## Motion checkpoint repair — 2026-12-01
+
+The owner answered “fix it” to the request to merge with the inherited red motion
+checkpoint. This was treated as a request to repair the gate's actual causes, not
+waive the gate or replace digests without evidence.
+
+- Reproduced three failures: the immutable workflow composition test and two optional
+  vision-review tests. The review selector still requested Sarovi despite the current
+  Jarvis-only motion configuration. Correcting that selector made both existing
+  review tests pass without changing their assertions.
+- Restored the protected abstract workflow choreography only when `items` and `team`
+  are omitted. The existing immutable composition SHA-256 assertion now passes
+  unchanged. The explicit-detail path remains available; two additional tests cover
+  abstract defaults and retained/escaped explicit details.
+- Rendered the existing English workflow and Persian produce fixtures locally with
+  HyperFrames 0.8.181, Chrome 152.0.7977.30 and ffmpeg 9.0.2. No paid provider calls,
+  live backend changes, container changes or environment edits were made.
+- An initial reproduction harness incorrectly applied caption-space scaling on every
+  attempt. That media was rejected and was not registered. Corrected the harness to
+  use the actual unscaled production-first caption path; both full browser checks
+  returned no findings. Original caption fixture text/timing was reused.
+- A fresh independent motion critic inspected the new MP4s, temporal decodes,
+  phone-size transition/arrival frames, source briefs and approved references.
+  Workflow passed at 9.375; produce passed at exactly 9.5. Every category scored at
+  least 9, with no hard failures. Both skill delivery gates authorized delivery.
+- Added separate immutable candidates under `quality/motion/candidates/release-20261201/`
+  and refreshed the source receipt only after those passing reviews. Historical
+  baseline/produce-v5 artifacts, scores and the original workflow composition digest
+  remain byte for byte unchanged. The unchanged release checker passes all four
+  exact-media receipts.
+- Final validation: the full backend suite including both new cases passed all
+  517 tests (145.57s), with one upstream Starlette/AnyIO deprecation warning.
+  The unchanged release checker passed, formatting passed, Python parsing passed,
+  and `git diff --check` was clean. GitHub CI results are attached to the PR.
+
+Acceptance scope is the exact silent, fictional 15-second portrait regression films.
+It does not establish production-provider quality or narration listening, and it does
+not grant a subjective score to all prompts or the explicit-detail workflow path.
+The public frontend remains the verified `9e96d43` release. The repaired backend has
+not been deployed. Owner visual sign-off remains required before merging the newly
+guarded pipeline changes under the original rebuild prompt.

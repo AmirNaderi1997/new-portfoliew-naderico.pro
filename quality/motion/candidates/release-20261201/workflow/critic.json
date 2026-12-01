@@ -1,0 +1,90 @@
+{
+  "critic": "independent",
+  "referenceId": "openmontage-hook",
+  "verdict": "pass",
+  "scores": {
+    "research_fidelity": 10,
+    "reference_fidelity": 9,
+    "concept_specificity": 9,
+    "product_authenticity": 10,
+    "mobile_readability": 9,
+    "composition": 9,
+    "motion_causality": 9,
+    "material_restraint": 10
+  },
+  "hardFailures": [],
+  "notes": [
+    "Current visible media uses the source plan's fictional abstract workflow: six scattered ink/coral task tokens gather into three aligned completed lanes. There are no invented people, task titles, priority widgets or dashboard surfaces. Research and authenticity scores concern this bounded abstract fixture, not a real FlowDesk product.",
+    "The opening starts close on a large task token and pulls back to reveal the scattered group. At 4.4–4.8s two aligned tokens acquire a connecting rail; at 5.2–6.0s the coral token physically meets the ink token, the ink lane extends, and a coral edge remains. The completion tick appears by 6.4s. Later pairs repeat the same readable causal operation.",
+    "The absence of concrete labels is meaningful: an abstract two-token-to-one-lane assembly no longer depicts the deletion of named tasks. Completion ticks and the final connecting bracket make the outcome explicit.",
+    "At 360x640 the active bars, coral strip, ticks, headings and captions are legible, with no clipping observed at the inspected fusion/hold frames. Caption and headline are now closely grouped rather than split across a large blank band.",
+    "The final three-lane group has a strong phone-scale footprint comparable to the inspected baseline-9 endpoint. The two-line waitlist CTA and settled completed workflow hold visibly through the ending. Source scene copy differs from baseline editorial wording, but remains grounded in the supplied current plan.",
+    "Relative to bundled openmontage-hook, this is a justified simpler abstract inheritance: close opening, revealed scattered world, persistent-object consolidation and stable dominant result. It does not imitate the reference's product UI or claim its product authenticity.",
+    "Warm paper, ink and flat coral stay controlled, with no visible neon, glow, glass, fabricated proof or disconnected card-grid fallback. Research fidelity, abstract authenticity and restraint receive 10 for meeting their bounded criteria without an observed deficiency; the other categories remain 9 because the abstraction and camera treatment are less developed than the richer reference.",
+    "Independent arithmetic mean is 9.375, with every category >=9 and no hard failures. This meets the supplied workflow release floor without rounding."
+  ],
+  "improvements": [
+    "Optional polish: reduce the brief low-opacity headline interval around 7.6s so the editorial handoff feels more decisive; it does not obscure the still-readable assembly action.",
+    "Keep any future named tasks or team members plan-driven. A later source or media change requires a new review rather than reuse of this verdict."
+  ],
+  "reviewMethod": {
+    "independence": "Reviewer did not build either candidate. Builder hash/restoration claims were not treated as visual acceptance; historical baseline critic scores were not read or reused. Earlier rejected candidate reviews remain unchanged.",
+    "sourcesRead": [
+      "new candidate research-brief.md",
+      "new candidate research-manifest.json",
+      "new candidate render-brief.json",
+      "new candidate reference-observations.md",
+      "new candidate plan.json",
+      "new candidate composition.html animation/source excerpts",
+      "new candidate captions SRT",
+      "new candidate probe.json",
+      "repository baseline plans"
+    ],
+    "mediaInspection": "Fresh ffmpeg decode of each new MP4 through all frames; independent 2 fps temporal sheets; twelve selected frames per candidate at 360x640 phone scale. Compared actual visible framing, object identities, transitions and endpoint with freshly decoded repository baseline-9 and produce-v5 media and the bundled openmontage-hook / openmontage-claude-pipeline MP4 temporal sheets inspected in this independent review session. This is sampled visual frame review, not real-time playback or audio listening.",
+    "workflowTransitionSeconds": [
+      0.1,
+      1.5,
+      4.4,
+      4.8,
+      5.2,
+      5.6,
+      6.0,
+      6.4,
+      7.6,
+      10.6,
+      12.5,
+      14.5
+    ],
+    "produceTransitionSeconds": [
+      0.1,
+      2.5,
+      3.8,
+      5.5,
+      10.1,
+      10.65,
+      11.1,
+      11.5,
+      11.9,
+      12.3,
+      13.0,
+      14.5
+    ],
+    "evidenceDirectory": "/private/tmp/portfolio-motion-review-20261201/independent-decoded-fresh2",
+    "scopeLimit": "Silent technical visual proof for these fictional abstract regression fixtures only. No production-provider acceptance, narration-listening certification, paid calls or deployment. Encoding and composition hashes do not supply visual quality points."
+  },
+  "candidateMedia": {
+    "video": "/private/tmp/portfolio-motion-review-20261201/workflow-restored/video.mp4",
+    "path": "/private/tmp/portfolio-motion-review-20261201/workflow-restored/video.mp4",
+    "sha256": "55a769aec2f9e081ab97e8227d2cdad749d31938320b840681f7a713cec8813f",
+    "contactSheet": "/private/tmp/portfolio-motion-review-20261201/workflow-restored/contact.png",
+    "contactSheetSha256": "30d7303aed65d3832714afe5d3dc1684f6283a960abcb57a6d78a3dbf98360a2",
+    "probe": "/private/tmp/portfolio-motion-review-20261201/workflow-restored/probe.json",
+    "probeSha256": "d3172335294d7f6d6ec3ad804dba5e41c8a7b488b490786d837e22ded4bc5229"
+  },
+  "averageScore": 9.375,
+  "releaseCriteria": {
+    "minimumEveryCategory": 9,
+    "minimumMean": 9,
+    "noHardFailures": true
+  }
+}
