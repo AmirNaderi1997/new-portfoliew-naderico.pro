@@ -15,7 +15,7 @@ HERE=$(cd "$(dirname "$0")/.." && pwd)
 # Validate the exact reviewed source and media before contacting production or
 # reading provider credentials. This is local/stdlib-only and fails closed.
 python3 "$HERE/../scripts/check-motion-release.py"
-SSH=(ssh -i "$KEY" -o ConnectTimeout=20 "$HOST")
+SSH=(ssh -i "$KEY" -o ControlMaster=no -o ControlPath=none -o IdentitiesOnly=yes -o ConnectTimeout=20 "$HOST")
 
 read_var() { grep -iE "^$1=" "$LOCAL_ENV" | tail -1 | cut -d= -f2- | tr -d '\r' || true; }
 JKEY=$(read_var JARVIS_API_KEY)
@@ -69,7 +69,7 @@ echo "Adding motion defaults only where absent"
   chmod 600 .env"
 
 echo "Rebuilding art-proxy"
-"${SSH[@]}" "cd '$DIR' && docker compose up -d --build art-proxy && sleep 5 && docker compose ps art-proxy"
+"${SSH[@]}" "cd '$DIR' && DOCKER_BUILDKIT=0 COMPOSE_BAKE=false docker compose up -d --build art-proxy && sleep 5 && docker compose ps art-proxy"
 
 echo "Read-only health check (no paid generations)"
 "${SSH[@]}" "curl -fsS --max-time 15 http://127.0.0.1:8788/health"
