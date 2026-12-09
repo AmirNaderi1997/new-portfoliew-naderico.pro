@@ -1,4 +1,4 @@
-import { render, screen, cleanup, within } from '@testing-library/react';
+import { render, screen, cleanup, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
 import { LanguageProvider } from '../../i18n/LanguageProvider';
@@ -452,7 +452,10 @@ it('restores a draft and clears an expired job without losing its prompt', async
   expect(await screen.findByRole('alert')).toHaveTextContent('expired');
   expect(screen.getByRole('textbox')).toHaveValue('Saved teaser');
   expect(screen.getByRole('combobox', { name: /Video category/ })).toHaveValue('brand');
-  expect(JSON.parse(localStorage.getItem(MOTION_SESSION_KEY)!).job).toBeNull();
+  // The cleared job is persisted by an effect that runs after the alert renders.
+  await waitFor(() =>
+    expect(JSON.parse(localStorage.getItem(MOTION_SESSION_KEY)!).job).toBeNull(),
+  );
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
 
