@@ -149,6 +149,41 @@ export const ui = {
     fa: 'این نشانی در سایت وجود ندارد.',
   },
   backHome: { en: 'Back home', fa: 'بازگشت به خانه' },
+  // Redesign: command palette, hero, bento and contact
+  paletteOpen: { en: 'Search or jump to…', fa: 'جستجو یا رفتن به…' },
+  paletteLabel: { en: 'Command menu', fa: 'منوی فرمان' },
+  paletteInput: {
+    en: 'Type a page, project or action',
+    fa: 'نام صفحه، پروژه یا فرمان را بنویسید',
+  },
+  paletteEmpty: { en: 'Nothing matches that.', fa: 'موردی پیدا نشد.' },
+  paletteHint: {
+    en: '↑↓ to move · Enter to open · Esc to close',
+    fa: '↑↓ جابه‌جایی · Enter باز کردن · Esc بستن',
+  },
+  paletteGroupPages: { en: 'Pages', fa: 'صفحه‌ها' },
+  paletteGroupProjects: { en: 'Projects', fa: 'پروژه‌ها' },
+  paletteGroupPlayground: { en: 'Playground', fa: 'آزمایشگاه' },
+  paletteGroupActions: { en: 'Actions', fa: 'فرمان‌ها' },
+  paletteSwitchLanguage: { en: 'Switch to Persian', fa: 'تغییر به انگلیسی' },
+  paletteThemeLight: { en: 'Use light theme', fa: 'پوسته روشن' },
+  paletteThemeDark: { en: 'Use dark theme', fa: 'پوسته تاریک' },
+  paletteThemeAuto: { en: 'Follow local time for theme', fa: 'پوسته بر اساس ساعت محلی' },
+  paletteCopyEmail: { en: 'Copy email address', fa: 'کپی نشانی ایمیل' },
+  consoleTitle: { en: 'release log', fa: 'گزارش انتشار' },
+  consoleShipped: { en: 'shipped to production', fa: 'منتشرشده در محیط عملیاتی' },
+  localTime: { en: 'Local time in Isfahan', fa: 'ساعت محلی اصفهان' },
+  bentoAskTitle: {
+    en: 'Ask my AI anything about my work.',
+    fa: 'هر سؤالی دربارهٔ کارهایم دارید، از هوش مصنوعی‌ام بپرسید.',
+  },
+  bentoMotionEyebrow: { en: 'motion · made by my tool', fa: 'موشن · ساخت ابزار خودم' },
+  contactTitle: { en: 'Have a product to build?', fa: 'محصولی برای ساختن دارید؟' },
+  copyEmail: { en: 'Copy email', fa: 'کپی ایمیل' },
+  copied: { en: 'Copied', fa: 'کپی شد' },
+  emailMe: { en: 'Email me', fa: 'ایمیل بزنید' },
+  backToTop: { en: 'Back to top', fa: 'بازگشت به بالا' },
+  pressToSearch: { en: 'to search', fa: 'برای جستجو' },
 } satisfies Record<string, Localized>;
 
 /** Per-page SEO copy. Kept beside the UI strings so a new page cannot forget it. */

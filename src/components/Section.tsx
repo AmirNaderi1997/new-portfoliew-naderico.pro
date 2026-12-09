@@ -12,22 +12,13 @@ type SectionProps = {
 
 export const Section = ({ id, title, description, action, children }: SectionProps) => (
   <section aria-labelledby={`${id}-heading`} className="portfolio-section">
-    <div className="section-heading flex flex-wrap items-end justify-between gap-3">
+    <div className="section-heading" data-reveal>
       <div>
-        <h2
-          id={`${id}-heading`}
-          className="text-xl font-semibold tracking-tight sm:text-2xl"
-        >
-          {title}
-        </h2>
-        {description && (
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-fg-muted">
-            {description}
-          </p>
-        )}
+        <h2 id={`${id}-heading`}>{title}</h2>
+        {description && <p>{description}</p>}
       </div>
       {action}
     </div>
-    <div className="mt-7">{children}</div>
+    <div className="section-body">{children}</div>
   </section>
 );

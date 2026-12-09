@@ -1,5 +1,6 @@
 import { NavLink, Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
+import { ArrowUp, Search } from 'lucide-react';
 
 import { profile } from '../content/profile';
 import { ROUTES } from '../routes';
@@ -7,107 +8,104 @@ import { ui } from '../i18n/ui';
 import { useLanguage } from '../i18n/useLanguage';
 import { LanguageSwitch } from './LanguageSwitch';
 import { ThemeToggle } from './ThemeToggle';
-import { GeometricObject } from './GeometricObject';
-import { MosaicBackdrop } from './MosaicBackdrop';
+import { Aurora } from './Aurora';
+import { CommandPalette } from './CommandPalette';
+import { openCommandPalette } from './paletteEvents';
+import { useInteractions } from './useInteractions';
 
 const navItemClass = ({ isActive }: { isActive: boolean }): string =>
-  [
-    'site-nav__link rounded-full px-3 py-1.5 text-sm font-medium transition-colors',
-    isActive
-      ? 'bg-accent-soft text-accent'
-      : 'text-fg-muted hover:bg-surface-hover hover:text-fg',
-  ].join(' ');
+  ['site-nav__link', isActive ? 'is-active' : ''].join(' ');
+
+const NAV = [
+  { to: ROUTES.home, label: ui.navHome, end: true },
+  { to: ROUTES.projects, label: ui.navProjects },
+  { to: ROUTES.skills, label: ui.navSkills },
+  { to: ROUTES.resume, label: ui.navResume },
+  { to: ROUTES.playground, label: ui.navPlayground },
+] as const;
 
 /**
- * The page shell: skip link, sticky header, nav, footer.
+ * The page shell: skip link, a floating glass header, the command palette, and the footer.
  *
- * Layout uses logical properties throughout (start/end, ms/me, text-start) so Persian
- * mirrors from the `dir` attribute alone — there is no second stylesheet and no
+ * Layout uses logical properties throughout (start/end, inline/block) so Persian mirrors
+ * from the `dir` attribute alone — there is no second stylesheet and no
  * `language === 'fa'` branch anywhere in the layout.
  */
 export const Layout = ({ children }: { children: ReactNode }) => {
   const { t } = useLanguage();
+  useInteractions();
+  const isMac =
+    typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
-    <div className="site-shell flex min-h-screen flex-col text-start">
-      <MosaicBackdrop />
-      <a
-        href="#main"
-        data-print="hide"
-        className="skip-link absolute start-3 top-3 z-50 -translate-y-24 rounded-md bg-accent px-3 py-2 text-sm font-medium text-accent-contrast transition-transform focus:translate-y-0"
-      >
+    <div className="site-shell">
+      <Aurora />
+      <a href="#main" data-print="hide" className="skip-link">
         {t(ui.skipToContent)}
       </a>
 
-      <header data-print="hide" className="site-header sticky top-0 z-40">
-        <div className="site-header__inner mx-auto flex w-full flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
-          <Link
-            to={ROUTES.home}
-            aria-label={t(profile.name)}
-            className="site-brand me-auto inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight"
-          >
+      <header data-print="hide" className="site-header">
+        <div className="site-header__inner">
+          <Link to={ROUTES.home} aria-label={t(profile.name)} className="site-brand">
             <span className="site-brand__mark" aria-hidden="true">
-              <GeometricObject shape="tiles" />
+              AN
             </span>
             <span className="site-brand__name">{t(profile.name)}</span>
           </Link>
 
-          <nav
-            aria-label={t(ui.mainNavigation)}
-            className="site-nav order-last w-full sm:order-none sm:w-auto"
-          >
-            <ul className="site-nav__list flex flex-wrap items-center gap-0.5">
-              <li>
-                <NavLink to={ROUTES.home} end className={navItemClass}>
-                  {t(ui.navHome)}
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to={ROUTES.projects} className={navItemClass}>
-                  {t(ui.navProjects)}
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to={ROUTES.skills} className={navItemClass}>
-                  {t(ui.navSkills)}
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to={ROUTES.resume} className={navItemClass}>
-                  {t(ui.navResume)}
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to={ROUTES.playground} className={navItemClass}>
-                  {t(ui.navPlayground)}
-                </NavLink>
-              </li>
+          <nav aria-label={t(ui.mainNavigation)} className="site-nav">
+            <ul className="site-nav__list">
+              {NAV.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={'end' in item ? item.end : false}
+                    className={navItemClass}
+                  >
+                    {t(item.label)}
+                  </NavLink>
+                </li>
+              ))}
             </ul>
           </nav>
 
-          <div className="site-controls flex items-center gap-2">
+          <div className="site-controls">
+            <button
+              type="button"
+              className="palette-trigger"
+              onClick={openCommandPalette}
+              aria-label={t(ui.paletteOpen)}
+              aria-keyshortcuts="Control+K Meta+K"
+            >
+              <Search size={16} aria-hidden="true" />
+              <span className="palette-trigger__text">{t(ui.paletteOpen)}</span>
+              <kbd aria-hidden="true">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+            </button>
             <LanguageSwitch />
             <ThemeToggle />
           </div>
         </div>
       </header>
 
-      <main
-        id="main"
-        className="site-main relative z-10 mx-auto w-full max-w-6xl grow px-4 py-8 sm:px-6 sm:py-12"
-      >
+      <CommandPalette />
+
+      <main id="main" className="site-main">
         {children}
       </main>
 
-      <footer
-        data-print="hide"
-        className="site-footer relative z-10 mt-12 border-t border-border-subtle py-8 text-sm text-fg-muted"
-      >
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
-          <p>
+      <footer data-print="hide" className="site-footer">
+        <div className="site-footer__inner">
+          <p className="site-footer__name">
+            <span className="site-brand__mark" aria-hidden="true">
+              AN
+            </span>
             © {new Date().getFullYear()} {t(profile.name)}
           </p>
-          <p>{t(ui.footerBuiltWith)}</p>
+          <p className="site-footer__built">{t(ui.footerBuiltWith)}</p>
+          <a href="#main" className="site-footer__top">
+            <ArrowUp size={16} aria-hidden="true" />
+            {t(ui.backToTop)}
+          </a>
         </div>
       </footer>
     </div>

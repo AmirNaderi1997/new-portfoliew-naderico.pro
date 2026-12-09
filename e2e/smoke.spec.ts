@@ -145,74 +145,49 @@ test.describe('layout and accessibility', () => {
   });
 });
 
-test('system flow loads a live GIF, can pause, and follows the AI action on mobile', async ({
-  page,
-}) => {
-  await visit(page, '/');
-  const illustration = page.getByRole('img', { name: 'Data, services, product' });
-  await expect(illustration).toHaveJSProperty('complete', true);
-  expect(
-    await illustration.evaluate((image: HTMLImageElement) => image.naturalWidth),
-  ).toBe(480);
-  await expect(illustration).toHaveAttribute('src', /\.gif$/);
-  if ((page.viewportSize()?.width ?? 1440) <= 760) {
-    const ai = await page
-      .getByRole('link', { name: 'Ask AI', exact: true })
-      .boundingBox();
-    const figure = await illustration.boundingBox();
-    expect(ai).not.toBeNull();
-    expect(figure).not.toBeNull();
-    expect(figure?.y).toBeGreaterThanOrEqual((ai?.y ?? 0) + (ai?.height ?? 0));
-  } else {
-    const figure = await page.locator('.system-flow').boundingBox();
-    const playground = await page.locator('.mosaic-playground').boundingBox();
-    expect(figure).not.toBeNull();
-    expect(playground).not.toBeNull();
-    const separated =
-      (figure?.y ?? 0) + (figure?.height ?? 0) <= (playground?.y ?? 0) ||
-      (playground?.y ?? 0) + (playground?.height ?? 0) <= (figure?.y ?? 0) ||
-      (figure?.x ?? 0) + (figure?.width ?? 0) <= (playground?.x ?? 0) ||
-      (playground?.x ?? 0) + (playground?.width ?? 0) <= (figure?.x ?? 0);
-    expect(separated, 'the process diagram and tool links must not overlap').toBe(true);
-  }
-  await page.getByRole('button', { name: 'Pause animation' }).click();
-  await expect(illustration).toHaveAttribute('src', /\.png$/);
-  await page.getByRole('button', { name: 'Play animation' }).click();
-  await expect(illustration).toHaveAttribute('src', /\.gif$/);
-});
-
-test('system flow selects its static poster under reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await visit(page, '/');
-  const illustration = page.getByRole('img', { name: 'Data, services, product' });
-  await expect
-    .poll(() => illustration.evaluate((image: HTMLImageElement) => image.currentSrc))
-    .toMatch(/\.png$/);
-  await expect(page.getByRole('button', { name: 'Pause animation' })).toBeHidden();
-});
-
 test('the first screen gives a concrete project entry point and the selected work stays complete', async ({
   page,
 }) => {
   await visit(page, '/');
-  const entry =
-    (page.viewportSize()?.width ?? 1440) <= 760
-      ? page.locator('.hero-proof')
-      : page.locator('.hero-case h2 a');
+  const entry = page.locator('.hero-console a');
   await expect(entry).toHaveAttribute('href', '/projects/ai-render');
-  const box = await entry.boundingBox();
+  const box = await page.locator('.hero-console').boundingBox();
   expect(box).not.toBeNull();
-  expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(
-    page.viewportSize()?.height ?? 900,
-  );
-  await expect(page.locator('.hero-case')).toContainText('560+');
+  expect(box?.y ?? 0).toBeLessThan(page.viewportSize()?.height ?? 900);
+  await expect(page.locator('.hero-console')).toContainText('560+');
+  await expect(page.locator('.tile--lead')).toContainText('560+');
   await expect(page.locator('.project-grid article')).toHaveCount(4);
   await expect(
-    page.locator('.quick-tools').getByRole('link', { name: 'AI chat', exact: true }),
+    page.locator('.tile--lab').getByRole('link', { name: 'AI chat', exact: true }),
   ).toHaveAttribute('href', '/playground/ai-chatbot');
   await expect(
     page
-      .locator('.quick-tools')
+      .locator('.tile--lab')
       .getByRole('link', { name: 'Media downloader', exact: true }),
   ).toHaveAttribute('href', '/playground/media-downloader');
+});
+
+test('the command menu opens with Ctrl+K, filters, and navigates', async ({ page }) => {
+  await visit(page, '/');
+  await page.keyboard.press('Control+k');
+  const dialog = page.getByRole('dialog', { name: 'Command menu' });
+  await expect(dialog).toBeVisible();
+  const input = dialog.getByRole('combobox');
+  await expect(input).toBeFocused();
+  await input.fill('rag platform');
+  await expect(dialog.getByRole('option').first()).toHaveText('RAG Platform');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/projects\/rag-platform$/);
+  await expect(dialog).toBeHidden();
+});
+
+test('the command menu opens from the header and closes with Escape, in Persian too', async ({
+  page,
+}) => {
+  await visit(page, '/', { language: 'fa' });
+  await page.getByRole('button', { name: 'جستجو یا رفتن به…' }).click();
+  const dialog = page.getByRole('dialog', { name: 'منوی فرمان' });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
 });

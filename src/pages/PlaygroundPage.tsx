@@ -77,7 +77,9 @@ export const PlaygroundPage = () => {
         {playgroundProjects.map((project) => (
           <article
             key={project.slug}
-            className="playground-card group relative flex h-full flex-col p-5"
+            className="playground-card group relative flex h-full flex-col"
+            data-spotlight
+            data-reveal
           >
             {project.slug === 'ai-chatbot' ? (
               <ChatPreview />

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 import type { Project } from '../content/types';
 import { ROUTES } from '../routes';
@@ -16,32 +17,22 @@ export const ProjectCard = ({ project }: { project: Project }) => {
   const { t } = useLanguage();
 
   return (
-    <article className="project-card group relative flex h-full flex-col p-5">
+    <article className="project-card" data-spotlight data-reveal>
       <ProjectArtwork slug={project.slug} />
-      <div className="project-badges mb-3 flex flex-wrap items-center gap-1.5">
-        <span className="rounded-md bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
-          {t(categoryLabel[project.category])}
-        </span>
-        {project.featured && (
-          <span className="rounded-md border border-border-subtle px-2 py-0.5 text-xs font-medium text-fg-muted">
-            {t(ui.featured)}
-          </span>
-        )}
-        {project.fork && (
-          <span className="rounded-md border border-border-subtle px-2 py-0.5 text-xs text-fg-subtle">
-            {t(ui.forkNote)}
-          </span>
-        )}
+      <div className="project-badges">
+        <span className="badge badge--accent">{t(categoryLabel[project.category])}</span>
+        {project.featured && <span className="badge">{t(ui.featured)}</span>}
+        {project.fork && <span className="badge badge--quiet">{t(ui.forkNote)}</span>}
       </div>
 
-      <h3 className="text-base font-semibold tracking-tight">
+      <h3 className="project-card__title">
         <Link
           to={
             project.category === 'playground'
               ? ROUTES.playgroundProject(project.slug)
               : ROUTES.project(project.slug)
           }
-          className="after:absolute after:inset-0 after:content-['']"
+          className="stretched-link"
         >
           <span dir="ltr" className="inline-block">
             {t(project.name)}
@@ -49,24 +40,22 @@ export const ProjectCard = ({ project }: { project: Project }) => {
         </Link>
       </h3>
 
-      <p className="mt-2 grow text-sm leading-relaxed text-fg-muted">
-        {t(project.summary)}
-      </p>
+      <p className="project-card__summary">{t(project.summary)}</p>
 
-      <ul className="mt-4 flex flex-wrap gap-1.5">
-        {project.tech.slice(0, 5).map((tech) => (
+      <ul className="tag-row">
+        {project.tech.slice(0, 4).map((tech) => (
           <li key={tech}>
             <TechTag>{tech}</TechTag>
           </li>
         ))}
-        {project.tech.length > 5 && (
+        {project.tech.length > 4 && (
           <li>
-            <TechTag>{`+${project.tech.length - 5}`}</TechTag>
+            <TechTag>{`+${project.tech.length - 4}`}</TechTag>
           </li>
         )}
       </ul>
 
-      <p className="project-destination mt-4 text-sm text-fg-muted">
+      <p className="project-destination">
         {project.category === 'playground'
           ? t(ui.readMore)
           : project.private
@@ -74,6 +63,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
             : project.inProgress
               ? t(ui.inProgressSource)
               : t(ui.readMore)}
+        <ArrowUpRight size={16} aria-hidden="true" />
       </p>
     </article>
   );

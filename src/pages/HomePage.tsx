@@ -1,14 +1,24 @@
 import { Link } from 'react-router-dom';
-import { Mail, MessageSquareText, Download } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Download,
+  FlaskConical,
+  Languages,
+  Mail,
+  MessageSquareText,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 
 import { featuredProjects, projectBySlug } from '../content/projects';
 import { profile, pitch } from '../content/profile';
-import { heroCopy, highlights, stackLine } from '../content/highlights';
+import { bentoHeading, heroCopy, highlights, stackLine } from '../content/highlights';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import { ProjectGrid } from '../components/ProjectGrid';
-import { SystemSculpture } from '../components/SystemSculpture';
 import { MotionStudy } from '../components/MotionStudy';
-import { GeometricObject } from '../components/GeometricObject';
+import { HeroConsole } from '../components/HeroConsole';
+import { LocalTime } from '../components/LocalTime';
+import { CopyEmail } from '../components/CopyEmail';
 import { Section } from '../components/Section';
 import { SkillGroups } from '../components/SkillGroups';
 import { ROUTES } from '../routes';
@@ -16,67 +26,95 @@ import { seo, ui } from '../i18n/ui';
 import { useLanguage } from '../i18n/useLanguage';
 import { useSeo } from '../seo/useSeo';
 
+const GithubMark = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+  </svg>
+);
+
+/** Splits a headline so its last two words can carry the gradient. */
+const splitHeadline = (headline: string) => {
+  const words = headline.split(' ');
+  const tail = words.splice(Math.max(words.length - 2, 1));
+  return [words.join(' '), tail.join(' ')] as const;
+};
+
 export const HomePage = () => {
   const { t } = useLanguage();
   const lead = projectBySlug(highlights.aiRender.id);
   const email = profile.contacts.find((contact) => contact.kind === 'email');
+  const github = profile.contacts.find((contact) => contact.kind === 'github');
+  const [headStart, headEnd] = splitHeadline(t(heroCopy.headline));
   useSeo({ title: t(seo.homeTitle), description: t(seo.homeDescription), path: '' });
 
   return (
-    <div className="portfolio-home">
-      <section className="hero-mosaic" aria-labelledby="hero-title">
-        <div className="mosaic-intro">
-          <div className="intro-topline">
-            <p>{t(profile.title)}</p>
-            <GeometricObject shape="spark" />
-          </div>
-          <h1 id="hero-title">{t(heroCopy.headline)}</h1>
-          <p className="mosaic-summary">{t(pitch)}</p>
-          <Link className="hero-proof" to={ROUTES.project(highlights.aiRender.id)}>
-            <span>AI Render</span>
-            {highlights.aiRender.metrics.slice(1, 2).map((metric) => (
-              <span key={metric.value}>
-                {t(metric.label)}: {metric.value}
-              </span>
-            ))}
-          </Link>
+    <div className="home">
+      {/* ── Hero ─────────────────────────────────────────────────────────── */}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="status-pill">
+            <span className="status-pill__dot" aria-hidden="true" />
+            <span>{t(profile.availability)}</span>
+            <span className="status-pill__sep" aria-hidden="true">
+              ·
+            </span>
+            <span>{t(profile.location)}</span>
+          </p>
+          <p className="hero-eyebrow">{t(profile.title)}</p>
+          <h1 id="hero-title" className="hero-title">
+            {headStart} <span className="text-gradient">{headEnd}</span>
+          </h1>
+          <p className="hero-lede">{t(pitch)}</p>
           <div className="hero-actions">
             <Link to={ROUTES.projects} className="button button-primary">
               {t(ui.heroViewProjects)}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
-            <Link to={ROUTES.resume} className="button button-secondary">
+            <Link to={ROUTES.resume} className="button button-ghost">
               {t(ui.heroViewResume)}
             </Link>
-          </div>
-          <Link to={ROUTES.playgroundProject('ai-chatbot')} className="mosaic-chat">
-            <MessageSquareText size={24} aria-hidden="true" />
-            <span>{t(ui.askAi)}</span>
-            <GeometricObject shape="orbit" />
-          </Link>
-          <SystemSculpture />
-          <div className="intro-location">
-            <span className="availability">{t(profile.availability)}</span>
-            <span>{t(profile.location)}</span>
-            {email && (
-              <a className="hero-contact" href={email.href}>
-                {t(ui.talkProject)}
-              </a>
-            )}
+            <Link
+              to={ROUTES.playgroundProject('ai-chatbot')}
+              className="button button-ghost"
+            >
+              <MessageSquareText size={16} aria-hidden="true" />
+              {t(ui.askAi)}
+            </Link>
           </div>
         </div>
+        <HeroConsole />
+      </section>
+
+      {/* ── Stack marquee ────────────────────────────────────────────────── */}
+      <div className="marquee" role="group" aria-label={t(ui.heroArchitectureLabel)}>
+        <div className="marquee__track">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="marquee__list" aria-hidden={copy === 1}>
+              {stackLine.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Bento ────────────────────────────────────────────────────────── */}
+      <section className="bento" aria-label={t(bentoHeading)}>
         {lead && (
-          <article className="hero-case">
-            <div className="hero-case-art">
+          <article className="tile tile--lead" data-spotlight data-reveal>
+            <div className="tile--lead__art">
               <ProjectArtwork slug={lead.slug} />
             </div>
-            <div className="hero-case-copy">
-              <p className="case-context">{t(ui.startHere)}</p>
-              <h2>
-                <Link to={ROUTES.project(lead.slug)}>{t(lead.name)}</Link>
+            <div className="tile--lead__copy">
+              <p className="tile-eyebrow">{t(highlights.aiRender.eyebrow)}</p>
+              <h2 className="tile-title">
+                <Link to={ROUTES.project(lead.slug)} className="stretched-link">
+                  {t(lead.name)}
+                </Link>
               </h2>
-              <p className="case-outcome">{t(highlights.aiRender.title)}</p>
-              <p className="case-description">{t(lead.summary)}</p>
-              <dl className="case-evidence">
+              <p className="tile-sub">{t(highlights.aiRender.title)}</p>
+              <p className="tile-body">{t(lead.summary)}</p>
+              <dl className="metrics">
                 {highlights.aiRender.metrics.map((metric) => (
                   <div key={metric.value}>
                     <dt>{t(metric.label)}</dt>
@@ -84,55 +122,79 @@ export const HomePage = () => {
                   </div>
                 ))}
               </dl>
-              <p className="case-destination">{t(ui.readCaseStudy)}</p>
+              <p className="tile-cta" aria-hidden="true">
+                {t(ui.readCaseStudy)} <ArrowUpRight size={16} />
+              </p>
             </div>
           </article>
         )}
-        <aside
-          className="mosaic-playground quick-tools"
-          aria-labelledby="quick-tools-title"
+
+        <Link
+          to={ROUTES.playgroundProject('ai-chatbot')}
+          className="tile tile--ask"
+          data-spotlight
+          data-reveal
         >
-          <h2 id="quick-tools-title">{t(ui.tryTools)}</h2>
-          <div>
+          <span className="tile-icon" aria-hidden="true">
+            <Sparkles size={20} />
+          </span>
+          <span className="tile-eyebrow">{t(ui.tryChat)}</span>
+          <span className="tile-title">{t(ui.bentoAskTitle)}</span>
+          <span className="tile-cta">
+            {t(ui.askAi)} <ArrowUpRight size={16} aria-hidden="true" />
+          </span>
+        </Link>
+
+        <div className="tile tile--time" data-spotlight data-reveal>
+          <LocalTime />
+        </div>
+
+        <article className="tile tile--lab" data-spotlight data-reveal>
+          <span className="tile-icon" aria-hidden="true">
+            <FlaskConical size={20} />
+          </span>
+          <p className="tile-eyebrow">{t(highlights.playground.eyebrow)}</p>
+          <h2 className="tile-title">{t(highlights.playground.title)}</h2>
+          <p className="tile-body">{t(highlights.playground.body)}</p>
+          <div className="tile-chips">
             <Link to={ROUTES.playgroundProject('ai-chatbot')}>
-              <MessageSquareText aria-hidden="true" size={19} />
-              <span>{t(ui.tryChat)}</span>
+              <MessageSquareText size={15} aria-hidden="true" />
+              {t(ui.tryChat)}
             </Link>
             <Link to={ROUTES.playgroundProject('media-downloader')}>
-              <Download aria-hidden="true" size={19} />
-              <span>{t(ui.tryDownloader)}</span>
+              <Download size={15} aria-hidden="true" />
+              {t(ui.tryDownloader)}
+            </Link>
+            <Link to={ROUTES.playground}>
+              {t(heroCopy.explore)}
+              <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </div>
-          <Link className="text-link" to={ROUTES.playground}>
-            {t(heroCopy.explore)}
-          </Link>
-        </aside>
+        </article>
+
+        <section
+          className="tile tile--motion motion-showcase"
+          aria-labelledby="motion-study-heading"
+          data-reveal
+        >
+          <div className="tile--motion__copy">
+            <p className="tile-eyebrow">{t(ui.bentoMotionEyebrow)}</p>
+            <h2 id="motion-study-heading" className="tile-title">
+              {t(ui.motionData)}
+            </h2>
+            <p className="tile-body">{t(ui.motionNote)}</p>
+            <Link
+              to={`${ROUTES.playgroundProject('generative-art')}?mode=motion`}
+              className="text-link"
+            >
+              {t(ui.motionCreate)}
+            </Link>
+          </div>
+          <MotionStudy />
+        </section>
       </section>
 
-      <div
-        className="technology-line"
-        role="group"
-        aria-label={t(ui.heroArchitectureLabel)}
-      >
-        {stackLine.map((item) => (
-          <span key={item}>{item}</span>
-        ))}
-      </div>
-
-      <section className="motion-showcase" aria-labelledby="motion-study-heading">
-        <div className="motion-showcase-copy">
-          <h2 id="motion-study-heading">{t(ui.motionData)}</h2>
-          <p>{t(ui.motionNote)}</p>
-          <Link
-            to={`${ROUTES.playgroundProject('generative-art')}?mode=motion`}
-            className="text-link"
-          >
-            {t(ui.motionCreate)}
-          </Link>
-        </div>
-        <MotionStudy />
-      </section>
-
+      {/* ── Featured work ────────────────────────────────────────────────── */}
       <Section
         id="featured"
         title={t(ui.featuredHeading)}
@@ -140,6 +202,7 @@ export const HomePage = () => {
         action={
           <Link to={ROUTES.projects} className="text-link">
             {t(ui.allProjectsLink)}
+            <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         }
       >
@@ -150,51 +213,74 @@ export const HomePage = () => {
         />
       </Section>
 
-      <div className="practice-notes">
+      {/* ── Practice ─────────────────────────────────────────────────────── */}
+      <div className="practice">
         {[highlights.persian, highlights.quality].map((item, index) => (
-          <section key={item.id}>
-            <GeometricObject shape={index ? 'tiles' : 'orbit'} />
-            <div>
-              <h2>{t(item.title)}</h2>
-              <p>{t(item.body)}</p>
-            </div>
+          <section key={item.id} className="practice-card" data-spotlight data-reveal>
+            <span className="tile-icon" aria-hidden="true">
+              {index ? <ShieldCheck size={20} /> : <Languages size={20} />}
+            </span>
+            <p className="tile-eyebrow">{t(item.eyebrow)}</p>
+            <h2>{t(item.title)}</h2>
+            <p>{t(item.body)}</p>
           </section>
         ))}
       </div>
 
+      {/* ── Skills ───────────────────────────────────────────────────────── */}
       <Section
         id="skills"
         title={t(ui.skillsOverviewHeading)}
         action={
           <Link to={ROUTES.skills} className="text-link">
             {t(ui.allSkillsLink)}
+            <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         }
       >
         <SkillGroups compact />
       </Section>
 
-      <Section id="contact" title={t(ui.contactHeading)} description={t(ui.contactNote)}>
-        <div className="contact-mosaic">
-          <GeometricObject shape="spark" />
-          <ul className="contact-links">
-            {profile.contacts.map((contact) => (
-              <li key={contact.kind}>
-                <a
-                  href={contact.href}
-                  dir="ltr"
-                  {...(contact.href.startsWith('http')
-                    ? { target: '_blank', rel: 'noreferrer noopener' }
-                    : {})}
-                >
-                  {contact.kind === 'email' && <Mail size={18} aria-hidden="true" />}
-                  {contact.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+      {/* ── Contact ──────────────────────────────────────────────────────── */}
+      <section
+        id="contact"
+        className="contact-cta"
+        aria-labelledby="contact-heading"
+        data-reveal
+      >
+        <p className="tile-eyebrow">{t(ui.contactHeading)}</p>
+        <h2 id="contact-heading" className="contact-cta__title">
+          {t(ui.contactTitle)}
+        </h2>
+        <p className="contact-cta__note">{t(ui.contactNote)}</p>
+        <div className="contact-cta__actions">
+          {email && (
+            <>
+              <a href={email.href} className="button button-primary">
+                <Mail size={16} aria-hidden="true" />
+                {t(ui.emailMe)}
+              </a>
+              <CopyEmail address={email.label} />
+            </>
+          )}
+          {github && (
+            <a
+              href={github.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="button button-ghost"
+            >
+              <GithubMark />
+              {t(ui.heroGithub)}
+            </a>
+          )}
         </div>
-      </Section>
+        {email && (
+          <p className="contact-cta__address" dir="ltr">
+            {email.label}
+          </p>
+        )}
+      </section>
     </div>
   );
 };

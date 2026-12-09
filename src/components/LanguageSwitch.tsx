@@ -21,12 +21,7 @@ export const LanguageSwitch = () => {
             aria-pressed={active}
             lang={option}
             aria-label={LANGUAGE_NAME[option]}
-            className={[
-              'rounded-full px-2.5 py-1 text-xs font-medium transition-colors',
-              active
-                ? 'bg-accent text-accent-contrast'
-                : 'text-fg-muted hover:bg-surface-hover hover:text-fg',
-            ].join(' ')}
+            className="language-switch__option"
           >
             {option === 'en' ? 'EN' : 'فا'}
           </button>
