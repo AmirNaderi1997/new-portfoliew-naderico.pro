@@ -2,9 +2,27 @@ import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { useLanguage } from '../i18n/useLanguage';
 import { ui } from '../i18n/ui';
+import type { Localized } from '../content/types';
 
-/** A single real VPS-generated film, with an explicit static/reduced-motion state. */
-export const MotionStudy = () => {
+type MotionStudyProps = {
+  /** File stem under public/motion-studies (an .mp4 film and a .webp poster). */
+  id?: string;
+  label?: Localized;
+  duration?: Localized;
+  /** Letterbox colour, matched to the film's own background. */
+  backdrop?: string;
+  /** Show the film's name above its length (gallery cards); the bento tile titles it itself. */
+  titled?: boolean;
+};
+
+/** One film made with the motion tool, with an explicit static/reduced-motion state. */
+export const MotionStudy = ({
+  id = 'data',
+  label = ui.motionData,
+  duration = ui.motionDuration,
+  backdrop,
+  titled = false,
+}: MotionStudyProps) => {
   const { t } = useLanguage();
   const holder = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -18,7 +36,7 @@ export const MotionStudy = () => {
   const [tabVisible, setTabVisible] = useState(() => !document.hidden);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
-  const base = `${import.meta.env.BASE_URL}motion-studies/data`;
+  const base = `${import.meta.env.BASE_URL}motion-studies/${id}`;
 
   useEffect(() => {
     if (!holder.current || typeof IntersectionObserver === 'undefined') return;
@@ -82,8 +100,11 @@ export const MotionStudy = () => {
   };
 
   return (
-    <figure ref={holder} className="motion-study" data-study="data">
-      <div className="motion-study-screen">
+    <figure ref={holder} className="motion-study" data-study={id}>
+      <div
+        className="motion-study-screen"
+        style={backdrop ? { background: backdrop } : undefined}
+      >
         <img src={`${base}.webp`} alt="" width={1440} height={1080} loading="lazy" />
         <video
           ref={video}
@@ -96,18 +117,25 @@ export const MotionStudy = () => {
           muted
           loop
           playsInline
-          aria-label={t(ui.motionData)}
+          aria-label={t(label)}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onError={() => setFailed(true)}
         />
       </div>
       <figcaption>
-        <span>{t(ui.motionDuration)}</span>
+        {titled ? (
+          <span className="motion-study__meta">
+            <strong>{t(label)}</strong>
+            <span>{t(duration)}</span>
+          </span>
+        ) : (
+          <span>{t(duration)}</span>
+        )}
         <button
           type="button"
           onClick={toggle}
-          aria-label={`${t(playing ? ui.pausePreview : ui.playPreview)}: ${t(ui.motionData)}`}
+          aria-label={`${t(playing ? ui.pausePreview : ui.playPreview)}: ${t(label)}`}
         >
           {playing ? (
             <Pause size={18} aria-hidden="true" />

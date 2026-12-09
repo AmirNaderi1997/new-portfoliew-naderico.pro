@@ -1,0 +1,72 @@
+{
+  "request": {
+    "prompt": "Editorial typography study: three words arrive with rules, masks and colour blocks, one per beat: Think, Design, Ship. Final word holds clearly.",
+    "lang": "en",
+    "format": "square",
+    "visual": "motion",
+    "duration": 8,
+    "category": "general",
+    "style": "minimal",
+    "audio_mode": "none",
+    "voice": "auto",
+    "language": "auto",
+    "subtitles": "none"
+  },
+  "storyboard": {
+    "title": "Think Design Ship",
+    "concept": {
+      "visual_metaphor": "Three words build an editorial page",
+      "motif": "Rules and colour blocks frame each word",
+      "palette_rationale": "cream paper, ink type, tomato and cobalt blocks",
+      "visual_mode": "typography",
+      "camera_motion": "drift",
+      "mechanism": "editorial_choreography",
+      "surface": "warm_light",
+      "spatial_topology": "split_field",
+      "graphic_language": "editorial",
+      "camera_grammar": "reveal",
+      "transition_grammar": "occlusion",
+      "energy": "high",
+      "rhythm": "syncopated",
+      "depth": "flat",
+      "accent_effect": "slice",
+      "transition_strength": "bold",
+      "asset_strategy": "abstract",
+      "beats": [],
+      "items": [],
+      "team": []
+    },
+    "scenes": [
+      {
+        "text": "Think.",
+        "start": 0,
+        "duration": 2.4,
+        "transition": "cut",
+        "archetype": "giant-numeral",
+        "visual_action": "reveal",
+        "visual_symbol": "none"
+      },
+      {
+        "text": "Design.",
+        "start": 2.4,
+        "duration": 2.6,
+        "transition": "cut",
+        "archetype": "split-screen",
+        "visual_action": "shift",
+        "visual_symbol": "none"
+      },
+      {
+        "text": "Ship.",
+        "start": 5.0,
+        "duration": 3.0,
+        "transition": "cut",
+        "archetype": "masked-text",
+        "visual_action": "resolve",
+        "visual_symbol": "none"
+      }
+    ],
+    "palette": ["#F3EDE2", "#1D1B22", "#E4572E", "#2F5DFF"],
+    "fonts": ["Bebas Neue"],
+    "background_image_prompt": null
+  }
+}

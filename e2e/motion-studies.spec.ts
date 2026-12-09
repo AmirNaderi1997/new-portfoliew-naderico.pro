@@ -76,7 +76,10 @@ test('the sample action opens the actual motion tool without submitting a job', 
       submissions.push(request.url());
   });
   await visit(page, '/');
-  await page.getByRole('link', { name: 'Make your own motion' }).click();
+  await page
+    .locator('.motion-showcase')
+    .getByRole('link', { name: 'Make your own motion' })
+    .click();
   await expect(
     page.getByRole('tab', { name: 'Motion video', exact: true }),
   ).toHaveAttribute('aria-selected', 'true');
@@ -128,4 +131,33 @@ test('automatic theme follows local hours and preserves an explicit override', a
   await page.clock.setSystemTime(new Date(2026, 11, 1, 19, 1));
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('the motion gallery shows three titled, playable eight-second films', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await visit(page, '/');
+  const gallery = page.locator('.motion-gallery');
+  await gallery.scrollIntoViewIfNeeded();
+  const studies = gallery.locator('.motion-study');
+  await expect(studies).toHaveCount(3);
+  await expect(gallery.locator('strong')).toHaveText([
+    'Sketch to launch at dawn',
+    'Dream to ship by night',
+    'Think, design, ship',
+  ]);
+  for (const video of await gallery.locator('video').all()) {
+    await expect
+      .poll(() =>
+        video.evaluate((el: HTMLVideoElement) => !el.paused && el.readyState >= 2),
+      )
+      .toBe(true);
+    expect(await video.evaluate((el: HTMLVideoElement) => el.duration)).toBeCloseTo(8, 1);
+  }
+  const first = studies.first();
+  await first.getByRole('button', { name: /^Pause preview/ }).click();
+  await expect
+    .poll(() => first.locator('video').evaluate((el: HTMLVideoElement) => el.paused))
+    .toBe(true);
 });

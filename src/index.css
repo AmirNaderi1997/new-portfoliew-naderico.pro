@@ -1952,6 +1952,64 @@ html.palette-open {
   }
 }
 
+/* ── Motion gallery: three films under the bento grid ─────────────────── */
+.motion-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.motion-gallery .motion-study {
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease;
+}
+.motion-gallery .motion-study:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+.motion-gallery .motion-study-screen {
+  aspect-ratio: 1 / 1;
+}
+.motion-gallery .motion-study-screen img,
+.motion-gallery .motion-study-screen video {
+  object-fit: cover;
+}
+.motion-gallery .motion-study figcaption {
+  padding: 12px 16px;
+}
+.motion-study__meta {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.motion-study__meta strong {
+  color: var(--fg);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+@media (max-width: 960px) {
+  .motion-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .motion-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-gallery .motion-study,
+  .motion-gallery .motion-study:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
 /* ── Pipeline illustration palette (system-flow source) ─────────────────── */
 /* Motion source palette: semantic, readable stages also work in the static poster. */
 .pipeline-line {

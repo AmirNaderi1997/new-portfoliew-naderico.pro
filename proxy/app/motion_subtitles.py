@@ -1,6 +1,6 @@
 """Subtitles for motion videos: timing, cue layout, SRT/VTT files and the burned-in layer.
 
-Timing. Sarovi's Whisper returns text only (no segments or word timestamps), so cues take
+Timing. The Whisper route returns text only (no segments or word timestamps), so cues take
 the voice's own timing: every script line is a separate clip placed on its scene, and its cue
 spans the clip. The scene sync gate (below) holds both to the scene windows. A sung TTS take
 is one piece, so its lines are estimated from their share of the characters and snapped to

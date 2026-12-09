@@ -5,15 +5,15 @@ import os
 import math
 from uuid import uuid4
 import httpx
-from .motion_footage import SaroviFootageClient, FootageAbandoned, FootageTooExpensive, MAX_FOOTAGE_BYTES
+from .motion_footage import ProviderFootageClient, FootageAbandoned, FootageTooExpensive, MAX_FOOTAGE_BYTES
 from .upstream import UpstreamError
 
-class JarvisFootageClient(SaroviFootageClient):
+class JarvisFootageClient(ProviderFootageClient):
     provider = "jarvis"
     supports_image = False
 
     async def _quote(self, client, shot):
-        # Sarovi credits and Jarvis tokens are different units. Require Jarvis's
+        # Provider credits and Jarvis tokens are different units. Require Jarvis's
         # authenticated fixed-price quote and a separate hard token ceiling.
         ceiling = int(os.getenv("JARVIS_FOOTAGE_MAX_TOKENS", "0"))
         if ceiling <= 0:

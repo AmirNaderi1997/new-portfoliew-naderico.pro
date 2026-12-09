@@ -282,7 +282,7 @@ def test_continuous_fallback_lays_lines_back_to_back():
 def test_only_flat_tops_at_full_scale_count_as_clipping():
     from array import array
 
-    # A take normalised to 0 dBFS: single samples touch the ceiling (what Sarovi's TTS returns).
+    # A take normalised to 0 dBFS: single samples touch the ceiling (what AvalAI's TTS returns).
     touching = array("h", [0, 32767, 1000, -32768, 0, 32767, 32767, 0] * 10)
     assert clipped_samples(touching) == 0
     # A waveform cut off at full scale: runs of three or more samples.

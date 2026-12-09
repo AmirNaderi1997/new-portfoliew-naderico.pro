@@ -1,4 +1,4 @@
-"""Speech routing: Arvan speech-to-text first, Jarvis voice synthesis.
+"""Speech routing: Arvan speech-to-text first, Jarvis voice synthesis, AvalAI Persian TTS.
 
 Arvan's OpenAI-compatible gateway serves Whisper-1 and GPT-4o-Transcribe but no
 text-to-speech endpoint, so synthesis stays on Jarvis unless SPEECH_PROVIDER=arvan
@@ -28,6 +28,16 @@ class RoutedSpeechClient(JarvisSpeechClient):
             self.arvan = ArvanSpeechClient(settings, transport=transport)
         elif settings.speech_provider != "jarvis":
             raise ValueError("SPEECH_PROVIDER must be jarvis or arvan")
+        # Persian synthesis can run on AvalAI's Gemini TTS; every other locale stays put.
+        self.persian = None
+        if settings.persian_speech_provider == "avalai":
+            if settings.avalai_api_key:
+                self.persian = AvalaiSpeechClient(settings, transport=transport)
+            else:
+                log.warning("PERSIAN_SPEECH_PROVIDER=avalai but AVALAI_API_KEY is unset; "
+                            "Persian synthesis stays on %s", settings.speech_provider)
+        elif settings.persian_speech_provider != "jarvis":
+            raise ValueError("PERSIAN_SPEECH_PROVIDER must be jarvis or avalai")
         if settings.stt_provider not in {"arvan", "jarvis"}:
             raise ValueError("STT_PROVIDER must be arvan or jarvis")
         # Ordered transcription chain; Jarvis is the last resort when configured.
@@ -43,6 +53,12 @@ class RoutedSpeechClient(JarvisSpeechClient):
         return bool(self.transcribers) or self.jarvis_stt
 
     async def synthesize(self, request, *, instructions=None):
+        if self.persian is not None and VOICES[request.voice][0] == "fa":
+            try:
+                return await self.persian.synthesize(request, instructions=instructions)
+            except UpstreamError as exc:
+                # A new provider must never cost us the voice feature: keep the old route.
+                log.warning("Persian TTS falling back after AvalAI failure: %s", exc)
         if self.arvan is not None:
             return await self.arvan.synthesize(request, instructions=instructions)
         return await super().synthesize(request, instructions=instructions)
@@ -124,4 +140,33 @@ class ArvanSpeechClient(JarvisSpeechClient):
         return await super()._request(route, timeout=timeout, **kwargs)
 
 
-__all__ = ["RoutedSpeechClient", "ArvanTranscriber", "ArvanSpeechClient", "VOICES"]
+class AvalaiSpeechClient(JarvisSpeechClient):
+    """AvalAI's OpenAI-compatible /audio/speech, serving the Persian voices.
+
+    Gemini TTS owns the site's Persian voice names, so the voice map is an identity map
+    by default and the four voices stay distinct. Only the portable OpenAI fields are
+    sent; `instructions` is opt-in because one unsupported field fails the whole call.
+    """
+
+    def __init__(self, settings, *, transport=None):
+        super().__init__(api_key=settings.avalai_api_key, base_url=settings.avalai_base_url,
+                         tts_model=settings.avalai_tts_model,
+                         persian_tts_model=settings.avalai_tts_model,
+                         stt_model="", voice_map=settings.avalai_voice_map,
+                         extra_instructions=settings.jarvis_tts_instructions, transport=transport)
+        self.send_instructions = settings.avalai_tts_send_instructions
+
+    async def _request(self, route, *, timeout, **kwargs):
+        if not self.base_url.startswith("https://") or not self.tts_model:
+            raise UpstreamError("AvalAI speech gateway and model must be configured")
+        payload = kwargs.get("json")
+        if payload is not None:
+            trimmed = {k: payload[k] for k in ("model", "input", "voice", "response_format")
+                       if k in payload}
+            if self.send_instructions and payload.get("instructions"):
+                trimmed["instructions"] = payload["instructions"]
+            kwargs["json"] = trimmed
+        return await super()._request(route, timeout=timeout, **kwargs)
+
+
+__all__ = ["RoutedSpeechClient", "ArvanTranscriber", "ArvanSpeechClient", "AvalaiSpeechClient", "VOICES"]

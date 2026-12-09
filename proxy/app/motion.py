@@ -39,7 +39,7 @@ from .motion_geometry import is_quality_problem
 from .motion_creative import creative_problems
 from .motion_transitions import inject_transitions
 from .motion_credits import (
-    BalanceReader, CreditBudget, CreditLimitReached, reset_budget, sarovi_balance_reader, use_budget,
+    BalanceReader, CreditBudget, CreditLimitReached, reset_budget, provider_balance_reader, use_budget,
 )
 from .motion_director import DirectorError, MotionDirector
 from .motion_models import FORMATS, FormatSpec, MotionPlan, MotionRequest, resolve_duration
@@ -49,7 +49,7 @@ from .motion_sanitize import UnsafeComposition, persian_split_problems, sanitize
 from .motion_soundtrack import Soundtrack, SoundtrackBuilder, SpeechLimitReached
 from .motion_subtitles import CAPTION_FONT_PX, Cue, caption_layer, inject_captions, reserve_caption_space
 from .motion_style import fingerprint_json
-from .sarovi import UpstreamError
+from .upstream import UpstreamError
 from .speech import NoSpeechError
 
 log = logging.getLogger("art-proxy.motion")
@@ -302,7 +302,7 @@ class MotionManager:
         self._soundtrack = soundtrack
         self._speech_quota = speech_quota
         # Reads the provider's credit balance so one video cannot outspend its cap.
-        self._balance = balance or sarovi_balance_reader("", "")
+        self._balance = balance or provider_balance_reader("", "")
         self._clock = clock
         self._semaphore: Optional[asyncio.Semaphore] = None
         self._cleanup_task: Optional[asyncio.Task] = None

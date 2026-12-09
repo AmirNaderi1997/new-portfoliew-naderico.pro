@@ -59,15 +59,32 @@ class Settings:
     arvan_stt_fallback_model: str = "GPT-4o-Transcribe"
     arvan_tts_model: str = ""
     arvan_voice_map: dict[str, str] = field(default_factory=dict)
-    # Sarovi is kept only for the optional, key-gated motion music client.
-    sarovi_api_key: str = ""
-    sarovi_base_url: str = "https://api.sarovi.ir/v1"
+    # AvalAI (OpenAI-compatible, Anthropic model ids) answers the motion text roles first
+    # when its key is set; Jarvis stays behind it. See motion_text.py.
+    avalai_api_key: str = ""
+    avalai_base_url: str = "https://api.avalai.ir/v1"
+    # Persian voice synthesis can run on AvalAI's Gemini TTS, whose prebuilt voice names
+    # are the site's own, so Persian keeps distinct voices instead of collapsing onto two.
+    # English stays on Jarvis/ElevenLabs. PERSIAN_SPEECH_PROVIDER picks the Persian route.
+    persian_speech_provider: str = "jarvis"
+    # Flash tiers are what ordinary AvalAI accounts reach; gemini-2.5-pro-tts and
+    # gemini-3.1-flash-tts-preview answer 403 "account tier may not include this model".
+    avalai_tts_model: str = "gemini-3.8-flash-tts"
+    # Style/accent steering is only sent when the gateway is known to forward it.
+    avalai_tts_send_instructions: bool = False
+    # Gemini serves these names natively; override with AVALAI_VOICE_<NAME>.
+    avalai_voice_map: dict[str, str] = field(default_factory=lambda: {
+        "Sulafat": "Sulafat",
+        "Vindemiatrix": "Vindemiatrix",
+        "Charon": "Charon",
+        "Orus": "Orus",
+    })
     jarvis_art_model: str = "GPT_6_LUNA"
     jarvis_art_fallback_model: str = "GEMINI_3_8_FLASH"
     upstream_timeout_seconds: float = 45.0
     image_provider: str = "jarvis"
     image_timeout_seconds: float = 180.0
-    # AI features use Jarvis; the dedicated music client uses the separate Sarovi key.
+    # Every other AI feature uses Jarvis.
     jarvis_api_key: str = ""
     jarvis_base_url: str = "https://api.jarvis.you/v1"
     jarvis_image_model: str = "GPT_IMAGE_2_5_SUNBURST"
@@ -126,8 +143,13 @@ class Settings:
             arvan_tts_model=os.getenv("ARVAN_TTS_MODEL", "").strip(),
             arvan_voice_map={name: os.getenv("ARVAN_VOICE_" + name.upper(), "").strip()
                              for name in ("Sulafat", "Vindemiatrix", "Charon", "Orus", "Achernar", "Rasalgethi")},
-            sarovi_api_key=os.getenv("SAROVI_API_KEY", "").strip(),
-            sarovi_base_url=os.getenv("SAROVI_BASE_URL", "").strip().rstrip("/") or "https://api.sarovi.ir/v1",
+            avalai_api_key=_secret("AVALAI_API_KEY"),
+            avalai_base_url=os.getenv("AVALAI_BASE_URL", "").strip().rstrip("/") or "https://api.avalai.ir/v1",
+            persian_speech_provider=os.getenv("PERSIAN_SPEECH_PROVIDER", "jarvis").strip().lower(),
+            avalai_tts_model=os.getenv("AVALAI_TTS_MODEL", "").strip() or "gemini-3.8-flash-tts",
+            avalai_tts_send_instructions=os.getenv("AVALAI_TTS_SEND_INSTRUCTIONS", "").strip() in {"1", "true", "yes"},
+            avalai_voice_map={name: os.getenv("AVALAI_VOICE_" + name.upper(), "").strip() or voice
+                              for name, voice in cls().avalai_voice_map.items()},
             jarvis_art_model=os.getenv("JARVIS_ART_MODEL", "").strip() or "GPT_6_LUNA",
             jarvis_art_fallback_model=os.getenv("JARVIS_ART_FALLBACK_MODEL", "GEMINI_3_8_FLASH").strip(),
             upstream_timeout_seconds=float(os.getenv("ART_UPSTREAM_TIMEOUT", "45") or 45),

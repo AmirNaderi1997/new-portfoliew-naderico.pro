@@ -1,0 +1,72 @@
+{
+  "request": {
+    "prompt": "A quiet night journey: a route glows across dark layered hills under a rising moon, from a first idea to a shipped release; short words: Dream, Code, Ship.",
+    "lang": "en",
+    "format": "square",
+    "visual": "motion",
+    "duration": 8,
+    "category": "general",
+    "style": "minimal",
+    "audio_mode": "none",
+    "voice": "auto",
+    "language": "auto",
+    "subtitles": "none"
+  },
+  "storyboard": {
+    "title": "Night route",
+    "concept": {
+      "visual_metaphor": "A glowing route over moonlit hills from idea to release",
+      "motif": "One path linking stations across layered ridges",
+      "palette_rationale": "midnight sky, moonlight cream, teal, indigo and violet ridges",
+      "visual_mode": "landscape",
+      "camera_motion": "drift",
+      "mechanism": "spatial_journey",
+      "surface": "clean_dark",
+      "spatial_topology": "path",
+      "graphic_language": "cut_paper",
+      "camera_grammar": "follow",
+      "transition_grammar": "camera_bridge",
+      "energy": "low",
+      "rhythm": "steady",
+      "depth": "deep",
+      "accent_effect": "trace",
+      "transition_strength": "balanced",
+      "asset_strategy": "abstract",
+      "beats": [],
+      "items": [],
+      "team": []
+    },
+    "scenes": [
+      {
+        "text": "Dream",
+        "start": 0,
+        "duration": 2.6,
+        "transition": "cut",
+        "archetype": "masked-text",
+        "visual_action": "reveal",
+        "visual_symbol": "none"
+      },
+      {
+        "text": "Code",
+        "start": 2.6,
+        "duration": 2.6,
+        "transition": "cut",
+        "archetype": "stacked-words",
+        "visual_action": "travel",
+        "visual_symbol": "none"
+      },
+      {
+        "text": "Ship",
+        "start": 5.2,
+        "duration": 2.8,
+        "transition": "cut",
+        "archetype": "colour-block",
+        "visual_action": "resolve",
+        "visual_symbol": "none"
+      }
+    ],
+    "palette": ["#0F1631", "#F5EBDD", "#7FE0D4", "#3A3F7A", "#8A6BD1"],
+    "fonts": ["Space Grotesk"],
+    "background_image_prompt": null
+  }
+}

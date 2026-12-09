@@ -1,6 +1,6 @@
 """Image generation through Jarvis's OpenAI-compatible /images/generations endpoint.
 
-Failures collapse into UpstreamError, exactly like the Sarovi clients, so callers and
+Failures collapse into UpstreamError, exactly like the other gateway clients, so callers and
 clients never see the upstream status, body, or which provider answered.
 """
 from __future__ import annotations
@@ -151,8 +151,8 @@ class TextClient(Protocol):
 class JarvisTextClient:
     """One chat completion from a Claude model over the OpenAI-compatible /chat/completions.
 
-    Jarvis and Sarovi both speak it, under their own model ids (CLAUDE_OPUS_5_5 on Jarvis,
-    anthropic/claude-opus-5.5 on Sarovi), so `provider` only says whose key is being spent:
+    Jarvis and AvalAI both speak it, under their own model ids (CLAUDE_OPUS_5_5 on Jarvis,
+    claude-opus-5-5 on AvalAI), so `provider` only says whose key is being spent:
     it names the provider to skip when that key answers HTTP 402.
     """
 
@@ -275,7 +275,7 @@ class JarvisTextClient:
 
     async def generate_images(self, *, system: str, user: str, images: list[bytes], max_tokens: int) -> str | None:
         """OpenAI vision content parts. None means this Jarvis/model route declined images."""
-        if not images or not (self.provider == "sarovi" or
+        if not images or not (self.provider == "avalai" and "opus" in self._model or
                               self.provider == "jarvis" and self._model == "CLAUDE_OPUS_5_5"):
             return None
         parts = [{"type": "text", "text": user}]

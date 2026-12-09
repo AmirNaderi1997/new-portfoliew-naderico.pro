@@ -1,7 +1,7 @@
 """Soundtrack production for motion videos: voice, song, measurement and mastering.
 
 Voices and transcripts use JarvisSpeechClient;
-songs come from a Studio music model found at runtime in Sarovi's /models catalogue. When no
+songs come from a Studio music model found at runtime in a /models catalogue. When no
 music model exists, a sung TTS take is laid over a simple instrumental bed made with ffmpeg.
 
 ffmpeg does everything local: measuring length, silences, clipping and loudness, and mastering
@@ -30,7 +30,7 @@ from .motion_render import RenderError, run_process
 from .motion_subtitles import speech_span
 from .upstream import UpstreamError
 from .motion_credits import check_budget
-from .sarovi import SaroviMusicClient
+from .studio_music import StudioMusicClient
 from .speech import JarvisSpeechClient, SynthesizeRequest, TranscribeRequest, UpstreamHTTPError
 
 log = logging.getLogger("art-proxy.motion")
@@ -321,7 +321,7 @@ async def master(take: Path, out: Path, *, duration: float, placement: Placement
 
 
 class MusicCatalog:
-    """Find a real music model in Sarovi's /models catalogue (cached for a few hours)."""
+    """Find a real music model in a gateway's /models catalogue (cached for a few hours)."""
 
     TTL_S = 6 * 3600
 
@@ -387,7 +387,7 @@ class AudioStudio:
 
     def __init__(self, speech: JarvisSpeechClient, music: MusicCatalog | None, quota: QuotaHook | None = None,
                  *, retry_delays: tuple[float, ...] | None = None,
-                 music_client: SaroviMusicClient | None = None) -> None:
+                 music_client: StudioMusicClient | None = None) -> None:
         self._speech = speech
         self._music_client = music_client
         self._music = music

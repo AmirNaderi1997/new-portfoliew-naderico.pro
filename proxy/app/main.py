@@ -37,7 +37,7 @@ from .motion_render import HyperframesRenderer, Renderer
 from .motion_soundtrack import SoundtrackBuilder, SpeechLimitReached
 from .motion_translate import MotionLinguist
 from .upstream import UpstreamError
-from .motion_credits import sarovi_balance_reader
+from .motion_credits import provider_balance_reader
 from .schemas import ArtRequest, ArtResponse, ImageRequest
 from .speech import NoSpeechError, SynthesizeRequest, TranscribeRequest
 from .speech_routing import RoutedSpeechClient
@@ -287,7 +287,7 @@ def create_app(
         motion_renderer or HyperframesRenderer(ms), soundtrack=soundtrack, speech_quota=speech_quota,
         footage_client=footage_client,
         clock=clock or time.time,
-        balance=sarovi_balance_reader("", "", transport),
+        balance=provider_balance_reader("", "", transport),
     )
     app.include_router(create_motion_router(
         ms, motion_store, motion_manager, trust_forwarded_for=settings.trust_forwarded_for,

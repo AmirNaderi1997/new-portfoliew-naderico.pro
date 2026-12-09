@@ -38,7 +38,7 @@ from .motion_style import (
     MECHANISMS, RHYTHMS, SURFACES, TOPOLOGIES, TRANSITION_GRAMMARS,
     TRANSITION_STRENGTHS, diversify_direction,
 )
-from .sarovi import UpstreamError
+from .upstream import UpstreamError
 
 log = logging.getLogger("art-proxy.motion")
 
@@ -463,6 +463,11 @@ def narration_problems(plan: MotionPlan, audio: ResolvedAudio, duration: int) ->
     return problems + number_problems(plan)
 
 
+# Gateways that speak the storyboard contract, and the Opus 5.5 id on each.
+GATEWAYS = {"jarvis", "avalai"}
+OPUS_ROUTES = {("jarvis", "CLAUDE_OPUS_5_5"), ("avalai", "claude-opus-5-5")}
+
+
 class MotionDirector:
     def __init__(
         self,
@@ -478,12 +483,13 @@ class MotionDirector:
         self._classifier = list(classifier) or self._clients
         self._max_tokens = max_tokens
         self._bounded_opus = (len(self._clients) > 1 and
-                              getattr(self._clients[0], "provider", "") == "jarvis" and
+                              getattr(self._clients[0], "provider", "") in GATEWAYS and
                               any(self._is_jarvis_opus(client) for client in self._clients))
 
     @staticmethod
     def _is_jarvis_opus(client: TextClient) -> bool:
-        return getattr(client, "provider", "") == "jarvis" and getattr(client, "model", "") == "CLAUDE_OPUS_5_5"
+        """Opus 5.5 on either gateway (Jarvis's CLAUDE_OPUS_5_5 or AvalAI's claude-opus-5-5)."""
+        return (getattr(client, "provider", ""), getattr(client, "model", "")) in OPUS_ROUTES
 
     def _composition_clients(self) -> list[TextClient]:
         # The compact storyboard is bounded to 3,000 tokens and contains no HTML, so Opus
@@ -659,7 +665,7 @@ class MotionDirector:
                                speech_pacing=resolved.mode == "speech" and not exact_wording, visual=visual)
         selected_concept = CreativeConcept.model_validate(direction) if direction is not None else None
         if selected_concept is None and style == "auto":
-            # Sarovi-first or single-model deployments do not run the separate Jarvis Opus
+            # AvalAI-first or single-model deployments do not run the separate Jarvis Opus
             # direction call. Diversification must still be global there.
             varied = diversify_direction(
                 plan.concept.model_dump(), category=classification.category, prompt=prompt,
@@ -861,7 +867,7 @@ class MotionDirector:
 
         async def ask(client: TextClient) -> MotionPlan:
             nonlocal schema_repair_used
-            if getattr(client, "provider", "") in {"jarvis", "sarovi"} and getattr(client, "model", ""):
+            if getattr(client, "provider", "") in GATEWAYS and getattr(client, "model", ""):
                 async def compose(request: str) -> MotionPlan:
                     if speech_pacing:
                         maximum = max(3, round(duration / 4))
@@ -904,7 +910,7 @@ class MotionDirector:
                                              spec, duration, narration_required=narration_required)
 
                 provider = getattr(client, "provider", "")
-                if provider == "jarvis" or (provider == "sarovi" and str(client.model).endswith("sonnet-5")):
+                if provider in GATEWAYS:
                     try:
                         return await compose(user)
                     except DirectorError as exc:

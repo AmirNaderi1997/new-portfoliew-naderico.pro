@@ -5,7 +5,7 @@ import logging
 
 import httpx
 
-from .sarovi import UpstreamError, _error_code
+from .upstream import UpstreamError, _error_code
 
 log = logging.getLogger('art-proxy.image')
 

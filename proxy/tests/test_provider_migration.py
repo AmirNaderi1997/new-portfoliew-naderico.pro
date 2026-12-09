@@ -28,22 +28,30 @@ def test_singbox_rejects_disabled_tls_validation(suffix):
         config_from_uri("vless://11111111-1111-4111-8111-111111111111@entry.example:443?type=ws&security=tls" + suffix)
 
 
-def test_all_motion_roles_use_jarvis_without_sarovi_key():
+def test_all_motion_roles_use_jarvis_without_avalai_key():
     settings = Settings(jarvis_api_key="jarvis-test")
     ms = MotionSettings()
     roles = build_text_clients(settings, ms)
     assert all(roles)
     for group in (*roles, build_html_clients(settings, ms)):
         assert all(c.provider == "jarvis" for c in group)
-    assert ms.text_providers == ("jarvis",)
 
 
-def test_motion_never_falls_back_to_sarovi_when_jarvis_is_missing():
-    settings = Settings(jarvis_api_key="", sarovi_api_key="must-not-be-used")
+def test_avalai_replaces_sarovi_and_leads_every_motion_role():
+    settings = Settings(jarvis_api_key="jarvis-test", avalai_api_key="avalai-test")
     ms = MotionSettings()
-    assert build_text_clients(settings, ms) == ([], [], [])
-    assert build_html_clients(settings, ms) == []
-    assert ms.director_models("sarovi") == ()
+    for group in (*build_text_clients(settings, ms), build_html_clients(settings, ms)):
+        assert group[0].provider == "avalai"
+    assert [c.model for c in build_html_clients(settings, ms)] == ["claude-opus-5-5", "CLAUDE_OPUS_5_5"]
+    assert Settings().avalai_base_url == "https://api.avalai.ir/v1"
+
+
+def test_avalai_key_can_come_from_a_secret_file(tmp_path, monkeypatch):
+    secret = tmp_path / "avalai"
+    secret.write_text("aa-secret\n")
+    monkeypatch.delenv("AVALAI_API_KEY", raising=False)
+    monkeypatch.setenv("AVALAI_API_KEY_FILE", str(secret))
+    assert Settings.from_env().avalai_api_key == "aa-secret"
 
 @pytest.mark.asyncio
 async def test_arvan_synthesis_and_jarvis_transcription_are_separate():

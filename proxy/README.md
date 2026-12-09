@@ -359,24 +359,22 @@ When the daily speech limit is used up, an auto soundtrack becomes a silent vide
 
 #### Which provider writes the text
 
-Jarvis and Sarovi both serve the same Anthropic models over the same OpenAI-compatible
-`/chat/completions`, under their own model ids, so `MOTION_TEXT_PROVIDER` (`jarvis`, the
-default, or `sarovi`) says whose key is spent first. By default both chains are built: when
-the first provider answers HTTP 402 — out of credits, or a spent key binding — its remaining
-models share that key and would refuse too, so they are skipped and the other provider
-answers the same call. Set `MOTION_TEXT_FALLBACK=off` to isolate motion planning to the
-selected provider without removing a shared key used by another route. Any other failure
-still falls through to the next model of the selected provider. A provider with no key
-configured is left out of the chain.
+AvalAI replaced Sarovi on 2026-12-09. AvalAI (`https://api.avalai.ir/v1`) and Jarvis both
+serve the same Anthropic models over the same OpenAI-compatible `/chat/completions`, under
+their own model ids (`claude-opus-5-5` on AvalAI, `CLAUDE_OPUS_5_5` on Jarvis).
+`MOTION_TEXT_PROVIDER` (`avalai`, the default, or `jarvis`) says whose key is spent first;
+the other provider is built behind it. A provider with no key is left out of the chain, so a
+server with only `JARVIS_API_KEY` behaves exactly as before. When the first provider answers
+HTTP 402 (out of credits) its remaining models share that key and are skipped, and the other
+provider answers the same call. Any other failure falls through to the next model.
 
-Sarovi serves the director one tier down, at `anthropic/claude-sonnet-5` with reasoning
-switched off (`reasoning_effort: none`), falling back to `anthropic/claude-haiku-5.5`. Opus is
-refused there whatever `SAROVI_MOTION_MODEL` says: its reasoning cannot be disabled on Sarovi
-and one 10 s video cost about 1700 credits, where Sonnet writes the same plan for a fraction.
-Jarvis keeps Opus 5.5, which is unaffected.
+Both gateways run the same roles: Opus 5.5 directs (with the bounded creative-direction
+step) and writes HTML, Sonnet 5.5 is the director fallback and translation reviewer, and
+Haiku classifies. Verify the AvalAI model ids against its `/v1/models` list after the key is
+set; any of them can be overridden with the `AVALAI_MOTION_*` variables below.
 
-For motion planning, Jarvis Opus can supply a bounded visual direction; both Jarvis and
-Sarovi composition models supply a compact storyboard. The proxy validates the storyboard,
+For motion planning, Opus can supply a bounded visual direction; both AvalAI and Jarvis
+composition models supply a compact storyboard. The proxy validates the storyboard,
 builds the HTML/GSAP composition locally, and applies the normal sanitizer, creative,
 HyperFrames lint, and browser gates. Repair and quote retiming requests carry the storyboard
 without sending the generated HTML back to the provider.
@@ -410,19 +408,10 @@ before TTS: 15 seconds allows at most four scenes, each with enough time for a
 natural line. An exact-quote video keeps its own protected timing. The measured
 voice take and subtitle checks remain the final delivery gates.
 
-On Sarovi the two short, closely specified JSON jobs run on smaller models again, with the
-director's own behind them in the same chain. Each was measured against its own gate on real
-calls, and they did not come out the same:
-
-- **Classification** (`SAROVI_MOTION_CLASSIFIER_MODEL`, `anthropic/claude-haiku-5.5`) agreed
-  with Opus 5.5 exactly on the sample briefs (`product_promo` at 0.93, same audio plan), so it
-  keeps that job. Haiku writes long `reason` fields, so the classifier's token cap is 2000
-  (`CLASSIFIER_MAX_TOKENS`): a truncated answer is a parse failure, not a cheaper call, since
-  output is billed by what the model actually writes.
-- **Translation review** (`SAROVI_MOTION_REVIEWER_MODEL`, `anthropic/claude-sonnet-5`) stays on
-  Sonnet. On the lines sample 2 shipped, Haiku scored `translation_meaning` 0.80 with
-  `terms_preserved: false` where Opus scored 0.97 and Sonnet 0.90 — below the 0.85 the gate
-  requires, so Haiku there would fail good translations.
+The two short, closely specified JSON jobs run on smaller models, with the director's own
+behind them in the same chain. Measured on the earlier Sarovi route: Haiku classified exactly
+like Opus, but scored 0.80 as a translation reviewer against the 0.85 gate, so review stays on
+Sonnet (`AVALAI_MOTION_CLASSIFIER_MODEL`, `AVALAI_MOTION_REVIEWER_MODEL`).
 
 Set either variable empty to put that role back on the director's own models.
 
@@ -444,14 +433,15 @@ Configuration (defaults unless specified):
 
 | Variable                         | Default / purpose                                                       |
 | -------------------------------- | ----------------------------------------------------------------------- |
-| `MOTION_TEXT_PROVIDER`           | `jarvis`; `sarovi` asks Sarovi first                                    |
-| `MOTION_TEXT_FALLBACK`           | `on`; `off` isolates motion planning to the selected provider           |
+| `AVALAI_API_KEY` / `_FILE`       | AvalAI key; empty leaves motion text on Jarvis                          |
+| `AVALAI_BASE_URL`                | `https://api.avalai.ir/v1`                                              |
+| `MOTION_TEXT_PROVIDER`           | `avalai`; `jarvis` asks Jarvis first                                    |
+| `AVALAI_MOTION_MODEL`            | `claude-opus-5-5`                                                       |
+| `AVALAI_MOTION_FALLBACK_MODEL`   | `claude-sonnet-5-5`                                                     |
+| `AVALAI_MOTION_CLASSIFIER_MODEL` | `claude-haiku-5-5`                                                      |
+| `AVALAI_MOTION_REVIEWER_MODEL`   | `claude-sonnet-5-5`                                                     |
 | `JARVIS_MOTION_MODEL`            | `CLAUDE_OPUS_5_5`                                                       |
 | `JARVIS_MOTION_FALLBACK_MODEL`   | `CLAUDE_SONNET_5_5`                                                     |
-| `SAROVI_MOTION_MODEL`            | `anthropic/claude-sonnet-5`; Opus is refused on Sarovi                  |
-| `SAROVI_MOTION_FALLBACK_MODEL`   | `anthropic/claude-sonnet-5`                                             |
-| `SAROVI_MOTION_CLASSIFIER_MODEL` | `anthropic/claude-haiku-5.5`                                            |
-| `SAROVI_MOTION_REVIEWER_MODEL`   | `anthropic/claude-sonnet-5`                                             |
 | `MOTION_DIRECTOR_TIMEOUT_S`      | 300 seconds per provider call                                           |
 | `MOTION_DIRECTOR_MAX_TOKENS`     | 16000 for composition; classification uses 2000                         |
 | `MOTION_RATE_PER_DAY`            | 3 per hashed IP                                                         |

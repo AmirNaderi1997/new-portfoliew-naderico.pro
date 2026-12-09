@@ -1,4 +1,4 @@
-"""Sarovi is retained exclusively for dedicated music/song generation."""
+"""An optional, key-gated client for a gateway's /studio/audio music route."""
 from __future__ import annotations
 
 import base64
@@ -9,7 +9,7 @@ from .upstream import UpstreamError, _error_code
 from .speech import OUTPUT_TYPES, MAX_AUDIO_BYTES, UpstreamHTTPError, _retry_after
 
 
-class SaroviMusicClient:
+class StudioMusicClient:
     def __init__(self, *, api_key: str, base_url: str,
                  transport: httpx.AsyncBaseTransport | None = None) -> None:
         self.api_key = api_key

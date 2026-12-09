@@ -1,0 +1,72 @@
+{
+  "request": {
+    "prompt": "A calm journey at dawn: a small route crosses soft layered hills from a first idea to a finished launch, passing three stations as the sun rises; short words: Sketch, Build, Launch.",
+    "lang": "en",
+    "format": "square",
+    "visual": "motion",
+    "duration": 8,
+    "category": "general",
+    "style": "minimal",
+    "audio_mode": "none",
+    "voice": "auto",
+    "language": "auto",
+    "subtitles": "none"
+  },
+  "storyboard": {
+    "title": "Dawn route",
+    "concept": {
+      "visual_metaphor": "A route over sunrise hills from idea to launch",
+      "motif": "One path linking stations across layered ridges",
+      "palette_rationale": "peach sky, apricot sun, sage and plum ridges, ink text",
+      "visual_mode": "landscape",
+      "camera_motion": "drift",
+      "mechanism": "spatial_journey",
+      "surface": "warm_light",
+      "spatial_topology": "path",
+      "graphic_language": "cut_paper",
+      "camera_grammar": "lateral_track",
+      "transition_grammar": "camera_bridge",
+      "energy": "low",
+      "rhythm": "steady",
+      "depth": "deep",
+      "accent_effect": "trace",
+      "transition_strength": "balanced",
+      "asset_strategy": "abstract",
+      "beats": [],
+      "items": [],
+      "team": []
+    },
+    "scenes": [
+      {
+        "text": "Sketch",
+        "start": 0,
+        "duration": 2.6,
+        "transition": "cut",
+        "archetype": "masked-text",
+        "visual_action": "reveal",
+        "visual_symbol": "none"
+      },
+      {
+        "text": "Build",
+        "start": 2.6,
+        "duration": 2.6,
+        "transition": "cut",
+        "archetype": "stacked-words",
+        "visual_action": "travel",
+        "visual_symbol": "none"
+      },
+      {
+        "text": "Launch",
+        "start": 5.2,
+        "duration": 2.8,
+        "transition": "cut",
+        "archetype": "colour-block",
+        "visual_action": "resolve",
+        "visual_symbol": "none"
+      }
+    ],
+    "palette": ["#FBE9DC", "#2B2238", "#F08A5D", "#9DB89A", "#6C4F7C"],
+    "fonts": ["Playfair Display"],
+    "background_image_prompt": null
+  }
+}

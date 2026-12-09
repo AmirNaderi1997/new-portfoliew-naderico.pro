@@ -4,7 +4,8 @@
 #   proxy/deploy/update-vps.sh root@HOST path/to/ssh_key path/to/local.env
 #
 # local.env must hold Jarvis_API_KEY and Jarvis_base_url (or JARVIS_API_KEY /
-# JARVIS_BASE_URL). Keys travel over stdin to a 0600 file and are never printed.
+# JARVIS_BASE_URL), and may hold AVALAI_API_KEY (and AVALAI_BASE_URL) for motion text.
+# Keys travel over stdin to a 0600 file and are never printed.
 set -euo pipefail
 
 HOST=${1:?usage: update-vps.sh user@host ssh_key local.env}
@@ -14,7 +15,7 @@ HERE=$(cd "$(dirname "$0")/.." && pwd)
 # Validate the exact reviewed source and media before contacting production or
 # reading provider credentials. This is local/stdlib-only and fails closed.
 python3 "$HERE/../scripts/check-motion-release.py"
-SSH=(ssh -i "$KEY" -o ConnectTimeout=20 "$HOST")
+SSH=(ssh -i "$KEY" -o ControlMaster=no -o ControlPath=none -o IdentitiesOnly=yes -o ConnectTimeout=20 "$HOST")
 
 read_var() { grep -iE "^$1=" "$LOCAL_ENV" | tail -1 | cut -d= -f2- | tr -d '\r' || true; }
 JKEY=$(read_var JARVIS_API_KEY)
@@ -43,21 +44,32 @@ printf 'JARVIS_API_KEY=%s\nJARVIS_BASE_URL=%s\n' "$JKEY" "$JURL" | "${SSH[@]}" "
   fi
   chmod 600 .env.tmp && mv .env.tmp .env"
 
+AKEY=$(read_var AVALAI_API_KEY)
+AURL=$(read_var AVALAI_BASE_URL)
+if [ -n "$AKEY" ]; then
+  echo "Updating AvalAI settings in $DIR/.env"
+  printf 'AVALAI_API_KEY=%s\nAVALAI_BASE_URL=%s\n' "$AKEY" "${AURL:-https://api.avalai.ir/v1}" | "${SSH[@]}" "set -e; cd '$DIR'
+    umask 077; cat > .avalai.new
+    grep -vE '^AVALAI_(API_KEY|BASE_URL)=' .env > .env.tmp || true
+    cat .avalai.new >> .env.tmp; rm -f .avalai.new
+    chmod 600 .env.tmp && mv .env.tmp .env"
+fi
+
 echo "Adding motion defaults only where absent"
 "${SSH[@]}" "set -e; cd '$DIR'; umask 077
-  for setting in MOTION_TEXT_PROVIDER=jarvis JARVIS_MOTION_MODEL=CLAUDE_OPUS_5_5 JARVIS_MOTION_FALLBACK_MODEL=CLAUDE_SONNET_5_5 SAROVI_MOTION_MODEL=anthropic/claude-sonnet-5 SAROVI_MOTION_FALLBACK_MODEL=anthropic/claude-haiku-5.5 SAROVI_MOTION_CLASSIFIER_MODEL=anthropic/claude-haiku-5.5 SAROVI_MOTION_REVIEWER_MODEL=anthropic/claude-sonnet-5 MOTION_MAX_CREDITS_PER_VIDEO=120 MOTION_RATE_PER_DAY=3 MOTION_GLOBAL_DAILY_CAP=30 MOTION_MAX_CONCURRENT=1 MOTION_MAX_QUEUED=5 MOTION_RENDER_TIMEOUT_S=180 MOTION_WORK_DIR=/data/motion-work MOTION_AUDIO_ENABLED=1 MOTION_MUSIC_MODEL=auto MOTION_SONG_MAX_CER=0.40; do
+  for setting in MOTION_TEXT_PROVIDER=avalai JARVIS_MOTION_MODEL=CLAUDE_OPUS_5_5 JARVIS_MOTION_FALLBACK_MODEL=CLAUDE_SONNET_5_5 AVALAI_MOTION_MODEL=claude-opus-5-5 AVALAI_MOTION_FALLBACK_MODEL=claude-sonnet-5-5 AVALAI_MOTION_CLASSIFIER_MODEL=claude-haiku-5-5 AVALAI_MOTION_REVIEWER_MODEL=claude-sonnet-5-5 MOTION_MAX_CREDITS_PER_VIDEO=120 MOTION_RATE_PER_DAY=3 MOTION_GLOBAL_DAILY_CAP=30 MOTION_MAX_CONCURRENT=1 MOTION_MAX_QUEUED=5 MOTION_RENDER_TIMEOUT_S=180 MOTION_WORK_DIR=/data/motion-work MOTION_AUDIO_ENABLED=1 MOTION_MUSIC_MODEL=auto MOTION_SONG_MAX_CER=0.40; do
     name=\${setting%%=*}
     grep -q \"^\${name}=\" .env || printf '%s\\n' \"\$setting\" >> .env
   done
   grep -q '^MOTION_IP_SALT=' .env || printf 'MOTION_IP_SALT=%s\\n' \"\$(openssl rand -hex 32)\" >> .env
-  # Move the old default TTS model to the cheaper Flash Lite TTS; a custom model is kept.
-  sed -i 's#^SAROVI_TTS_MODEL=google/gemini-3.8-flash-tts\$#SAROVI_TTS_MODEL=google/gemini-3.8-flash-lite-tts#' .env
-  # The soundtrack reuses the speech service's Sarovi key; report (never print) whether it is set.
-  if grep -qE '^SAROVI_API_KEY=.+' .env; then echo 'Sarovi key present: motion soundtracks enabled'; else echo 'No SAROVI_API_KEY: motion videos stay silent'; fi
+  # AvalAI replaces Sarovi and leads the motion text roles; Jarvis stays as the fallback.
+  sed -i 's#^MOTION_TEXT_PROVIDER=jarvis\$#MOTION_TEXT_PROVIDER=avalai#' .env
+  # Report (never print) whether the AvalAI key is set.
+  if grep -qE '^AVALAI_API_KEY=.+' .env; then echo 'AvalAI key present: motion text uses AvalAI first'; else echo 'No AVALAI_API_KEY: motion text stays on Jarvis'; fi
   chmod 600 .env"
 
 echo "Rebuilding art-proxy"
-"${SSH[@]}" "cd '$DIR' && docker compose up -d --build art-proxy && sleep 5 && docker compose ps art-proxy"
+"${SSH[@]}" "cd '$DIR' && DOCKER_BUILDKIT=0 COMPOSE_BAKE=false docker compose up -d --build art-proxy && sleep 5 && docker compose ps art-proxy"
 
 echo "Read-only health check (no paid generations)"
 "${SSH[@]}" "curl -fsS --max-time 15 http://127.0.0.1:8788/health"

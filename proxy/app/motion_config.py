@@ -1,6 +1,6 @@
 """Runtime configuration for motion video generation, read once from the environment.
 
-The provider keys themselves live in config.Settings (JARVIS_API_KEY); only
+The provider keys themselves live in config.Settings (AVALAI_API_KEY, JARVIS_API_KEY); only
 the models, limits, paths and render knobs for the motion feature are read here.
 """
 from __future__ import annotations
@@ -32,11 +32,14 @@ class MotionSettings:
     work_dir: str = "data/motion-work"
     ip_salt: str = "portfolew-motion-dev-salt"
 
-    # All motion roles use Jarvis. Legacy provider-selection variables are ignored.
-    text_provider: str = "jarvis"
-    sarovi_planner: str = "anthropic/claude-sonnet-5"
-    sarovi_classifier: str = "anthropic/claude-haiku-5.5"
-    sarovi_reviewer: str = "anthropic/claude-sonnet-5"
+    # Which gateway answers the motion text roles first: "avalai" (the default) or "jarvis".
+    # The other one stays behind it as a fallback when its key is set; a provider without a
+    # key is skipped. AvalAI takes Anthropic's own model ids.
+    text_provider: str = "avalai"
+    avalai_planner: str = "claude-opus-5-5"
+    avalai_fallback: str = "claude-sonnet-5-5"
+    avalai_classifier: str = "claude-haiku-5-5"
+    avalai_reviewer: str = "claude-sonnet-5-5"
     director_model: str = "CLAUDE_OPUS_5_5"
     director_fallback_model: str = "CLAUDE_SONNET_5_5"
     classifier: str = "CLAUDE_6_5_HAIKU"
@@ -93,21 +96,23 @@ class MotionSettings:
 
     @property
     def text_providers(self) -> tuple[str, ...]:
-        return ("jarvis",)
+        return (self.text_provider, "jarvis" if self.text_provider == "avalai" else "avalai")
 
     def director_models(self, provider: str) -> tuple[str, ...]:
-        if provider != "jarvis":
-            return ()
-        return tuple(dict.fromkeys(m for m in (self.director_model, self.director_fallback_model) if m))
+        models = {
+            "jarvis": (self.director_model, self.director_fallback_model),
+            "avalai": (self.avalai_planner, self.avalai_fallback),
+        }.get(provider, ())
+        return tuple(dict.fromkeys(m for m in models if m))
 
     def reasoning_effort(self, provider: str) -> str:
         return ""
 
     def classifier_model(self, provider: str) -> str:
-        return self.classifier if provider == "jarvis" else ""
+        return {"jarvis": self.classifier, "avalai": self.avalai_classifier}.get(provider, "")
 
     def reviewer_model(self, provider: str) -> str:
-        return self.reviewer if provider == "jarvis" else ""
+        return {"jarvis": self.reviewer, "avalai": self.avalai_reviewer}.get(provider, "")
 
     def wants_background_image(self, audio_mode: str) -> bool:
         if self.background_image in {"auto", "off"}:
@@ -123,10 +128,11 @@ class MotionSettings:
             work_dir=os.getenv("MOTION_WORK_DIR", "").strip()
             or str(Path(output_dir).with_name(Path(output_dir).name + "-work")),
             ip_salt=os.getenv("MOTION_IP_SALT", "").strip() or "portfolew-motion-dev-salt",
-            text_provider="jarvis",
-            sarovi_planner=os.getenv("SAROVI_MOTION_MODEL", "").strip() or "anthropic/claude-sonnet-5",
-            sarovi_classifier=os.getenv("SAROVI_MOTION_CLASSIFIER_MODEL", "").strip() or "anthropic/claude-haiku-5.5",
-            sarovi_reviewer=os.getenv("SAROVI_MOTION_REVIEWER_MODEL", "").strip() or "anthropic/claude-sonnet-5",
+            text_provider="jarvis" if os.getenv("MOTION_TEXT_PROVIDER", "").strip().lower() == "jarvis" else "avalai",
+            avalai_planner=os.getenv("AVALAI_MOTION_MODEL", "").strip() or "claude-opus-5-5",
+            avalai_fallback=os.getenv("AVALAI_MOTION_FALLBACK_MODEL", "claude-sonnet-5-5").strip(),
+            avalai_classifier=os.getenv("AVALAI_MOTION_CLASSIFIER_MODEL", "claude-haiku-5-5").strip(),
+            avalai_reviewer=os.getenv("AVALAI_MOTION_REVIEWER_MODEL", "claude-sonnet-5-5").strip(),
             director_model=os.getenv("JARVIS_MOTION_MODEL", "").strip() or "CLAUDE_OPUS_5_5",
             director_fallback_model=os.getenv("JARVIS_MOTION_FALLBACK_MODEL", "").strip()
             or "CLAUDE_SONNET_5_5",

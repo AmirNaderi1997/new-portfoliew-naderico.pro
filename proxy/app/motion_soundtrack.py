@@ -49,7 +49,7 @@ from .motion_subtitles import (
     place_in_scenes, place_lines, scene_limits, scene_windows, speech_span, split_text, sync_of, to_srt, to_vtt,
 )
 from .motion_translate import MotionLinguist, deterministic_checks, review_checks
-from .sarovi import UpstreamError
+from .upstream import UpstreamError
 from .speech import NoSpeechError
 
 log = logging.getLogger("art-proxy.motion")

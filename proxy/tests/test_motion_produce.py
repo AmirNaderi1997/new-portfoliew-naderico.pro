@@ -21,7 +21,7 @@ from tests.test_motion import ScriptedText, plan_json
 def test_delivery_subject_survives_auto_direction(prompt):
     value = json.loads(plan_json())
     client = ScriptedText(json.dumps({k:v for k,v in value.items() if k != 'html'}))
-    client.provider, client.model = 'sarovi', 'anthropic/claude-sonnet-5'
+    client.provider, client.model = 'avalai', 'anthropic/claude-sonnet-5'
     plan = asyncio.run(MotionDirector(client).direct(
         prompt=prompt, lang='fa', spec=FORMATS['reel'], duration=10,
         style='auto', category='general', recent_styles=[{'mechanism':'object_transformation'}],

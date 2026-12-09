@@ -1,4 +1,4 @@
-"""Bounded Sarovi video jobs and local, silent footage assembly."""
+"""Bounded provider video jobs and local, silent footage assembly."""
 from __future__ import annotations
 
 import asyncio
@@ -44,10 +44,10 @@ class FootageClient(Protocol):
     async def film(self, shot: Shot, *, spec: FormatSpec, image: bytes | None) -> bytes: ...
 
 
-class SaroviFootageClient:
-    """Submit once accepted; poll and download only through the configured Sarovi base."""
+class ProviderFootageClient:
+    """Submit once accepted; poll and download only through the configured provider base."""
 
-    provider = "sarovi"
+    provider = "upstream"
     # The v1 probe established text-to-video only; keyframes stay disconnected by default.
     supports_image = False
 
@@ -95,7 +95,7 @@ class SaroviFootageClient:
         }
         job_accepted = False
         provider_failed = False
-        sarovi_id = "unknown"
+        upstream_id = "unknown"
         try:
             async with asyncio.timeout(self._timeout):
                 async with httpx.AsyncClient(
@@ -107,7 +107,7 @@ class SaroviFootageClient:
                     job_accepted = True
                     accepted = self._json(response)
                     try:
-                        sarovi_id = str(UUID(str(accepted.get("id"))))
+                        upstream_id = str(UUID(str(accepted.get("id"))))
                     except ValueError:
                         pass
                     identifiers = {key: accepted.get(key) for key in ("id", "providerJobId")}
@@ -162,8 +162,8 @@ class SaroviFootageClient:
         except (UpstreamError, TimeoutError, httpx.HTTPError) as exc:
             if job_accepted and not provider_failed:
                 trace = footage_trace.get()
-                log.warning("motion %s footage abandoned model=%s sarovi_id=%s",
-                            trace.job_id if trace else "unknown", self.model, sarovi_id)
+                log.warning("motion %s footage abandoned model=%s upstream_id=%s",
+                            trace.job_id if trace else "unknown", self.model, upstream_id)
                 message = str(exc) if isinstance(exc, UpstreamError) else "footage provider timed out or was unreachable"
                 raise FootageAbandoned(message) from exc
             if isinstance(exc, UpstreamError):
