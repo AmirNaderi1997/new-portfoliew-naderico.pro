@@ -21,10 +21,11 @@ export const SkillGroups = ({ compact = false }: { compact?: boolean }) => {
         return (
           <div
             key={group.area}
-            className="skill-card rounded-xl border border-border-subtle bg-surface p-5"
+            className="skill-card"
+            data-spotlight
           >
-            <h3 className="text-sm font-semibold tracking-tight">{t(group.title)}</h3>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
+            <h3>{t(group.title)}</h3>
+            <ul className="tag-row">
               {shown.map((skill) => (
                 <li key={skill.name}>
                   <TechTag>{t(skill.label)}</TechTag>

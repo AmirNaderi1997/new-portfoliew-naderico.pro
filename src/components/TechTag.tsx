@@ -8,7 +8,7 @@
 export const TechTag = ({ children }: { children: string }) => (
   <span
     dir="auto"
-    className="inline-block rounded-md border border-border-subtle bg-bg-elevated px-2 py-0.5 text-xs text-fg-muted"
+    className="tech-tag"
   >
     {children}
   </span>
