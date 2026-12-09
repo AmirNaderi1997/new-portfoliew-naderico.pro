@@ -1,0 +1,44 @@
+{
+  "scope": "Provider-wiring change only (Sarovi replaced by AvalAI as the first motion text gateway). Re-pinned on the owner's decision of 2026-12-09. Not a new visual review and not a quality-score claim.",
+  "changedSource": [
+    "proxy/app/motion.py",
+    "proxy/app/motion_audio.py",
+    "proxy/app/motion_config.py",
+    "proxy/app/motion_credits.py",
+    "proxy/app/motion_director.py",
+    "proxy/app/motion_footage.py",
+    "proxy/app/motion_html.py",
+    "proxy/app/motion_prompt.py",
+    "proxy/app/motion_soundtrack.py",
+    "proxy/app/motion_subtitles.py",
+    "proxy/app/motion_text.py"
+  ],
+  "previousDigests": {
+    "proxy/app/motion.py": "4ba7ed9467303476008457a8a0d81f4c19b0460bf68138205cb43298ce20e2b9",
+    "proxy/app/motion_audio.py": "f2afda65995c17960d1bef76273d240dc6cc7cd512acfef6fe428fabbc32d691",
+    "proxy/app/motion_config.py": "840b30c164319a824518eda6fa0bc3f5ab567f04ca94d79c158801b4358592ff",
+    "proxy/app/motion_credits.py": "c83a7300c50d29b6d63f3592533694cef476b830ffebb62dbb9f96716a50b336",
+    "proxy/app/motion_director.py": "2174d40d1e44ae2b7b62256a3e7e105f7b45d54e98f19ae3668759bcb12925d2",
+    "proxy/app/motion_footage.py": "e2e80a48cf95f65d1274231b5ec55e9627f55cebc9d4e0415ed960e64f022408",
+    "proxy/app/motion_html.py": "144ee0fbce75cb9567570cb0fdc6492f69c350e3e2b37271735466b2aa3cf419",
+    "proxy/app/motion_prompt.py": "8b4015ad144077a62384d5ab89c89334e683d38ab5a2a6a3d30190702270b9e3",
+    "proxy/app/motion_soundtrack.py": "17ae2fbc22c1a554cbb01233c1ecc5f6c472e92ba931d4e2c05f645df2cef10c",
+    "proxy/app/motion_subtitles.py": "24f922ce22161f0b8a12d2cf217592c9419ac55e0f082dd8179ee7aa85a53cac",
+    "proxy/app/motion_text.py": "c646bfce0af2a4e8305555df709067dcadc1c25246f277ed23032d74d61e7d02"
+  },
+  "newDigests": {
+    "proxy/app/motion.py": "ac00d18349857932f9168aa0acffca10b809aa5ed8debd17799ac196d519206e",
+    "proxy/app/motion_audio.py": "c32f22bf827df5da90e0a162f2a2ca6d941acfa0bad480a47d062114897120d3",
+    "proxy/app/motion_config.py": "a452409edc3293ae447e59592ded3b7c8b1841b9b3bfc732908ec4ad18f0206a",
+    "proxy/app/motion_credits.py": "1d35671246fc59ad21e38b665f517f9629fc00516e909f6503b8119124da9bd0",
+    "proxy/app/motion_director.py": "8902b4500e41ee29c1e1efce61f0d47f551216181ad96ab8bfe427bc110e11f4",
+    "proxy/app/motion_footage.py": "f8f4bcabba2fd92367a711407b97fe9529206c8f86f9504b2aa95cf0fcb230f5",
+    "proxy/app/motion_html.py": "7edf4f4f49dc8052d4e4f56f3520847b2306f256b2e76e6b65d07b29543f38be",
+    "proxy/app/motion_prompt.py": "2b6f42f3ebbaf029050d426246efaf3a06d619b7c7d4d12112a78e0103531b14",
+    "proxy/app/motion_soundtrack.py": "45aaa85d694713dc450399cc9ffcece13c3d31174e3f5d452e679cd49a020ea6",
+    "proxy/app/motion_subtitles.py": "b0fe847a8c4ed55e8d0882562790bab19f70f6a0d8f38fac5f9f564b2a44732e",
+    "proxy/app/motion_text.py": "a23abe5fc0341b843a693b95709fecef7ec4ae0e877dd5272c8b4bd9d3c8eba1"
+  },
+  "evidence": "composition-digests.txt: sha256 of the sanitized, transition-injected composition for every accepted fixture plan (baseline-9, release-20261201 workflow and produce, produce-v5) in reel and square, 8 s and 15 s, EN and FA. The same 32 digests came from commit 470f143 and from this change (docs/motion-samples/home-20261209/).",
+  "notCovered": "Live AvalAI answers were not exercised; the AvalAI API was unreachable from the build environment."
+}

@@ -36,5 +36,5 @@ composition of every accepted fixture plan (baseline-9, release-20261201 workflo
 produce, produce-v5) in reel and square, 8 s and 15 s, EN and FA: the 32 digests from commit
 470f143 and from this change are byte-identical.
 
-`scripts/check-motion-release.py` still reports the source change, because it pins file
-hashes, not output. Re-pinning `quality/motion/release.json` is left to the owner.
+On the owner's decision, `quality/motion/release.json` was re-pinned to the new motion
+source hashes; provenance is in `quality/motion/candidates/release-20261209-avalai/`.
