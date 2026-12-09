@@ -25,6 +25,15 @@ export const ui = {
   motionData: { en: 'Pieces finding their place', fa: 'از پراکندگی تا نظم' },
   motionDuration: { en: '5 seconds', fa: '۵ ثانیه' },
   motionCreate: { en: 'Make your own motion', fa: 'موشن خودت را بساز' },
+  motionGalleryHeading: { en: 'More motion studies', fa: 'نمونه‌های موشن بیشتر' },
+  motionGalleryNote: {
+    en: 'Three eight-second films composed and rendered by the same motion pipeline.',
+    fa: 'سه فیلم هشت‌ثانیه‌ای که با همین موتور موشن طراحی و رندر شده‌اند.',
+  },
+  motionEightSeconds: { en: '8 seconds', fa: '۸ ثانیه' },
+  motionDawn: { en: 'Sketch to launch at dawn', fa: 'از طرح تا انتشار، در سپیده‌دم' },
+  motionNight: { en: 'Dream to ship by night', fa: 'از رؤیا تا انتشار، در شب' },
+  motionType: { en: 'Think, design, ship', fa: 'فکر، طراحی، انتشار' },
   motionPlaybackError: {
     en: 'The preview could not play. Try the play button again.',
     fa: 'پیش‌نمایش پخش نشد. دکمهٔ پخش را دوباره بزنید.',

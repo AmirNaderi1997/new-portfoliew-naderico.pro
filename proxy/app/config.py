@@ -59,15 +59,16 @@ class Settings:
     arvan_stt_fallback_model: str = "GPT-4o-Transcribe"
     arvan_tts_model: str = ""
     arvan_voice_map: dict[str, str] = field(default_factory=dict)
-    # Sarovi is kept only for the optional, key-gated motion music client.
-    sarovi_api_key: str = ""
-    sarovi_base_url: str = "https://api.sarovi.ir/v1"
+    # AvalAI (OpenAI-compatible, Anthropic model ids) answers the motion text roles first
+    # when its key is set; Jarvis stays behind it. See motion_text.py.
+    avalai_api_key: str = ""
+    avalai_base_url: str = "https://api.avalai.ir/v1"
     jarvis_art_model: str = "GPT_6_LUNA"
     jarvis_art_fallback_model: str = "GEMINI_3_8_FLASH"
     upstream_timeout_seconds: float = 45.0
     image_provider: str = "jarvis"
     image_timeout_seconds: float = 180.0
-    # AI features use Jarvis; the dedicated music client uses the separate Sarovi key.
+    # Every other AI feature uses Jarvis.
     jarvis_api_key: str = ""
     jarvis_base_url: str = "https://api.jarvis.you/v1"
     jarvis_image_model: str = "GPT_IMAGE_2_5_SUNBURST"
@@ -126,8 +127,8 @@ class Settings:
             arvan_tts_model=os.getenv("ARVAN_TTS_MODEL", "").strip(),
             arvan_voice_map={name: os.getenv("ARVAN_VOICE_" + name.upper(), "").strip()
                              for name in ("Sulafat", "Vindemiatrix", "Charon", "Orus", "Achernar", "Rasalgethi")},
-            sarovi_api_key=os.getenv("SAROVI_API_KEY", "").strip(),
-            sarovi_base_url=os.getenv("SAROVI_BASE_URL", "").strip().rstrip("/") or "https://api.sarovi.ir/v1",
+            avalai_api_key=_secret("AVALAI_API_KEY"),
+            avalai_base_url=os.getenv("AVALAI_BASE_URL", "").strip().rstrip("/") or "https://api.avalai.ir/v1",
             jarvis_art_model=os.getenv("JARVIS_ART_MODEL", "").strip() or "GPT_6_LUNA",
             jarvis_art_fallback_model=os.getenv("JARVIS_ART_FALLBACK_MODEL", "GEMINI_3_8_FLASH").strip(),
             upstream_timeout_seconds=float(os.getenv("ART_UPSTREAM_TIMEOUT", "45") or 45),

@@ -90,7 +90,7 @@ def fresh_dir() -> str:
 
 def make_client(backends, *, dl_settings: DownloaderSettings | None = None, clock=None,
                 thumbnail_transport=None) -> TestClient:
-    settings = Settings(sarovi_api_key=SECRET, global_daily_cap=1000, trust_forwarded_for=True)
+    settings = Settings(avalai_api_key=SECRET, global_daily_cap=1000, trust_forwarded_for=True)
     workdir = fresh_dir()
     dl = dl_settings or DownloaderSettings()
     dl = replace(dl, db_path=os.path.join(workdir, "dl.sqlite3"),

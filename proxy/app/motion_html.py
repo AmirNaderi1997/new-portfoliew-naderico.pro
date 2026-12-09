@@ -1,4 +1,4 @@
-"""Jarvis Opus writes only the animation HTML from a fixed Sarovi storyboard."""
+"""Jarvis Opus writes only the animation HTML from a fixed storyboard."""
 from __future__ import annotations
 import json
 import logging

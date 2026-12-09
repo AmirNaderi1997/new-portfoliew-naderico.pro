@@ -1,7 +1,7 @@
 """Soundtrack pipeline tests through the /motion API: audio plan, script fit, voice and song,
 every quality gate (pass, repair, fail), subtitles and translation, files and rate limits.
 
-Jarvis (Opus) and Sarovi (TTS, Whisper, the music catalogue) are mocked. Takes are synthetic
+Jarvis (Opus) and AvalAI (TTS, Whisper, the music catalogue) are mocked. Takes are synthetic
 WAV tones (one burst per sentence, a pause between sentences) so silencedetect, loudnorm and
 the mux run on real audio with the real ffmpeg; the renderer is a fake that encodes a real MP4
 so the final-file gate (ffprobe) is real too. Skipped when ffmpeg is not installed.
@@ -38,7 +38,7 @@ from app.motion_translate import REVIEWER_PROMPT, TRANSLATOR_PROMPT
 pytestmark = pytest.mark.skipif(shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None,
                                 reason="needs ffmpeg and ffprobe")
 
-SAROVI_SECRET = "sarovi-secret-do-not-leak-0987654321"
+AVALAI_SECRET = "avalai-secret-do-not-leak-0987654321"
 TTS_MODEL = Settings().jarvis_tts_model
 MUSIC_MODEL = "google/lyria-3-clip-preview"
 SCRIPT = [
@@ -176,8 +176,8 @@ def sentences_of(text: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.!?؟])\s+|\n", text) if s.strip()]
 
 
-class FakeSarovi:
-    """Sarovi Studio audio, Whisper and /models, plus Jarvis images on the same transport."""
+class FakeAvalAI:
+    """AvalAI Studio audio, Whisper and /models, plus Jarvis images on the same transport."""
 
     def __init__(self, *, seconds_per_word=0.6, music=True, transcripts=None, take_options=None, gap=0.4,
                  line_gap=1.5):
@@ -199,7 +199,7 @@ class FakeSarovi:
         if path.endswith("/images/generations"):
             self.calls.append(("image", {}))
             return httpx.Response(200, json={"data": [{"b64_json": base64.b64encode(solid_png("#445566")).decode()}]})
-        assert request.headers["authorization"] == f"Bearer {SAROVI_SECRET}"
+        assert request.headers["authorization"] == f"Bearer {AVALAI_SECRET}"
         if path.endswith("/models"):
             self.calls.append(("models", {}))
             models = [{"id": TTS_MODEL, "available": True, "capabilities": ["audio", "speech"],
@@ -296,28 +296,28 @@ class MuxRenderer:
         return await self.inspector.inspect(result, job)
 
 
-def make_client(*, texts: RoutedText | None = None, sarovi: FakeSarovi | None = None, speech_per_day=50,
-                speech_per_minute=50, audio_enabled=True, sarovi_key=SAROVI_SECRET, check_problems=None,
+def make_client(*, texts: RoutedText | None = None, avalai: FakeAvalAI | None = None, speech_per_day=50,
+                speech_per_minute=50, audio_enabled=True, avalai_key=AVALAI_SECRET, check_problems=None,
                 background_image=""):
     ms = replace(MotionSettings.from_env(), cleanup_interval_s=3600, audio_enabled=audio_enabled,
                  background_image=background_image)
     workdir = Path(ms.output_dir).parent
     settings = Settings(
-        jarvis_api_key=sarovi_key, jarvis_base_url="https://jarvis.test/v1", trust_forwarded_for=True,
-        sarovi_api_key=sarovi_key, sarovi_base_url="https://sarovi.test/v1",
+        jarvis_api_key=avalai_key, jarvis_base_url="https://jarvis.test/v1", trust_forwarded_for=True,
+        avalai_api_key=avalai_key, avalai_base_url="https://avalai.test/v1",
         art_db_path=str(workdir / "art.sqlite3"), image_db_path=str(workdir / "img.sqlite3"),
         speech_db_path=str(workdir / "speech.sqlite3"), chat_db_path=str(workdir / "chat.sqlite3"),
         speech_rate_per_day=speech_per_day, speech_rate_per_minute=speech_per_minute,
     )
     texts = texts or RoutedText()
-    sarovi = sarovi or FakeSarovi()
-    texts.on_revise = lambda: setattr(sarovi, "voiced", [])
-    sarovi.script = lambda: texts.lines
+    avalai = avalai or FakeAvalAI()
+    texts.on_revise = lambda: setattr(avalai, "voiced", [])
+    avalai.script = lambda: texts.lines
     renderer = MuxRenderer(ms, check_problems=check_problems)
-    app = create_app(settings, transport=httpx.MockTransport(sarovi.handler), motion_settings=ms,
+    app = create_app(settings, transport=httpx.MockTransport(avalai.handler), motion_settings=ms,
                      motion_text_clients=[texts], motion_renderer=renderer, downloader_backends={})
     client = TestClient(app)
-    client.texts, client.sarovi, client.renderer, client.ms = texts, sarovi, renderer, ms
+    client.texts, client.avalai, client.renderer, client.ms = texts, avalai, renderer, ms
     return client
 
 
@@ -390,14 +390,14 @@ def test_auto_plan_speech_with_subtitles_files_and_quality_report():
         # One TTS clip per line and one STT call, the Whisper language matches, and the burned-in
         # captions are a HyperFrames layer that went through the renderer's check.
         # The whole script is read in one TTS call and cut at its line breaks.
-        assert client.sarovi.tts_texts() == ["\n\n".join(line["text"] for line in SCRIPT)]
-        assert client.sarovi.voiced_lines() == [line["text"] for line in SCRIPT] and client.sarovi.count("stt") == 1
-        assert client.sarovi.calls[-1][1]["language"] == "en"
+        assert client.avalai.tts_texts() == ["\n\n".join(line["text"] for line in SCRIPT)]
+        assert client.avalai.voiced_lines() == [line["text"] for line in SCRIPT] and client.avalai.count("stt") == 1
+        assert client.avalai.calls[-1][1]["language"] == "en"
         rendered = client.renderer.rendered[0]
         assert rendered.audio_path is not None and "mv-cap" in rendered.html
         assert any("mv-cap" in html for html in client.renderer.checked)
         # The secret never reaches the client.
-        assert SAROVI_SECRET not in json.dumps(data)
+        assert AVALAI_SECRET not in json.dumps(data)
 
 
 def test_classifier_audio_plan_reaches_the_director_brief():
@@ -411,7 +411,7 @@ def test_classifier_audio_plan_reaches_the_director_brief():
         assert data["audio"]["voice"] == "Charon" and data["audio"]["subtitles"] == "both"
         burned = client.renderer.rendered[0].html
         assert "lang='fa' dir='rtl'" in burned and "lang='en' dir='ltr'" in burned
-        assert client.sarovi.calls[-1][1]["language"] == "fa"
+        assert client.avalai.calls[-1][1]["language"] == "fa"
 
 
 def test_user_overrides_beat_the_plan_and_are_reported():
@@ -435,7 +435,7 @@ def test_silent_choice_skips_all_audio_work():
         assert data["status"] == "done", json.dumps(data["quality"])
         assert data["audio"]["mode"] == "none" and data["audio"]["mode_used"] == ""
         assert data["quality"]["sections"]["audio"]["skipped"] is True and data["quality"]["passed"]
-        assert "subtitles" not in data["files"] and client.sarovi.count("tts") == 0
+        assert "subtitles" not in data["files"] and client.avalai.count("tts") == 0
         assert client.renderer.rendered[0].audio_path is None
         assert checks(data, "file")["audio_codec"]["passed"]
         assert "SOUNDTRACK" not in next(user for kind, user in texts.calls if kind == "plan")
@@ -453,7 +453,7 @@ def test_explicit_voiceover_prompt_cannot_be_downgraded_to_silence():
         assert data["audio"]["mode"] == "speech" and data["audio"]["subtitles"] == "original"
         assert set(data["audio"]["user_set"]) == {"audio_mode", "language", "subtitles"}
         assert "SOUNDTRACK" in next(user for kind, user in texts.calls if kind == "plan")
-        assert client.sarovi.count("tts") >= 1
+        assert client.avalai.count("tts") >= 1
 
 
 # --- compatibility ----------------------------------------------------------------------------
@@ -471,7 +471,7 @@ def test_old_request_without_audio_fields_still_works():
 
 def test_no_speech_key_means_silent_videos_and_the_old_flow():
     texts = RoutedText()
-    with make_client(texts=texts, sarovi_key="") as client:
+    with make_client(texts=texts, avalai_key="") as client:
         data = finish(client, post(client))
         assert data["status"] == "done"
         assert data["audio"]["mode"] == "none" and texts.count("classify") == 0
@@ -480,7 +480,7 @@ def test_no_speech_key_means_silent_videos_and_the_old_flow():
 
 def test_explicit_voice_request_fails_instead_of_publishing_silence_when_audio_is_unavailable():
     texts = RoutedText()
-    with make_client(texts=texts, sarovi_key="") as client:
+    with make_client(texts=texts, avalai_key="") as client:
         data = finish(client, post(client, audio_mode="speech"))
         assert data["status"] == "failed" and data["error"] == "unavailable"
         assert client.renderer.rendered == []
@@ -509,21 +509,21 @@ def test_over_budget_script_is_revised_before_voicing():
         assert data["status"] == "done", json.dumps(data["quality"])
         revise = json.loads(next(user for kind, user in texts.calls if kind == "revise"))
         assert any("at most 23 words" in item for item in revise["instructions"])
-        assert client.sarovi.voiced_lines() == [line["text"] for line in SCRIPT] and client.sarovi.count("tts") == 1
+        assert client.avalai.voiced_lines() == [line["text"] for line in SCRIPT] and client.avalai.count("tts") == 1
 
 
 def test_line_too_long_for_its_scene_is_shortened_once_then_fits():
     # Read slowly, lines 2 and 3 overrun their scenes; after one shortening (read at the
     # normal pace) every line fits. Line 1 did not change, so its clip is reused: only the
     # two new lines are voiced, in one call.
-    sarovi = FakeSarovi(seconds_per_word=[1.2, 0.6])
+    avalai = FakeAvalAI(seconds_per_word=[1.2, 0.6])
     shorter = [SCRIPT[0]["text"], "Win your first three seconds.", "Make each second count."]
     texts = RoutedText(revise=json.dumps({"lines": [{"text": t} for t in shorter]}))
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
-        assert texts.count("revise") == 1 and sarovi.count("tts") == 2
-        assert sarovi.tts_texts()[1] == "\n\n".join(shorter[1:])
+        assert texts.count("revise") == 1 and avalai.count("tts") == 2
+        assert avalai.tts_texts()[1] == "\n\n".join(shorter[1:])
         revise = json.loads(next(user for kind, user in texts.calls if kind == "revise"))
         assert any("Use at most" in item for item in revise["instructions"])
         assert any(item.startswith("Line 2 is spoken for") for item in revise["instructions"])
@@ -533,9 +533,9 @@ def test_line_too_long_for_its_scene_is_shortened_once_then_fits():
 
 def test_slightly_long_scene_is_sped_up_at_most_ten_percent():
     # Lines 2 and 3 run ~6-8% over their scenes: they are sped up, not rewritten.
-    sarovi = FakeSarovi(seconds_per_word=0.654)
+    avalai = FakeAvalAI(seconds_per_word=0.654)
     texts = RoutedText()
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         fits = checks(data, "voice")["fits_video"]
@@ -545,9 +545,9 @@ def test_slightly_long_scene_is_sped_up_at_most_ten_percent():
 
 
 def test_take_that_cannot_fit_its_scenes_fails_after_repair():
-    sarovi = FakeSarovi(seconds_per_word=1.5)
+    avalai = FakeAvalAI(seconds_per_word=1.5)
     texts = RoutedText(revise=UNCHANGED)
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "failed" and data["error"] == "quality"
         voice = data["quality"]["sections"]["voice"]
@@ -577,9 +577,9 @@ def test_last_line_running_past_the_end_is_shortened_by_the_gate_repair():
     # repair must name the overrunning lines.
     shorter = json.dumps({"lines": [{"text": "Stop scrolling."}, {"text": "Win the first seconds."},
                                     {"text": "Count every second."}]})
-    sarovi = FakeSarovi(seconds_per_word=0.8)
+    avalai = FakeAvalAI(seconds_per_word=0.8)
     texts = RoutedText(revise=[UNCHANGED, shorter])
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         voice = data["quality"]["sections"]["voice"]
@@ -593,9 +593,9 @@ def test_a_take_a_hair_past_the_window_is_nudged_and_needs_no_rewrite():
     window, the tail nudge absorbs it and the gate passes on the first attempt."""
     shorter = json.dumps({"lines": [{"text": "Stop scrolling."}, {"text": "Win the first seconds."},
                                     {"text": "Count every second."}]})
-    sarovi = FakeSarovi(seconds_per_word=0.75)
+    avalai = FakeAvalAI(seconds_per_word=0.75)
     texts = RoutedText(revise=[UNCHANGED, shorter])
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         voice = data["quality"]["sections"]["voice"]
@@ -607,9 +607,9 @@ def test_a_take_a_hair_past_the_window_is_nudged_and_needs_no_rewrite():
 def test_voice_that_leaves_most_of_the_video_silent_is_lengthened_once():
     # Read fast, the script covers about a third of the video: before the gate, the director is
     # asked for longer lines, and the longer take passes on the first attempt.
-    sarovi = FakeSarovi(seconds_per_word=0.3)
+    avalai = FakeAvalAI(seconds_per_word=0.3)
     texts = RoutedText(revise=LONGER)
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         voice = data["quality"]["sections"]["voice"]
@@ -617,15 +617,15 @@ def test_voice_that_leaves_most_of_the_video_silent_is_lengthened_once():
         assert checks(data, "voice")["speech_coverage"]["value"] >= 0.6
         revise = json.loads(next(user for kind, user in texts.calls if kind == "revise"))
         assert any("covers only" in item and "line 2 about" in item for item in revise["instructions"])
-        assert sarovi.voiced_lines()[3:] == [line["text"] for line in json.loads(LONGER)["lines"]]
+        assert avalai.voiced_lines()[3:] == [line["text"] for line in json.loads(LONGER)["lines"]]
 
 
 def test_reasonable_voice_coverage_keeps_first_take_and_avoids_extra_tts():
     # A clean take with breathing room should not spend another speech call
     # merely to reach the preferred 60% coverage.
-    sarovi = FakeSarovi(seconds_per_word=0.48)
+    avalai = FakeAvalAI(seconds_per_word=0.48)
     texts = RoutedText()
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         voice = data["quality"]["sections"]["voice"]
@@ -633,15 +633,15 @@ def test_reasonable_voice_coverage_keeps_first_take_and_avoids_extra_tts():
         assert 0.50 <= coverage["value"] < 0.60
         assert coverage["warning"] is True
         assert voice["attempts"] == 1
-        assert texts.count("revise") == 0 and sarovi.count("tts") == 1
+        assert texts.count("revise") == 0 and avalai.count("tts") == 1
 
 
 def test_voice_that_stays_too_short_after_one_repair_is_delivered_with_a_warning():
     # Coverage is a soft check: a script that may grow is still lengthened before the gate and
     # once more by the repair, but a voice that stays short no longer throws the paid render away.
-    sarovi = FakeSarovi(seconds_per_word=0.3)
+    avalai = FakeAvalAI(seconds_per_word=0.3)
     texts = RoutedText(revise=UNCHANGED)
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         voice = data["quality"]["sections"]["voice"]
@@ -711,35 +711,35 @@ def no_retry_wait(monkeypatch):
 
 
 def test_rate_limited_and_failed_voice_calls_are_retried(no_retry_wait):
-    # Per-line clips are several requests in a row: Sarovi's start rate limit, then a server
+    # Per-line clips are several requests in a row: AvalAI's start rate limit, then a server
     # error, are waited out instead of failing the take.
-    sarovi = FakeSarovi()
-    sarovi.failures = [(429, "USER_START_RATE_LIMIT"), (502, "INVALID_OUTPUT")]
-    with make_client(sarovi=sarovi) as client:
+    avalai = FakeAvalAI()
+    avalai.failures = [(429, "USER_START_RATE_LIMIT"), (502, "INVALID_OUTPUT")]
+    with make_client(avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
-        assert sarovi.failed == [(429, "USER_START_RATE_LIMIT"), (502, "INVALID_OUTPUT")]
-        assert data["quality"]["sections"]["voice"]["attempts"] == 1 and sarovi.voiced_lines() == [l["text"] for l in SCRIPT]
+        assert avalai.failed == [(429, "USER_START_RATE_LIMIT"), (502, "INVALID_OUTPUT")]
+        assert data["quality"]["sections"]["voice"]["attempts"] == 1 and avalai.voiced_lines() == [l["text"] for l in SCRIPT]
 
 
 def test_song_survives_one_invalid_output_from_the_music_model(no_retry_wait):
     texts = RoutedText(classify=classification("song", "en", ("en",)))
-    sarovi = FakeSarovi()
-    sarovi.failures = [(502, "INVALID_OUTPUT")]
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    avalai = FakeAvalAI()
+    avalai.failures = [(502, "INVALID_OUTPUT")]
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         assert data["audio"]["mode_used"] == "song" and data["audio"]["note"] == ""
-        assert sarovi.failed == [(502, "INVALID_OUTPUT")] and sarovi.count("tts") == 1 and sarovi.count("music") == 0
+        assert avalai.failed == [(502, "INVALID_OUTPUT")] and avalai.count("tts") == 1 and avalai.count("music") == 0
 
 
 def test_out_of_credits_is_not_retried(no_retry_wait):
-    sarovi = FakeSarovi()
-    sarovi.failures = [(402, "INSUFFICIENT_CREDITS")]
-    with make_client(sarovi=sarovi) as client:
+    avalai = FakeAvalAI()
+    avalai.failures = [(402, "INSUFFICIENT_CREDITS")]
+    with make_client(avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "failed" and data["error"] == "unavailable"
-        assert sarovi.failed == [(402, "INSUFFICIENT_CREDITS")] and sarovi.count("tts") == 0
+        assert avalai.failed == [(402, "INSUFFICIENT_CREDITS")] and avalai.count("tts") == 0
 
 
 # --- voice gates: pass / repair / fail ------------------------------------------------------------
@@ -752,20 +752,20 @@ def test_out_of_credits_is_not_retried(no_retry_wait):
     ({"gap": 2.0}, "mid_speech_silence_s"),
 ])
 def test_voice_gate_repairs_once(bad, failing):
-    sarovi = FakeSarovi(**{k: v for k, v in bad.items() if k != "gap"})
+    avalai = FakeAvalAI(**{k: v for k, v in bad.items() if k != "gap"})
     texts = RoutedText()
     if "gap" in bad:
         # A long pause inside line 1, in the first take only (pauses between scenes are fine).
         texts = RoutedText(plan=plan_with([{**SCRIPT[0], "text": "Stop. Scrolling."}, *SCRIPT[1:]]))
-        original = sarovi.handler
+        original = avalai.handler
 
         def handler(request, _state={"n": 0}):
             if request.url.path.endswith("/audio/speech"):
                 _state["n"] += 1
-                sarovi.gap = 1.6 if _state["n"] <= 3 else 0.4
+                avalai.gap = 1.6 if _state["n"] <= 3 else 0.4
             return original(request)
-        sarovi.handler = handler
-    with make_client(sarovi=sarovi, texts=texts) as client:
+        avalai.handler = handler
+    with make_client(avalai=avalai, texts=texts) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         voice = data["quality"]["sections"]["voice"]
@@ -773,48 +773,48 @@ def test_voice_gate_repairs_once(bad, failing):
         # A take that sounds wrong is voiced afresh (no reused clips): one call per take. The
         # long pause inside line 1 also stops the one-call take from splitting, so that first
         # take falls back to one call per line (1 + 3 calls) before the repair's one call.
-        assert sarovi.count("tts") == (5 if "gap" in bad else 2)
+        assert avalai.count("tts") == (5 if "gap" in bad else 2)
 
 
 def test_voice_gate_fails_after_one_repair_with_a_generic_error_and_refund():
-    sarovi = FakeSarovi(transcripts=["nothing like the script"] * 2)
-    with make_client(sarovi=sarovi) as client:
+    avalai = FakeAvalAI(transcripts=["nothing like the script"] * 2)
+    with make_client(avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "failed" and data["error"] == "quality"
         assert data["quality"]["passed"] is False and data["quality"]["sections"]["voice"]["attempts"] == 2
         assert "nothing like" not in json.dumps(data)
-        assert sarovi.count("tts") == 2 and sarovi.count("stt") == 2
-        assert sarovi.tts_texts()[0] == sarovi.tts_texts()[1]  # the repair re-voiced the same script
+        assert avalai.count("tts") == 2 and avalai.count("stt") == 2
+        assert avalai.tts_texts()[0] == avalai.tts_texts()[1]  # the repair re-voiced the same script
         # The failed job gave its daily slot back: three more jobs are still allowed.
         assert all(post(client, prompt=f"next video number {i}").status_code == 202 for i in range(3))
 
 
 def test_voice_gate_revoices_when_one_content_word_would_change_a_caption():
-    sarovi = FakeSarovi(transcripts=[
+    avalai = FakeAvalAI(transcripts=[
         lambda heard: heard.replace("Win the first", "Lose the first", 1),
         "Lose the first three seconds.",
     ])
-    with make_client(sarovi=sarovi) as client:
+    with make_client(avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         voice = data["quality"]["sections"]["voice"]
         assert voice["attempts"] == 2 and voice["passed"]
         assert checks(data, "voice")["caption_fidelity"]["passed"]
         assert checks(data, "voice")["transcript_cer"]["passed"]
-        assert sarovi.count("tts") == 2
+        assert avalai.count("tts") == 2
 
 
 def test_voice_gate_checks_a_doubtful_line_before_revoicing():
-    sarovi = FakeSarovi(transcripts=[
+    avalai = FakeAvalAI(transcripts=[
         lambda heard: heard.replace("Win the first", "Lose the first", 1),
         "Win the first three seconds.",
     ])
-    with make_client(sarovi=sarovi) as client:
+    with make_client(avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         assert data["quality"]["sections"]["voice"]["attempts"] == 1
         assert checks(data, "voice")["caption_fidelity"]["passed"]
-        assert sarovi.count("tts") == 1 and sarovi.count("stt") == 2
+        assert avalai.count("tts") == 1 and avalai.count("stt") == 2
         assert "Win the first three seconds" in client.get(data["files"]["transcript"]).text
         captions = client.get(data["files"]["subtitles"]["en"]["srt"]).text
         assert "Win the first three seconds" in captions and "Lose the first" not in captions
@@ -822,15 +822,15 @@ def test_voice_gate_checks_a_doubtful_line_before_revoicing():
 
 def test_voice_gate_keeps_a_persistent_word_change_out_of_the_video():
     wrong_take = "Stop scrolling. Lose the first three seconds. Make every second count."
-    sarovi = FakeSarovi(transcripts=[wrong_take, "Lose the first three seconds."] * 2)
-    with make_client(sarovi=sarovi) as client:
+    avalai = FakeAvalAI(transcripts=[wrong_take, "Lose the first three seconds."] * 2)
+    with make_client(avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "failed" and data["error"] == "quality"
         voice = data["quality"]["sections"]["voice"]
         assert voice["attempts"] == 2
         assert not checks(data, "voice")["caption_fidelity"]["passed"]
         assert checks(data, "voice")["caption_fidelity"]["detail"] == "line 2"
-        assert sarovi.count("tts") == 2 and sarovi.count("stt") == 4
+        assert avalai.count("tts") == 2 and avalai.count("stt") == 4
         assert not data.get("files")
 
 
@@ -849,36 +849,36 @@ def test_numbers_not_on_screen_are_rewritten():
 # --- song ---------------------------------------------------------------------------------------
 
 
-def test_song_uses_jarvis_speech_over_a_local_bed_without_sarovi():
+def test_song_uses_jarvis_speech_over_a_local_bed_without_avalai():
     texts = RoutedText(classify=classification("song", "en", ("en",)))
     with make_client(texts=texts) as client:
         data = finish(client, post(client, category="auto", prompt="a catchy jingle for our coffee shop"))
         assert data["status"] == "done", json.dumps(data["quality"])
         assert data["audio"]["music_model"] == ""
         assert checks(data, "song")["generator"]["value"] == "tts_sung_over_ffmpeg_bed"
-        assert client.sarovi.count("music") == 0 and client.sarovi.count("tts") >= 1
+        assert client.avalai.count("music") == 0 and client.avalai.count("tts") >= 1
 
 def body_has_no_secret(text):
-    return SAROVI_SECRET not in text
+    return AVALAI_SECRET not in text
 
 
 def test_song_without_music_model_uses_sung_tts_over_a_bed():
     texts = RoutedText(classify=classification("song", "en", ("en",)))
-    with make_client(texts=texts, sarovi=FakeSarovi(music=False)) as client:
+    with make_client(texts=texts, avalai=FakeAvalAI(music=False)) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         assert data["audio"]["mode_used"] == "song" and data["audio"]["music_model"] == ""
         assert checks(data, "song")["generator"]["value"] == "tts_sung_over_ffmpeg_bed"
-        instructions = next(body for kind, body in client.sarovi.calls if kind == "tts")["instructions"]
+        instructions = next(body for kind, body in client.avalai.calls if kind == "tts")["instructions"]
         assert "Sing" in instructions and "beats per minute" in instructions
 
 
 def test_rejected_song_falls_back_to_speech_and_says_so():
     texts = RoutedText(classify=classification("song", "en", ("en",)))
     # Both sung takes come back unintelligible; the voice-over that replaces them is fine.
-    sarovi = FakeSarovi(transcripts=["la la la la la la la la la la la la", "la la la la la la la la la la la la"])
+    avalai = FakeAvalAI(transcripts=["la la la la la la la la la la la la", "la la la la la la la la la la la la"])
     texts.answers["revise"] = [UNCHANGED]
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         audio = data["audio"]
@@ -890,7 +890,7 @@ def test_rejected_song_falls_back_to_speech_and_says_so():
         sections = data["quality"]["sections"]
         assert sections["song"]["passed"] is False and sections["song"]["gating"] is False
         assert sections["voice"]["passed"] and data["quality"]["passed"]
-        assert sarovi.count("music") == 0 and sarovi.count("tts") == 3
+        assert avalai.count("music") == 0 and avalai.count("tts") == 3
 
 
 # --- translation gates --------------------------------------------------------------------------
@@ -1328,7 +1328,7 @@ def test_song_cer_035_configurable(monkeypatch, configured, expected):
 
 def test_quote_verbatim_pass_recorded_without_repair():
     texts = RoutedText()
-    with make_client(texts=texts, sarovi=FakeSarovi(transcripts=["Stop scrolling."])) as client:
+    with make_client(texts=texts, avalai=FakeAvalAI(transcripts=["Stop scrolling."])) as client:
         data = finish(client, post(client, prompt='Read "Stop scrolling." word for word'))
         assert data["status"] == "done"
         assert checks(data, "voice")["quote_verbatim"]["passed"]
@@ -1344,11 +1344,11 @@ LINES = [line["text"] for line in SCRIPT]
 def test_one_call_take_that_does_not_split_falls_back_to_one_call_per_line():
     # The voice ignores the long pause asked for at line breaks: the take cannot be cut into
     # its three lines, so each line is voiced on its own and the scene sync still passes.
-    sarovi = FakeSarovi(line_gap=0.4)
-    with make_client(sarovi=sarovi) as client:
+    avalai = FakeAvalAI(line_gap=0.4)
+    with make_client(avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
-        assert sarovi.tts_texts() == ["\n\n".join(LINES), *LINES]
+        assert avalai.tts_texts() == ["\n\n".join(LINES), *LINES]
         voice = checks(data, "voice")
         assert data["quality"]["sections"]["voice"]["attempts"] == 1
         assert voice["voice_sync_late_s"]["passed"] and voice["subtitle_sync_late_s"]["passed"]
@@ -1359,7 +1359,7 @@ def test_one_call_script_instructions_ask_for_line_break_pauses():
     with make_client() as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
-        body = next(body for kind, body in client.sarovi.calls if kind == "tts")
+        body = next(body for kind, body in client.avalai.calls if kind == "tts")
         assert "pause for about 1.5 seconds at every line break" in body["instructions"]
         assert body["model"] == TTS_MODEL
 
@@ -1445,7 +1445,7 @@ def test_background_image_follows_motion_background_image(setting, mode, painted
     with make_client(texts=texts, background_image=setting) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
-        assert client.sarovi.count("image") == (1 if painted else 0)
+        assert client.avalai.count("image") == (1 if painted else 0)
 
 
 @pytest.mark.parametrize("setting, mode, wanted", [
@@ -1517,8 +1517,8 @@ def test_pure_quote_script_is_delivered_with_a_coverage_warning_and_never_length
     pieces = ["ما ایده شما را", "به وب‌سایت و هوش مصنوعی", "تبدیل می‌کنیم"]
     scenes = [(pieces[0], 0, 3.4), (pieces[1], 3.4, 6.8), (pieces[2], 6.8, 10)]
     texts = RoutedText(classify=classification("speech", "fa", ("fa",), gender="male"), plan=quote_plan(scenes, scenes))
-    sarovi = FakeSarovi(seconds_per_word=0.483)
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    avalai = FakeAvalAI(seconds_per_word=0.483)
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post_quote_brief(client))
         assert data["status"] == "done", json.dumps(data["quality"])
         voice = data["quality"]["sections"]["voice"]
@@ -1527,8 +1527,8 @@ def test_pure_quote_script_is_delivered_with_a_coverage_warning_and_never_length
         assert 0.55 <= coverage["value"] < 0.6 and not coverage["passed"] and coverage["warning"] is True
         assert checks(data, "voice")["quote_verbatim"]["passed"]
         # No lengthening rewrite, no added line (the quote has every scene), one take.
-        assert texts.count("revise") == 0 and texts.count("add_line") == 0 and sarovi.count("tts") == 1
-        assert sarovi.voiced_lines() == pieces
+        assert texts.count("revise") == 0 and texts.count("add_line") == 0 and avalai.count("tts") == 1
+        assert avalai.voiced_lines() == pieces
 
 
 def test_single_exact_quote_drops_a_brand_line_and_leaves_that_scene_silent():
@@ -1536,12 +1536,12 @@ def test_single_exact_quote_drops_a_brand_line_and_leaves_that_scene_silent():
     scenes = [(QUOTE_FA, 0, 6.8), ("نادری کو", 6.8, 8.6), ("naderico.pro", 8.6, 10)]
     texts = RoutedText(classify=classification("speech", "fa", ("fa",), gender="male"),
                        plan=quote_plan(scenes, [(QUOTE_FA, 0, 6.8), ("نادری کو", 6.8, 8.6)]))
-    sarovi = FakeSarovi(seconds_per_word=0.5, transcripts=[QUOTE_FA])
-    with make_client(texts=texts, sarovi=sarovi) as client:
+    avalai = FakeAvalAI(seconds_per_word=0.5, transcripts=[QUOTE_FA])
+    with make_client(texts=texts, avalai=avalai) as client:
         data = finish(client, post_quote_brief(client))
         assert data["status"] == "done", json.dumps(data["quality"])
         assert texts.count("add_line") == 0 and texts.count("revise") == 0
-        assert sarovi.voiced_lines() == [QUOTE_FA] and sarovi.count("tts") == 1
+        assert avalai.voiced_lines() == [QUOTE_FA] and avalai.count("tts") == 1
         voice = checks(data, "voice")
         assert not voice["speech_coverage"]["passed"] and voice["speech_coverage"]["warning"]
         assert voice["quote_verbatim"]["passed"]
@@ -1551,8 +1551,8 @@ def test_single_exact_quote_drops_a_brand_line_and_leaves_that_scene_silent():
 
 
 def test_a_few_flat_tops_in_the_tts_take_are_a_warning_when_the_master_is_clean():
-    sarovi = FakeSarovi(take_options=[{"flat_tops": 3}])
-    with make_client(sarovi=sarovi) as client:
+    avalai = FakeAvalAI(take_options=[{"flat_tops": 3}])
+    with make_client(avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         voice = checks(data, "voice")
@@ -1561,16 +1561,16 @@ def test_a_few_flat_tops_in_the_tts_take_are_a_warning_when_the_master_is_clean(
         assert voice["clipping_samples"]["passed"] and voice["clipping_samples"]["value"] == 0
         assert voice["clipping_samples"]["detail"] == "mastered mix"
         # Not audible: no new take.
-        assert data["quality"]["sections"]["voice"]["attempts"] == 1 and sarovi.count("tts") == 1
+        assert data["quality"]["sections"]["voice"]["attempts"] == 1 and avalai.count("tts") == 1
 
 
 def test_an_audibly_clipped_tts_take_is_voiced_again_once_and_then_delivered():
-    sarovi = FakeSarovi(take_options=[{"square": True, "amplitude": 1.0}] * 2)
-    with make_client(sarovi=sarovi) as client:
+    avalai = FakeAvalAI(take_options=[{"square": True, "amplitude": 1.0}] * 2)
+    with make_client(avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "done", json.dumps(data["quality"])
         voice = checks(data, "voice")
-        assert data["quality"]["sections"]["voice"]["attempts"] == 2 and sarovi.count("tts") == 2
+        assert data["quality"]["sections"]["voice"]["attempts"] == 2 and avalai.count("tts") == 2
         assert voice["tts_clipping"]["warning"] is True and "(audible)" in voice["tts_clipping"]["detail"]
         assert voice["clipping_samples"]["passed"]
 
@@ -1589,15 +1589,15 @@ def test_a_master_that_clips_still_fails_after_one_repair(monkeypatch):
         return out
 
     monkeypatch.setattr(soundtrack, "master", hot_master)
-    sarovi = FakeSarovi()
-    with make_client(sarovi=sarovi) as client:
+    avalai = FakeAvalAI()
+    with make_client(avalai=avalai) as client:
         data = finish(client, post(client, category="auto"))
         assert data["status"] == "failed" and data["error"] == "quality"
         voice = data["quality"]["sections"]["voice"]
         assert voice["attempts"] == 2 and not voice["passed"]
         failed = [c for c in voice["checks"] if not c["passed"]]
         assert [c["name"] for c in failed] == ["clipping_samples"] and "warning" not in failed[0]
-        assert sarovi.count("tts") == 2  # the repair voiced a fresh take
+        assert avalai.count("tts") == 2  # the repair voiced a fresh take
 
 
 def overshooting_take(path: Path, rate: int = 24000, seconds: float = 1.0) -> None:
@@ -1643,9 +1643,9 @@ def test_persian_caption_repair_uses_word_evidence_and_keeps_good_lines():
         classify=classification('speech', 'fa', ('fa',)), plan=plan_with(FA_SCRIPT),
         revise=json.dumps({'lines': [{'text': 'نباید تغییر کند'}, {'text': fixed}, {'text': 'نباید تغییر کند'}]}),
     )
-    sarovi = FakeSarovi(transcripts=[wrong, 'سه ثانیه آخر را ببر.',
+    avalai = FakeAvalAI(transcripts=[wrong, 'سه ثانیه آخر را ببر.',
         f"{FA_SCRIPT[0]['text']} {fixed} {FA_SCRIPT[2]['text']}"])
-    with make_client(sarovi=sarovi, texts=texts) as client:
+    with make_client(avalai=avalai, texts=texts) as client:
         data = finish(client, post(client, category='auto'))
         assert data['status'] == 'done', json.dumps(data['quality'])
         request = json.loads(next(user for kind, user in texts.calls if kind == 'revise'))
@@ -1663,11 +1663,11 @@ def test_three_small_persian_asr_errors_are_verified_before_revoicing():
              'این سبد سبز برای خانواده است.']
     narration = [{**line, 'text': text} for line, text in zip(FA_SCRIPT, lines)]
     texts = RoutedText(classify=classification('speech', 'fa', ('fa',)), plan=plan_with(narration))
-    sarovi = FakeSarovi(seconds_per_word=0.4,
+    avalai = FakeAvalAI(seconds_per_word=0.4,
                         transcripts=[' '.join(lines).replace('سبد', 'ثبت'), *lines])
-    with make_client(sarovi=sarovi, texts=texts) as client:
+    with make_client(avalai=avalai, texts=texts) as client:
         data = finish(client, post(client, category='auto'))
         assert data['status'] == 'done', json.dumps(data['quality'])
         assert data['quality']['sections']['voice']['attempts'] == 1
         assert checks(data, 'voice')['caption_fidelity']['passed']
-        assert sarovi.count('stt') == 4 and sarovi.count('tts') == 1
+        assert avalai.count('stt') == 4 and avalai.count('tts') == 1

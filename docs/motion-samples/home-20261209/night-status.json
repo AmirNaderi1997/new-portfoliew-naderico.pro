@@ -1,0 +1,98 @@
+{
+  "id": "04a90ab6e04b44a08dd59a1ecab24339",
+  "status": "done",
+  "progress": 1.0,
+  "format": "square",
+  "duration": 8,
+  "category": "general",
+  "category_confidence": 1.0,
+  "category_reason": "Selected by you",
+  "title": "Night route",
+  "video_size": 412801,
+  "error": null,
+  "stage": "done",
+  "audio": {
+    "mode": "none",
+    "language": "en",
+    "voice": "",
+    "voice_gender": "female",
+    "tone": "warm",
+    "subtitles": "none",
+    "reason": "",
+    "user_set": ["audio_mode", "subtitles"],
+    "mode_used": "",
+    "music_model": "",
+    "timing_method": "",
+    "note": ""
+  },
+  "quality": {
+    "passed": true,
+    "sections": {
+      "audio": {
+        "passed": true,
+        "skipped": true,
+        "note": "silent video",
+        "attempts": 0,
+        "checks": []
+      },
+      "file": {
+        "passed": true,
+        "attempts": 1,
+        "checks": [
+          {
+            "name": "video_codec",
+            "passed": true,
+            "value": "h264/yuv420p",
+            "limit": "h264/yuv420p"
+          },
+          {
+            "name": "audio_codec",
+            "passed": true,
+            "value": "aac/48000/2ch",
+            "limit": "aac/48000/2ch"
+          },
+          {
+            "name": "dimensions",
+            "passed": true,
+            "value": "1080x1080",
+            "limit": "1080x1080"
+          },
+          {
+            "name": "fps",
+            "passed": true,
+            "value": 30.0,
+            "limit": "30"
+          },
+          {
+            "name": "faststart",
+            "passed": true,
+            "value": true,
+            "limit": "moov before mdat"
+          },
+          {
+            "name": "size_mb",
+            "passed": true,
+            "value": 0.41,
+            "limit": "< 30"
+          },
+          {
+            "name": "av_length_diff_s",
+            "passed": true,
+            "value": 0.0,
+            "limit": "<= 0.2"
+          },
+          {
+            "name": "duration_s",
+            "passed": true,
+            "value": 8.0,
+            "limit": "8 ± 0.2"
+          }
+        ]
+      }
+    }
+  },
+  "files": {
+    "video": "/motion/04a90ab6e04b44a08dd59a1ecab24339/video.mp4",
+    "poster": "/motion/04a90ab6e04b44a08dd59a1ecab24339/poster.png"
+  }
+}

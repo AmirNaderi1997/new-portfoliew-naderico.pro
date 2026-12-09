@@ -31,7 +31,7 @@ from app.motion_render import (
 )
 from app.motion_text import build_text_clients
 from app.motion_sanitize import MAX_COMPOSITION_BYTES, UnsafeComposition, sanitize_composition
-from app.sarovi import UpstreamError
+from app.upstream import UpstreamError
 
 REEL = FORMATS["reel"]
 SECRET = "jarvis-secret-do-not-leak-1234567890"
@@ -273,7 +273,7 @@ def test_jarvis_opus_directs_briefly_and_next_model_writes_full_composition(dire
 
 @pytest.mark.parametrize("provider,model", [
     ("jarvis", "CLAUDE_SONNET_5_5"),
-    ("sarovi", "anthropic/claude-sonnet-5"),
+    ("avalai", "anthropic/claude-sonnet-5"),
 ])
 def test_provider_composition_uses_validated_storyboard_then_local_html(provider, model):
     from app.motion_prompt import STORYBOARD_PROMPT
@@ -299,7 +299,7 @@ def test_provider_composition_uses_validated_storyboard_then_local_html(provider
     assert requests[0]["max_tokens"] == 3000
 
 
-def test_sarovi_repair_sends_storyboard_without_html_document():
+def test_avalai_repair_sends_storyboard_without_html_document():
     complete = json.loads(plan_json())
     storyboard = {key: value for key, value in complete.items() if key != "html"}
     requests = []
@@ -310,8 +310,8 @@ def test_sarovi_repair_sends_storyboard_without_html_document():
             "content": json.dumps(storyboard),
         }}]})
 
-    client = JarvisTextClient(api_key=SECRET, base_url="https://sarovi.test/v1",
-                              model="anthropic/claude-sonnet-5", timeout=5, provider="sarovi",
+    client = JarvisTextClient(api_key=SECRET, base_url="https://avalai.test/v1",
+                              model="anthropic/claude-sonnet-5", timeout=5, provider="avalai",
                               transport=httpx.MockTransport(handler))
     director = MotionDirector(client)
     original = asyncio.run(director.direct(prompt="a bakery", lang="en", spec=REEL,
@@ -325,7 +325,7 @@ def test_sarovi_repair_sends_storyboard_without_html_document():
     assert requests[1]["max_tokens"] == 3000
 
 
-def test_sarovi_storyboard_normalizes_descriptive_enums_and_narration_list():
+def test_avalai_storyboard_normalizes_descriptive_enums_and_narration_list():
     complete = json.loads(plan_json())
     storyboard = {key: value for key, value in complete.items() if key != "html"}
     storyboard["concept"].update({"visual_mode": "misty mountain landscape",
@@ -338,8 +338,8 @@ def test_sarovi_storyboard_normalizes_descriptive_enums_and_narration_list():
             "content": json.dumps(storyboard),
         }}]})
 
-    client = JarvisTextClient(api_key=SECRET, base_url="https://sarovi.test/v1",
-                              model="anthropic/claude-sonnet-5", timeout=5, provider="sarovi",
+    client = JarvisTextClient(api_key=SECRET, base_url="https://avalai.test/v1",
+                              model="anthropic/claude-sonnet-5", timeout=5, provider="avalai",
                               transport=httpx.MockTransport(handler))
     plan = asyncio.run(MotionDirector(client)._run("English (en)", REEL, 10, narration_required=True))
     assert plan.concept.visual_mode == "landscape"
@@ -386,7 +386,7 @@ def test_jarvis_upstream_failure_uses_fallback_without_schema_retry():
     assert len(primary.calls) == len(fallback.calls) == 1
 
 
-def test_sarovi_sonnet_repairs_one_rejected_storyboard_before_fallback():
+def test_avalai_sonnet_repairs_one_rejected_storyboard_before_fallback():
     complete = json.loads(plan_json())
     storyboard = {key: value for key, value in complete.items() if key != "html"}
     requests = []
@@ -398,8 +398,8 @@ def test_sarovi_sonnet_repairs_one_rejected_storyboard_before_fallback():
             "content": json.dumps(answer),
         }}]})
 
-    client = JarvisTextClient(api_key=SECRET, base_url="https://sarovi.test/v1",
-                              model="anthropic/claude-sonnet-5", timeout=5, provider="sarovi",
+    client = JarvisTextClient(api_key=SECRET, base_url="https://avalai.test/v1",
+                              model="anthropic/claude-sonnet-5", timeout=5, provider="avalai",
                               transport=httpx.MockTransport(handler))
     plan = asyncio.run(MotionDirector(client)._run("English (en)", REEL, 10))
     assert plan.title == storyboard["title"]
@@ -444,8 +444,8 @@ def test_spoken_storyboard_retries_before_tts_when_scenes_cannot_fit_voice():
             "content": json.dumps(answer),
         }}]})
 
-    client = JarvisTextClient(api_key=SECRET, base_url="https://sarovi.test/v1",
-                              model="anthropic/claude-sonnet-5", timeout=5, provider="sarovi",
+    client = JarvisTextClient(api_key=SECRET, base_url="https://avalai.test/v1",
+                              model="anthropic/claude-sonnet-5", timeout=5, provider="avalai",
                               transport=httpx.MockTransport(handler))
     plan = asyncio.run(MotionDirector(client)._run(
         "English (en)", REEL, 15, narration_required=True, speech_pacing=True,
@@ -467,7 +467,7 @@ def test_spoken_storyboard_fits_short_scene_without_another_provider_call():
         for text, start, span in [("Keep the first idea.", 0, 3.5), ("Keep the second idea.", 3.5, 4), ("Keep this ending.", 7.5, 2.5)]
     ]}
     client = ScriptedText(json.dumps(value))
-    client.provider, client.model = "sarovi", "anthropic/claude-sonnet-5"
+    client.provider, client.model = "avalai", "anthropic/claude-sonnet-5"
     plan = asyncio.run(MotionDirector(client)._run(
         "English (en)", REEL, 10, narration_required=True, speech_pacing=True,
     ))
@@ -691,7 +691,7 @@ def test_first_auto_job_keeps_explicit_assembly_brief():
     storyboard = {key: value for key, value in json.loads(plan_json()).items() if key != "html"}
     storyboard["concept"].update({"mechanism": "editorial_choreography", "visual_mode": "abstract"})
     client = ScriptedText(json.dumps(storyboard))
-    client.provider, client.model = "sarovi", "anthropic/claude-sonnet-5"
+    client.provider, client.model = "avalai", "anthropic/claude-sonnet-5"
     plan = asyncio.run(MotionDirector(client).direct(
         prompt="Four coral modules assemble into one emblem", lang="en", spec=REEL,
         duration=10, style="auto", category="general", recent_styles=[],
@@ -706,7 +706,7 @@ def test_silent_visual_brief_uses_object_led_world_without_headline_slides():
     storyboard = {key: value for key, value in json.loads(plan_json()).items() if key != "html"}
     storyboard["concept"].update({"mechanism": "assembly", "visual_mode": "abstract"})
     client = ScriptedText(json.dumps(storyboard))
-    client.provider, client.model = "sarovi", "anthropic/claude-sonnet-5"
+    client.provider, client.model = "avalai", "anthropic/claude-sonnet-5"
     plan = asyncio.run(MotionDirector(client).direct(
         prompt="Four coral modules assemble into one emblem. No cards, page numbers, or text slides.",
         lang="en", spec=REEL, duration=10, style="auto", category="general",
@@ -725,7 +725,7 @@ def test_silent_visual_brief_uses_object_led_world_without_headline_slides():
 def test_silent_brief_without_visual_only_request_keeps_scene_copy():
     storyboard = {key: value for key, value in json.loads(plan_json()).items() if key != "html"}
     client = ScriptedText(json.dumps(storyboard))
-    client.provider, client.model = "sarovi", "anthropic/claude-sonnet-5"
+    client.provider, client.model = "avalai", "anthropic/claude-sonnet-5"
     plan = asyncio.run(MotionDirector(client).direct(
         prompt="Four coral modules assemble into one emblem", lang="en", spec=REEL,
         duration=10, style="auto", category="general",
@@ -750,7 +750,7 @@ def test_visual_only_composition_does_not_leak_title_as_background_copy(mechanis
     assert "class='headline'" not in body
 
 
-def test_sarovi_first_auto_recomposes_with_recent_style_diversification():
+def test_avalai_first_auto_recomposes_with_recent_style_diversification():
     value = json.loads(plan_json())
     value["concept"].update({
         "mechanism": "assembly", "surface": "warm_light", "spatial_topology": "path",
@@ -759,7 +759,7 @@ def test_sarovi_first_auto_recomposes_with_recent_style_diversification():
     })
     value.pop("html")
     client = ScriptedText(json.dumps(value))
-    client.provider, client.model = "sarovi", "anthropic/claude-sonnet-5"
+    client.provider, client.model = "avalai", "anthropic/claude-sonnet-5"
     recent = [{key: str(value["concept"][key]) for key in (
         "mechanism", "surface", "spatial_topology", "graphic_language",
         "camera_grammar", "transition_grammar", "visual_mode",
@@ -902,40 +902,55 @@ def test_jarvis_text_retries_one_connection_drop(monkeypatch):
     assert len(attempts) == 2
 
 
-# --- text provider (Jarvis or Sarovi) ---------------------------------------------------
+# --- text provider (Jarvis or AvalAI) ---------------------------------------------------
 
 
 def text_settings(**kwargs):
     return Settings(jarvis_api_key="jarvis-key", jarvis_base_url="https://jarvis.test/v1",
-                    sarovi_api_key="sarovi-key", sarovi_base_url="https://sarovi.test/v1", **kwargs)
+                    avalai_api_key="avalai-key", avalai_base_url="https://avalai.test/v1", **kwargs)
 
 
 def chain(clients):
     return [(c.provider, c._model) for c in clients]
 
 
-def test_text_provider_defaults_to_jarvis_only():
+def test_text_provider_puts_avalai_first_with_jarvis_behind_it():
     ms = MotionSettings()
-    assert ms.text_provider == "jarvis" and ms.text_providers == ("jarvis",)
+    assert ms.text_provider == "avalai" and ms.text_providers == ("avalai", "jarvis")
+    assert ms.director_models("avalai") == ("claude-opus-5-5", "claude-sonnet-5-5")
     assert ms.director_models("jarvis") == ("CLAUDE_OPUS_5_5", "CLAUDE_SONNET_5_5")
-    assert ms.director_models("sarovi") == ()
     director, classifier, reviewer = build_text_clients(text_settings(), ms)
-    assert chain(director) == [("jarvis", "CLAUDE_OPUS_5_5"), ("jarvis", "CLAUDE_SONNET_5_5")]
-    assert chain(classifier)[0] == ("jarvis", "CLAUDE_6_5_HAIKU")
-    assert chain(reviewer)[0] == ("jarvis", "CLAUDE_SONNET_5_5")
-    assert chain(classifier)[1:] == chain(director) and chain(reviewer)[1:] == chain(director)
+    assert chain(director) == [("avalai", "claude-opus-5-5"), ("avalai", "claude-sonnet-5-5"),
+                               ("jarvis", "CLAUDE_OPUS_5_5"), ("jarvis", "CLAUDE_SONNET_5_5")]
+    assert chain(classifier)[:2] == [("avalai", "claude-haiku-5-5"), ("jarvis", "CLAUDE_6_5_HAIKU")]
+    assert chain(reviewer)[:2] == [("avalai", "claude-sonnet-5-5"), ("jarvis", "CLAUDE_SONNET_5_5")]
+    assert chain(classifier)[2:] == chain(director) and chain(reviewer)[2:] == chain(director)
+    assert {c._base_url for c in director} == {"https://avalai.test/v1", "https://jarvis.test/v1"}
 
 
-def test_legacy_provider_override_cannot_reenable_sarovi(monkeypatch):
-    monkeypatch.setenv("MOTION_TEXT_PROVIDER", "sarovi")
+def test_jarvis_can_be_put_first_again(monkeypatch):
+    monkeypatch.setenv("MOTION_TEXT_PROVIDER", "jarvis")
     ms = MotionSettings.from_env()
-    assert ms.text_providers == ("jarvis",)
-    assert all(c.provider == "jarvis" for group in build_text_clients(text_settings(), ms) for c in group)
+    assert ms.text_providers == ("jarvis", "avalai")
+    director, _, _ = build_text_clients(text_settings(), ms)
+    assert chain(director)[0] == ("jarvis", "CLAUDE_OPUS_5_5")
+    assert chain(director)[-1] == ("avalai", "claude-sonnet-5-5")
 
 
-def test_legacy_fallback_override_does_not_restore_sarovi(monkeypatch):
-    monkeypatch.setenv("MOTION_TEXT_FALLBACK", "on")
-    assert MotionSettings.from_env().text_providers == ("jarvis",)
+def test_unknown_provider_value_keeps_avalai_first(monkeypatch):
+    monkeypatch.setenv("MOTION_TEXT_PROVIDER", "retired-gateway")
+    assert MotionSettings.from_env().text_providers == ("avalai", "jarvis")
+
+
+def test_avalai_models_are_configurable_and_small_roles_can_be_disabled(monkeypatch):
+    monkeypatch.setenv("AVALAI_MOTION_MODEL", "claude-sonnet-5-5")
+    monkeypatch.setenv("AVALAI_MOTION_FALLBACK_MODEL", "")
+    monkeypatch.setenv("AVALAI_MOTION_CLASSIFIER_MODEL", "")
+    monkeypatch.setenv("AVALAI_MOTION_REVIEWER_MODEL", "")
+    ms = MotionSettings.from_env()
+    director, classifier, reviewer = build_text_clients(Settings(avalai_api_key="k"), ms)
+    assert chain(director) == [("avalai", "claude-sonnet-5-5")]
+    assert chain(classifier) == chain(director) and chain(reviewer) == chain(director)
 
 
 def test_jarvis_models_are_configurable_and_small_roles_can_be_disabled(monkeypatch):
@@ -944,13 +959,17 @@ def test_jarvis_models_are_configurable_and_small_roles_can_be_disabled(monkeypa
     monkeypatch.setenv("JARVIS_MOTION_CLASSIFIER_MODEL", "")
     monkeypatch.setenv("JARVIS_MOTION_REVIEWER_MODEL", "")
     ms = MotionSettings.from_env()
-    director, classifier, reviewer = build_text_clients(text_settings(), ms)
+    director, classifier, reviewer = build_text_clients(Settings(jarvis_api_key="k"), ms)
     assert chain(director)[0] == ("jarvis", "GPT_6_LUNA")
     assert chain(classifier) == chain(director) and chain(reviewer) == chain(director)
 
 
-def test_no_jarvis_key_leaves_motion_roles_unconfigured():
-    assert build_text_clients(Settings(sarovi_api_key="unused"), MotionSettings()) == ([], [], [])
+def test_a_provider_without_a_key_is_skipped():
+    only_avalai = build_text_clients(Settings(avalai_api_key="k"), MotionSettings())
+    assert all(c.provider == "avalai" for group in only_avalai for c in group) and all(only_avalai)
+    only_jarvis = build_text_clients(Settings(jarvis_api_key="k"), MotionSettings())
+    assert all(c.provider == "jarvis" for group in only_jarvis for c in group) and all(only_jarvis)
+    assert build_text_clients(Settings(), MotionSettings()) == ([], [], [])
 
 
 def test_402_skips_the_rest_of_that_provider_and_asks_the_other_one():
@@ -960,7 +979,7 @@ def test_402_skips_the_rest_of_that_provider_and_asks_the_other_one():
     sibling = ScriptedText(plan_json())
     sibling.provider = "jarvis"
     other = ScriptedText(plan_json())
-    other.provider = "sarovi"
+    other.provider = "avalai"
     director = MotionDirector(spent, sibling, other)
     plan = asyncio.run(director.direct(prompt="a bakery", lang="en", spec=REEL, duration=10,
                                        style="auto", category="product_promo"))
@@ -1019,39 +1038,32 @@ def test_translation_review_uses_its_own_chain_while_translating_does_not():
 
 def test_text_client_turns_402_into_a_no_credits_error_naming_its_provider():
     client = JarvisTextClient(
-        api_key=SECRET, base_url="https://sarovi.test/v1", model="anthropic/claude-opus-5.5", timeout=5,
-        provider="sarovi",
+        api_key=SECRET, base_url="https://avalai.test/v1", model="anthropic/claude-opus-5.5", timeout=5,
+        provider="avalai",
         transport=httpx.MockTransport(lambda r: httpx.Response(
             402, json={"error": {"code": "INSUFFICIENT_CREDITS", "message": SECRET}})),
     )
     with pytest.raises(NoCreditsError) as excinfo:
         asyncio.run(client.generate(system="s", user="u", max_tokens=1))
-    assert excinfo.value.provider == "sarovi" and SECRET not in str(excinfo.value)
+    assert excinfo.value.provider == "avalai" and SECRET not in str(excinfo.value)
 
 
-def test_opus_is_never_a_sarovi_director_however_it_is_configured(monkeypatch):
-    """Opus bills mandatory reasoning on Sarovi: one 10 s video there cost about 1700 credits."""
-    monkeypatch.setenv("SAROVI_MOTION_MODEL", "anthropic/claude-opus-5.5")
-    monkeypatch.setenv("SAROVI_MOTION_FALLBACK_MODEL", "anthropic/claude-opus-5")
-    ms = MotionSettings.from_env()
-    assert ms.director_models("sarovi") == ()
-    # Jarvis is where Opus belongs, and that is untouched.
-    assert ms.director_models("jarvis")[0] == "CLAUDE_OPUS_5_5"
-    director, _, _ = build_text_clients(text_settings(), ms)
-    assert all("opus" not in model for provider, model in chain(director) if provider == "sarovi")
+def test_avalai_opus_runs_the_bounded_creative_direction_step():
+    director, _, _ = build_text_clients(text_settings(), MotionSettings())
+    assert MotionDirector(*director)._bounded_opus is True
+    assert MotionDirector._is_jarvis_opus(director[0])
 
 
-def test_jarvis_text_does_not_send_a_sarovi_reasoning_override():
+def test_motion_text_sends_no_reasoning_override_on_either_gateway():
     seen = []
     def handler(request):
         payload = json.loads(request.content)
-        assert request.url.host == "jarvis.test"
-        seen.append(payload.get("reasoning_effort"))
+        seen.append((request.url.host, payload.get("reasoning_effort")))
         return httpx.Response(200, json={"choices": [{"message": {"content": "hi"}}]})
     director, _, _ = build_text_clients(text_settings(), MotionSettings(), httpx.MockTransport(handler))
     for client in director:
         asyncio.run(client.generate(system="s", user="u", max_tokens=10))
-    assert seen == [None, None]
+    assert seen == [("avalai.test", None)] * 2 + [("jarvis.test", None)] * 2
 
 # --- the per-video credit cap -------------------------------------------------------------
 
@@ -1150,16 +1162,16 @@ def test_the_budget_only_meters_calls_inside_its_own_job():
 
 
 def test_balance_reader_returns_none_rather_than_raising():
-    from app.motion_credits import sarovi_balance_reader
+    from app.motion_credits import provider_balance_reader
 
-    ok = sarovi_balance_reader(SECRET, "https://sarovi.test/v1", httpx.MockTransport(
+    ok = provider_balance_reader(SECRET, "https://avalai.test/v1", httpx.MockTransport(
         lambda r: httpx.Response(200, json={"balance_credits": 2500})))
     assert asyncio.run(ok()) == 2500
     for response in (httpx.Response(500, text="boom"), httpx.Response(200, json={"nope": 1})):
-        reader = sarovi_balance_reader(SECRET, "https://sarovi.test/v1",
+        reader = provider_balance_reader(SECRET, "https://avalai.test/v1",
                                        httpx.MockTransport(lambda r, resp=response: resp))
         assert asyncio.run(reader()) is None
-    assert asyncio.run(sarovi_balance_reader("", "https://sarovi.test/v1")()) is None
+    assert asyncio.run(provider_balance_reader("", "https://avalai.test/v1")()) is None
 
 
 def test_max_credits_per_video_defaults_to_500_and_is_configurable(monkeypatch):
@@ -1240,7 +1252,7 @@ def test_subprocess_env_has_no_secrets(tmp_path, monkeypatch):
     from app.motion_render import subprocess_env
 
     monkeypatch.setenv("JARVIS_API_KEY", SECRET)
-    monkeypatch.setenv("SAROVI_API_KEY", SECRET)
+    monkeypatch.setenv("AVALAI_API_KEY", SECRET)
     env = subprocess_env(MotionSettings(chrome_path="/bin/true"), tmp_path)
     assert SECRET not in json.dumps(env) and "JARVIS_API_KEY" not in env
 
@@ -1709,7 +1721,7 @@ def test_task_brief_keeps_workflow_subject_through_auto_style_diversity():
     storyboard = {key: val for key, val in json.loads(plan_json()).items() if key != "html"}
     storyboard["concept"].update({"mechanism": "assembly", "motif": "geometric pieces", "visual_metaphor": "Separate parts form a whole"})
     client = ScriptedText(json.dumps(storyboard))
-    client.provider, client.model = "sarovi", "anthropic/claude-sonnet-5"
+    client.provider, client.model = "avalai", "anthropic/claude-sonnet-5"
     plan = asyncio.run(MotionDirector(client).direct(
         prompt="Organize scattered team tasks into one daily plan", lang="en", spec=REEL,
         duration=10, style="auto", category="general",

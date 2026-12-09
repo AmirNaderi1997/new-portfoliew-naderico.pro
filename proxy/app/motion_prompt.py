@@ -216,7 +216,7 @@ Three archetypes: a joined Persian quote card at 0, giant numeral at 2.6, colour
 SYSTEM_PROMPT = RULES
 
 # Returning an entire HTML document inside JSON wastes provider output credits and can hit
-# gateway limits. Both Jarvis and Sarovi return a bounded storyboard; build the document locally.
+# gateway limits. Both Jarvis and AvalAI return a bounded storyboard; build the document locally.
 STORYBOARD_PROMPT = """Plan the short motion graphic described by the user. Return one compact JSON object only, with keys:
 title (1-80 chars); concept {visual_metaphor, motif, palette_rationale, visual_mode, camera_motion, mechanism, surface, spatial_topology, graphic_language, camera_grammar, transition_grammar, energy, rhythm, depth, accent_effect, transition_strength, asset_strategy, beats, items, team}; scenes [{text, start, duration, transition, archetype, visual_action, visual_symbol}]; palette (3-6 hex colors); fonts (names from Inter, Space Grotesk, Bebas Neue, Playfair Display, Vazirmatn); optional background_image_prompt.
 Use these exact visual_mode values: landscape, abstract, editorial, typography, data, product. Use these exact camera_motion values: drift, push, pullback, track, locked. If unsure, use abstract and drift.

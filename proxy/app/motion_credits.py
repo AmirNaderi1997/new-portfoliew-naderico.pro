@@ -1,6 +1,6 @@
 """What one video may spend at the provider.
 
-MOTION_MAX_CREDITS_PER_VIDEO caps a single job. Sarovi charges every text, speech,
+MOTION_MAX_CREDITS_PER_VIDEO caps a single job. The gateway charges every text, speech,
 transcription and music call against one credit balance and reports that balance, so the job
 reads it when it starts and again before each paid call: once the difference reaches the cap
 the job fails instead of spending more. A call's own cost is only known after it returns, so
@@ -116,10 +116,10 @@ async def check_budget(kind: str) -> None:
         await budget.check(kind)
 
 
-def sarovi_balance_reader(
+def provider_balance_reader(
     api_key: str, base_url: str, transport: httpx.AsyncBaseTransport | None = None, timeout: float = 15.0,
 ) -> BalanceReader:
-    """Read Sarovi's credit balance, or None when it cannot be read. Never raises: a missing
+    """Read a gateway's credit balance from GET {base}/balance, or None when it cannot be read. Never raises: a missing
     balance must not fail a job that would otherwise succeed."""
 
     async def read() -> int | None:

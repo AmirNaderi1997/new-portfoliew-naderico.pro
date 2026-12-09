@@ -18,7 +18,7 @@ class ArtRequest(BaseModel):
     # Upper bound here only stops huge bodies; the configured limit is enforced in main.py.
     prompt: str = Field(min_length=1, max_length=2000)
     lang: Literal["en", "fa"] = "en"
-    # Only "director" exists: Sarovi exposes no image-generation route (see README).
+    # Only "director" exists: the motion text gateways expose no image-generation route (see README).
     mode: Literal["director"] = "director"
 
 
