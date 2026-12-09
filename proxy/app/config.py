@@ -67,7 +67,9 @@ class Settings:
     # are the site's own, so Persian keeps distinct voices instead of collapsing onto two.
     # English stays on Jarvis/ElevenLabs. PERSIAN_SPEECH_PROVIDER picks the Persian route.
     persian_speech_provider: str = "jarvis"
-    avalai_tts_model: str = "gemini-2.5-pro-tts"
+    # Flash tiers are what ordinary AvalAI accounts reach; gemini-2.5-pro-tts and
+    # gemini-3.1-flash-tts-preview answer 403 "account tier may not include this model".
+    avalai_tts_model: str = "gemini-3.8-flash-tts"
     # Style/accent steering is only sent when the gateway is known to forward it.
     avalai_tts_send_instructions: bool = False
     # Gemini serves these names natively; override with AVALAI_VOICE_<NAME>.
@@ -144,7 +146,7 @@ class Settings:
             avalai_api_key=_secret("AVALAI_API_KEY"),
             avalai_base_url=os.getenv("AVALAI_BASE_URL", "").strip().rstrip("/") or "https://api.avalai.ir/v1",
             persian_speech_provider=os.getenv("PERSIAN_SPEECH_PROVIDER", "jarvis").strip().lower(),
-            avalai_tts_model=os.getenv("AVALAI_TTS_MODEL", "").strip() or "gemini-2.5-pro-tts",
+            avalai_tts_model=os.getenv("AVALAI_TTS_MODEL", "").strip() or "gemini-3.8-flash-tts",
             avalai_tts_send_instructions=os.getenv("AVALAI_TTS_SEND_INSTRUCTIONS", "").strip() in {"1", "true", "yes"},
             avalai_voice_map={name: os.getenv("AVALAI_VOICE_" + name.upper(), "").strip() or voice
                               for name, voice in cls().avalai_voice_map.items()},
