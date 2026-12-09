@@ -19,11 +19,7 @@ export const SkillGroups = ({ compact = false }: { compact?: boolean }) => {
         const hidden = group.skills.length - shown.length;
 
         return (
-          <div
-            key={group.area}
-            className="skill-card"
-            data-spotlight
-          >
+          <div key={group.area} className="skill-card" data-spotlight>
             <h3>{t(group.title)}</h3>
             <ul className="tag-row">
               {shown.map((skill) => (

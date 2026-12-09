@@ -22,6 +22,7 @@ import { ROUTES } from '../routes';
 import { ui } from '../i18n/ui';
 import { useLanguage } from '../i18n/useLanguage';
 import { useTheme } from '../theme/useTheme';
+import { OPEN_PALETTE_EVENT } from './paletteEvents';
 
 type Command = {
   id: string;
@@ -33,12 +34,8 @@ type Command = {
   run: () => void;
 };
 
-/** Opens the palette from anywhere: a custom event, so the header button needs no prop drilling. */
-export const OPEN_PALETTE_EVENT = 'portfolew:open-palette';
-export const openCommandPalette = () =>
-  window.dispatchEvent(new CustomEvent(OPEN_PALETTE_EVENT));
-
-const normalise = (value: string) => value.toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+const normalise = (value: string) =>
+  value.toLocaleLowerCase().replace(/\s+/g, ' ').trim();
 
 /**
  * A Ctrl/Cmd+K command menu: every page, every project and demo, plus language and theme.
@@ -102,7 +99,12 @@ export const CommandPalette = () => {
       setOpen(false);
     };
     const pages: Command[] = [
-      { id: 'home', label: t(ui.navHome), icon: <Home size={16} />, run: go(ROUTES.home) },
+      {
+        id: 'home',
+        label: t(ui.navHome),
+        icon: <Home size={16} />,
+        run: go(ROUTES.home),
+      },
       {
         id: 'projects',
         label: t(ui.navProjects),
@@ -282,7 +284,9 @@ export const CommandPalette = () => {
           <kbd>Esc</kbd>
         </div>
         <ul id={listId} role="listbox" className="palette-list">
-          {results.length === 0 && <li className="palette-empty">{t(ui.paletteEmpty)}</li>}
+          {results.length === 0 && (
+            <li className="palette-empty">{t(ui.paletteEmpty)}</li>
+          )}
           {results.map((command, index) => {
             const heading = command.group !== lastGroup ? command.group : null;
             lastGroup = command.group;

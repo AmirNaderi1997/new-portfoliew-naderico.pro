@@ -48,6 +48,15 @@ export const useInteractions = () => {
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     );
     items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
+    // Printing never scrolls, so show everything first.
+    const revealAll = () =>
+      document
+        .querySelectorAll('[data-reveal]')
+        .forEach((item) => item.classList.add('is-revealed'));
+    window.addEventListener('beforeprint', revealAll);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('beforeprint', revealAll);
+    };
   }, [pathname]);
 };

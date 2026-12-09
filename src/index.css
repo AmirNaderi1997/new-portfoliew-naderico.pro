@@ -88,7 +88,8 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-persian: 'Vazirmatn', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --font-mono:
+    ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
 }
 
 /* ── Base ─────────────────────────────────────────────────────────────────── */
@@ -1136,8 +1137,16 @@ html:lang(fa) .tile-title {
 .tile--ask {
   grid-column: span 4;
   background:
-    radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, #7c3aed 45%, transparent), transparent 60%),
-    radial-gradient(120% 120% at 0% 100%, color-mix(in srgb, #0d9488 35%, transparent), transparent 60%),
+    radial-gradient(
+      120% 120% at 100% 0%,
+      color-mix(in srgb, #7c3aed 45%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      120% 120% at 0% 100%,
+      color-mix(in srgb, #0d9488 35%, transparent),
+      transparent 60%
+    ),
     var(--glass);
 }
 .tile--time {
@@ -1930,9 +1939,18 @@ html.palette-open {
   color: var(--fg-muted);
 }
 
-.tile--motion .motion-study { border-inline-start: 1px solid var(--glass-border); }
-.tile--motion .motion-study-screen { border-start-end-radius: var(--radius); }
-@media (max-width: 820px) { .tile--motion .motion-study { border-inline-start: 0; border-block-start: 1px solid var(--glass-border); } }
+.tile--motion .motion-study {
+  border-inline-start: 1px solid var(--glass-border);
+}
+.tile--motion .motion-study-screen {
+  border-start-end-radius: var(--radius);
+}
+@media (max-width: 820px) {
+  .tile--motion .motion-study {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--glass-border);
+  }
+}
 
 /* ── Pipeline illustration palette (system-flow source) ─────────────────── */
 /* Motion source palette: semantic, readable stages also work in the static poster. */
@@ -2395,13 +2413,11 @@ html.palette-open {
   }
 }
 
-
 /* ── Artwork backgrounds for the aurora palette (after the kept rules) ───── */
 .project-art {
   background:
     radial-gradient(60% 80% at 15% 10%, var(--art-a), transparent 60%),
-    radial-gradient(60% 80% at 95% 100%, var(--art-b), transparent 60%),
-    var(--art-base);
+    radial-gradient(60% 80% at 95% 100%, var(--art-b), transparent 60%), var(--art-base);
 }
 .project-art--film {
   --art-a: #c4b5fd;
@@ -2458,4 +2474,45 @@ html.palette-open {
 }
 :root:not([data-theme='light']) .art-network-label {
   color: #e0e7ff;
+}
+
+/* ── Small fixes ──────────────────────────────────────────────────────────── */
+.language-switch__option:lang(fa),
+html:lang(fa) .hero-console__title {
+  font-family: var(--font-persian);
+}
+@media (max-width: 820px) {
+  .palette-trigger kbd {
+    display: none;
+  }
+  .palette-trigger {
+    inline-size: 42px;
+    justify-content: center;
+    padding: 0;
+  }
+  .site-nav__list {
+    justify-content: space-between;
+  }
+  .site-nav__link {
+    padding-inline: 10px;
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 480px) {
+  .metrics dd {
+    font-size: clamp(0.75rem, 3.4vw, 0.9375rem);
+  }
+  .metrics > div {
+    padding: 10px 6px;
+  }
+}
+.hero-console:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--glass-border));
+}
+.hero-console:focus-within {
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+.hero-console__title:focus-visible {
+  outline: 0;
 }

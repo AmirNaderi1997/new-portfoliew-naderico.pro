@@ -21,7 +21,11 @@ export const CopyEmail = ({ address }: { address: string }) => {
 
   return (
     <button type="button" className="button button-ghost" onClick={copy}>
-      {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+      {copied ? (
+        <Check size={16} aria-hidden="true" />
+      ) : (
+        <Copy size={16} aria-hidden="true" />
+      )}
       <span aria-live="polite">{copied ? t(ui.copied) : t(ui.copyEmail)}</span>
     </button>
   );

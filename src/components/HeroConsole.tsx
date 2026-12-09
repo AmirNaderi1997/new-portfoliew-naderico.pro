@@ -1,6 +1,9 @@
 import type { CSSProperties } from 'react';
 
+import { Link } from 'react-router-dom';
+
 import { heroCopy, highlights } from '../content/highlights';
+import { ROUTES } from '../routes';
 import { ui } from '../i18n/ui';
 import { useLanguage } from '../i18n/useLanguage';
 
@@ -23,11 +26,20 @@ export const HeroConsole = () => {
         <span className="dot dot--red" />
         <span className="dot dot--amber" />
         <span className="dot dot--green" />
-        <span className="hero-console__title">~/ai-render · {t(ui.consoleTitle)}</span>
+        <Link
+          to={ROUTES.project(highlights.aiRender.id)}
+          className="hero-console__title stretched-link"
+        >
+          ~/ai-render · {t(ui.consoleTitle)}
+        </Link>
       </div>
       <div className="hero-console__body" dir="ltr">
-        <p className="console-line console-line--cmd" style={{ '--i': 0 } as CSSProperties}>
-          <span className="console-prompt">$</span> make ship <span className="console-flag">--prod</span>
+        <p
+          className="console-line console-line--cmd"
+          style={{ '--i': 0 } as CSSProperties}
+        >
+          <span className="console-prompt">$</span> make ship{' '}
+          <span className="console-flag">--prod</span>
         </p>
         {metrics.map((metric, index) => (
           <p

@@ -20,19 +20,9 @@ export const ProjectCard = ({ project }: { project: Project }) => {
     <article className="project-card" data-spotlight data-reveal>
       <ProjectArtwork slug={project.slug} />
       <div className="project-badges">
-        <span className="badge badge--accent">
-          {t(categoryLabel[project.category])}
-        </span>
-        {project.featured && (
-          <span className="badge">
-            {t(ui.featured)}
-          </span>
-        )}
-        {project.fork && (
-          <span className="badge badge--quiet">
-            {t(ui.forkNote)}
-          </span>
-        )}
+        <span className="badge badge--accent">{t(categoryLabel[project.category])}</span>
+        {project.featured && <span className="badge">{t(ui.featured)}</span>}
+        {project.fork && <span className="badge badge--quiet">{t(ui.forkNote)}</span>}
       </div>
 
       <h3 className="project-card__title">
@@ -50,9 +40,7 @@ export const ProjectCard = ({ project }: { project: Project }) => {
         </Link>
       </h3>
 
-      <p className="project-card__summary">
-        {t(project.summary)}
-      </p>
+      <p className="project-card__summary">{t(project.summary)}</p>
 
       <ul className="tag-row">
         {project.tech.slice(0, 4).map((tech) => (

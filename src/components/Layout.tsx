@@ -9,7 +9,8 @@ import { useLanguage } from '../i18n/useLanguage';
 import { LanguageSwitch } from './LanguageSwitch';
 import { ThemeToggle } from './ThemeToggle';
 import { Aurora } from './Aurora';
-import { CommandPalette, openCommandPalette } from './CommandPalette';
+import { CommandPalette } from './CommandPalette';
+import { openCommandPalette } from './paletteEvents';
 import { useInteractions } from './useInteractions';
 
 const navItemClass = ({ isActive }: { isActive: boolean }): string =>

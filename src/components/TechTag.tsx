@@ -6,10 +6,7 @@
  * genuinely Persian label like "احراز هویت دومرحله‌ای TOTP" still reads right-to-left.
  */
 export const TechTag = ({ children }: { children: string }) => (
-  <span
-    dir="auto"
-    className="tech-tag"
-  >
+  <span dir="auto" className="tech-tag">
     {children}
   </span>
 );

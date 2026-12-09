@@ -73,7 +73,10 @@ export const HomePage = () => {
             <Link to={ROUTES.resume} className="button button-ghost">
               {t(ui.heroViewResume)}
             </Link>
-            <Link to={ROUTES.playgroundProject('ai-chatbot')} className="button button-ghost">
+            <Link
+              to={ROUTES.playgroundProject('ai-chatbot')}
+              className="button button-ghost"
+            >
               <MessageSquareText size={16} aria-hidden="true" />
               {t(ui.askAi)}
             </Link>
@@ -110,7 +113,7 @@ export const HomePage = () => {
                 </Link>
               </h2>
               <p className="tile-sub">{t(highlights.aiRender.title)}</p>
-              <p className="tile-body">{t(highlights.aiRender.body)}</p>
+              <p className="tile-body">{t(lead.summary)}</p>
               <dl className="metrics">
                 {highlights.aiRender.metrics.map((metric) => (
                   <div key={metric.value}>
@@ -170,7 +173,7 @@ export const HomePage = () => {
         </article>
 
         <section
-          className="tile tile--motion"
+          className="tile tile--motion motion-showcase"
           aria-labelledby="motion-study-heading"
           data-reveal
         >
@@ -239,7 +242,12 @@ export const HomePage = () => {
       </Section>
 
       {/* ── Contact ──────────────────────────────────────────────────────── */}
-      <section id="contact" className="contact-cta" aria-labelledby="contact-heading" data-reveal>
+      <section
+        id="contact"
+        className="contact-cta"
+        aria-labelledby="contact-heading"
+        data-reveal
+      >
         <p className="tile-eyebrow">{t(ui.contactHeading)}</p>
         <h2 id="contact-heading" className="contact-cta__title">
           {t(ui.contactTitle)}
