@@ -4,7 +4,8 @@
 #   proxy/deploy/update-vps.sh root@HOST path/to/ssh_key path/to/local.env
 #
 # local.env must hold Jarvis_API_KEY and Jarvis_base_url (or JARVIS_API_KEY /
-# JARVIS_BASE_URL). Keys travel over stdin to a 0600 file and are never printed.
+# JARVIS_BASE_URL), and may hold AVALAI_API_KEY (and AVALAI_BASE_URL) for motion text.
+# Keys travel over stdin to a 0600 file and are never printed.
 set -euo pipefail
 
 HOST=${1:?usage: update-vps.sh user@host ssh_key local.env}
@@ -42,6 +43,17 @@ printf 'JARVIS_API_KEY=%s\nJARVIS_BASE_URL=%s\n' "$JKEY" "$JURL" | "${SSH[@]}" "
     echo 'Using the xray SOCKS proxy for Jarvis'
   fi
   chmod 600 .env.tmp && mv .env.tmp .env"
+
+AKEY=$(read_var AVALAI_API_KEY)
+AURL=$(read_var AVALAI_BASE_URL)
+if [ -n "$AKEY" ]; then
+  echo "Updating AvalAI settings in $DIR/.env"
+  printf 'AVALAI_API_KEY=%s\nAVALAI_BASE_URL=%s\n' "$AKEY" "${AURL:-https://api.avalai.ir/v1}" | "${SSH[@]}" "set -e; cd '$DIR'
+    umask 077; cat > .avalai.new
+    grep -vE '^AVALAI_(API_KEY|BASE_URL)=' .env > .env.tmp || true
+    cat .avalai.new >> .env.tmp; rm -f .avalai.new
+    chmod 600 .env.tmp && mv .env.tmp .env"
+fi
 
 echo "Adding motion defaults only where absent"
 "${SSH[@]}" "set -e; cd '$DIR'; umask 077
