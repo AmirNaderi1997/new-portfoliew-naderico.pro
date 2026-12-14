@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import type { ReactNode } from 'react';
 import { ThemeContext } from './ThemeContext';
 import type { ThemeContextValue } from './ThemeContext';
@@ -11,12 +11,28 @@ import {
 } from './theme';
 import type { Theme, ThemePreference } from './theme';
 
+const subscribeAppearance = (refresh: () => void) => {
+  const media = window.matchMedia?.('(prefers-color-scheme: dark)');
+  media?.addEventListener('change', refresh);
+  window.addEventListener('focus', refresh);
+  document.addEventListener('visibilitychange', refresh);
+  return () => {
+    media?.removeEventListener('change', refresh);
+    window.removeEventListener('focus', refresh);
+    document.removeEventListener('visibilitychange', refresh);
+  };
+};
+
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [preference, setPreferenceState] = useState<ThemePreference>(
     resolveInitialPreference,
   );
-  const [now, setNow] = useState(Date.now);
-  const theme = preference === 'auto' ? scheduledTheme(new Date(now)) : preference;
+  const appearance = useSyncExternalStore(
+    subscribeAppearance,
+    scheduledTheme,
+    scheduledTheme,
+  );
+  const theme = preference === 'auto' ? appearance : preference;
 
   useEffect(() => {
     applyThemeToDocument(theme);
@@ -24,31 +40,16 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   }, [theme, preference]);
 
   useEffect(() => {
-    const refresh = () => setNow(Date.now());
-    const visible = () => {
-      if (!document.hidden) refresh();
-    };
     const storageChanged = (event: StorageEvent) => {
       if (event.key === STORAGE_KEY || event.key === null) {
         setPreferenceState(resolveInitialPreference());
-        refresh();
       }
     };
-    // Update within a minute of the boundary, and immediately after a sleeping tab returns.
-    const timer = preference === 'auto' ? window.setInterval(refresh, 60_000) : undefined;
-    window.addEventListener('focus', refresh);
-    document.addEventListener('visibilitychange', visible);
     window.addEventListener('storage', storageChanged);
-    return () => {
-      if (timer !== undefined) window.clearInterval(timer);
-      window.removeEventListener('focus', refresh);
-      document.removeEventListener('visibilitychange', visible);
-      window.removeEventListener('storage', storageChanged);
-    };
-  }, [preference]);
+    return () => window.removeEventListener('storage', storageChanged);
+  }, []);
 
   const setPreference = useCallback((next: ThemePreference) => {
-    setNow(Date.now());
     setPreferenceState(next);
     persistTheme(next);
   }, []);

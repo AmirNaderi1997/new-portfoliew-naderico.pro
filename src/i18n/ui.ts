@@ -37,9 +37,13 @@ export const ui = {
   switchTheme: { en: 'Change theme', fa: 'تغییر پوسته' },
   themeAuto: { en: 'Auto', fa: 'خودکار' },
   themeSchedule: {
-    en: 'Local time: light 07:00–19:00, dark at night',
-    fa: 'ساعت محلی: ۷ تا ۱۹ روشن، شب‌ها تاریک',
+    en: 'Auto follows your device appearance',
+    fa: 'حالت خودکار از ظاهر دستگاه پیروی می‌کند',
   },
+  localTime: { en: 'Local time in Isfahan', fa: 'ساعت محلی اصفهان' },
+  copyPhone: { en: 'Copy phone number', fa: 'کپی شماره تماس' },
+  phoneCopied: { en: 'Copied', fa: 'کپی شد' },
+  selectPhone: { en: 'Select the number', fa: 'شماره را انتخاب کنید' },
   themeDark: { en: 'Dark', fa: 'تاریک' },
   themeLight: { en: 'Light', fa: 'روشن' },
 

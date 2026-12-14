@@ -47,12 +47,15 @@
     </script>
 
     <!--
-      Apply the saved choice or local day/night schedule before first paint.
-      ThemeProvider keeps the clock and explicit overrides current afterwards.
+      Apply the saved choice or system appearance before first paint.
+      ThemeProvider keeps system appearance and explicit overrides current afterwards.
     -->
     <script>
-      var hour = new Date().getHours();
-      document.documentElement.dataset.theme = hour >= 7 && hour < 19 ? 'light' : 'dark';
+      document.documentElement.dataset.theme = window.matchMedia?.(
+        '(prefers-color-scheme: dark)',
+      ).matches
+        ? 'dark'
+        : 'light';
       document.documentElement.dataset.themePreference = 'auto';
       try {
         var stored = localStorage.getItem('portfolew:theme');

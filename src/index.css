@@ -2892,48 +2892,45 @@ html:lang(fa) .portfolio-home .mosaic-intro h1 {
   }
 }
 
-.theme-picker {
-  display: inline-flex;
+.phone-contact {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  min-block-size: 44px;
-  padding-inline: 9px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.phone-contact button {
+  gap: 8px;
+  border-radius: 999px;
+}
+.theme-picker {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  inline-size: 58px;
+  block-size: 46px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 18px;
   background: var(--surface);
   color: var(--fg-muted);
 }
+.theme-picker time {
+  color: var(--fg);
+  font-size: 12px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
 .theme-picker select {
-  min-block-size: 42px;
-  max-inline-size: 80px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 0.75rem;
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
   cursor: pointer;
-  border: 0;
 }
 .theme-picker:focus-within {
   outline: 3px solid var(--ring);
   outline-offset: 3px;
-}
-.theme-picker select:focus-visible {
-  outline: 0;
-}
-@media (max-width: 600px) {
-  .theme-picker {
-    position: relative;
-    inline-size: 44px;
-    justify-content: center;
-    padding: 0;
-    gap: 0;
-  }
-  .theme-picker select {
-    position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
-    max-inline-size: none;
-    opacity: 0;
-  }
 }

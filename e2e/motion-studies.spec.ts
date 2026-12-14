@@ -108,24 +108,29 @@ test('a failed media request keeps a useful retry control', async ({ page }) => 
   await expect(study.getByRole('status')).toHaveCount(0);
 });
 
-test('automatic theme follows local hours and preserves an explicit override', async ({
+test('automatic theme follows device appearance and preserves an explicit override', async ({
   page,
 }) => {
-  await page.clock.install({ time: new Date(2026, 11, 1, 6, 59, 30) });
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.addInitScript(() => {
     localStorage.setItem('portfolew:theme', 'auto');
     localStorage.setItem('portfolew:language', 'en');
   });
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.clock.fastForward(60_000);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('combobox', { name: 'Change theme' }).selectOption('dark');
-  await page.clock.fastForward(60_000);
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('combobox', { name: 'Change theme' }).selectOption('auto');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.clock.setSystemTime(new Date(2026, 11, 1, 19, 1));
-  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  const root = page.locator('html');
+  const picker = page.getByRole('combobox', { name: 'Change theme' });
+  await expect(page.locator('header .theme-picker time')).toHaveText(
+    /^[0-9]{2}:[0-9]{2}$/,
+  );
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await picker.selectOption('dark');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(root).toHaveAttribute('data-theme', 'dark');
+  await picker.selectOption('auto');
+  await expect(root).toHaveAttribute('data-theme', 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(root).toHaveAttribute('data-theme', 'dark');
 });

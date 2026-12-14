@@ -5,7 +5,7 @@ export const THEMES: readonly Theme[] = ['dark', 'light'];
 
 export const STORAGE_KEY = 'portfolew:theme';
 
-/** Fallback for non-browser callers; browser defaults follow the local clock. */
+/** Fallback for non-browser callers; browser defaults follow the system appearance. */
 export const DEFAULT_THEME: Theme = 'light';
 
 /**
@@ -23,16 +23,18 @@ const storage = (): Storage | null => {
 export const isTheme = (value: unknown): value is Theme =>
   typeof value === 'string' && (THEMES as readonly string[]).includes(value);
 
-/** Local wall-clock hours; no location permission or network request is needed. */
-export const scheduledTheme = (now = new Date()): Theme =>
-  now.getHours() >= 7 && now.getHours() < 19 ? 'light' : 'dark';
+export const scheduledTheme = (): Theme =>
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
 
 export const resolveInitialPreference = (): ThemePreference => {
   try {
     const stored = storage()?.getItem(STORAGE_KEY);
     if (isTheme(stored) || stored === 'auto') return stored;
   } catch {
-    /* Unavailable storage still gets the local schedule. */
+    /* Unavailable storage still gets the system appearance. */
   }
   return 'auto';
 };

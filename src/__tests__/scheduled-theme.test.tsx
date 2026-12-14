@@ -16,40 +16,32 @@ const Probe = () => {
     </>
   );
 };
-afterEach(() => vi.useRealTimers());
-
-it.each([
-  [6, 59, 'dark'],
-  [7, 0, 'light'],
-  [18, 59, 'light'],
-  [19, 0, 'dark'],
-  [23, 59, 'dark'],
-  [0, 0, 'dark'],
-])('uses the local clock at %s:%s', (hours, minutes, expected) => {
-  expect(scheduledTheme(new Date(2026, 11, 1, Number(hours), Number(minutes)))).toBe(
-    expected,
-  );
+afterEach(() => {
+  vi.unstubAllGlobals();
+  window.localStorage.removeItem(STORAGE_KEY);
 });
-
-it('follows day/night while mounted, preserves overrides and returns to auto', () => {
-  vi.useFakeTimers();
-  vi.setSystemTime(new Date(2026, 11, 1, 6, 59));
+it('follows device appearance and preserves manual overrides', () => {
+  const media = Object.assign(new EventTarget(), { matches: true });
+  vi.stubGlobal('matchMedia', () => media);
+  expect(scheduledTheme()).toBe('dark');
   render(
     <ThemeProvider>
       <Probe />
     </ThemeProvider>,
   );
-  expect(screen.getByRole('status')).toHaveTextContent('auto:dark');
-  act(() => vi.advanceTimersByTime(60_000));
+  const change = (dark: boolean) => {
+    media.matches = dark;
+    act(() => {
+      media.dispatchEvent(new Event('change'));
+    });
+  };
+  change(false);
   expect(screen.getByRole('status')).toHaveTextContent('auto:light');
   fireEvent.click(screen.getByText('Dark'));
-  expect(window.localStorage.getItem(STORAGE_KEY)).toBe('dark');
-  act(() => vi.advanceTimersByTime(60_000));
+  change(true);
+  change(false);
   expect(screen.getByRole('status')).toHaveTextContent('dark:dark');
   fireEvent.click(screen.getByText('Auto'));
   expect(screen.getByRole('status')).toHaveTextContent('auto:light');
   expect(window.localStorage.getItem(STORAGE_KEY)).toBe('auto');
-  vi.setSystemTime(new Date(2026, 11, 1, 19, 1));
-  fireEvent.focus(window);
-  expect(screen.getByRole('status')).toHaveTextContent('auto:dark');
 });

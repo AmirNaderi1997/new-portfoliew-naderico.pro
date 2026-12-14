@@ -9,6 +9,7 @@ import { ProjectGrid } from '../components/ProjectGrid';
 import { SystemSculpture } from '../components/SystemSculpture';
 import { MotionStudy } from '../components/MotionStudy';
 import { GeometricObject } from '../components/GeometricObject';
+import { PhoneContact } from '../components/PhoneContact';
 import { Section } from '../components/Section';
 import { SkillGroups } from '../components/SkillGroups';
 import { ROUTES } from '../routes';
@@ -175,7 +176,7 @@ export const HomePage = () => {
       </Section>
 
       <Section id="contact" title={t(ui.contactHeading)} description={t(ui.contactNote)}>
-        <div className="contact-mosaic">
+        <div id="contact" className="contact-mosaic">
           <GeometricObject shape="spark" />
           <ul className="contact-links">
             {profile.contacts.map((contact) => (
@@ -192,6 +193,9 @@ export const HomePage = () => {
                 </a>
               </li>
             ))}
+            <li className="phone-contact">
+              <PhoneContact />
+            </li>
           </ul>
         </div>
       </Section>

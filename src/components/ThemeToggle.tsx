@@ -1,17 +1,19 @@
-import { Clock3, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
+import { LocalTime } from './LocalTime';
 import { ui } from '../i18n/ui';
 import { useLanguage } from '../i18n/useLanguage';
 import { useTheme } from '../theme/useTheme';
 import type { ThemePreference } from '../theme/theme';
 
-/** Native selection keeps automatic scheduling and manual overrides in one compact control. */
+/** Native selection keeps system appearance and manual overrides in one compact control. */
 export const ThemeToggle = () => {
   const { t } = useLanguage();
-  const { preference, setPreference } = useTheme();
-  const Icon = preference === 'auto' ? Clock3 : preference === 'dark' ? Moon : Sun;
+  const { theme, preference, setPreference } = useTheme();
+  const Icon = theme === 'dark' ? Moon : Sun;
   return (
-    <label className="theme-picker" title={t(ui.themeSchedule)}>
+    <label className="theme-picker" title={t(ui.localTime) + ' · ' + t(ui.themeSchedule)}>
       <Icon size={16} aria-hidden="true" />
+      <LocalTime />
       <select
         aria-label={t(ui.switchTheme)}
         value={preference}
