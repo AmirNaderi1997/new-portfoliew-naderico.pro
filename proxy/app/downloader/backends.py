@@ -24,7 +24,7 @@ log = logging.getLogger("art-proxy.downloader")
 ProgressCb = Callable[[float, str], None]
 
 VIDEO_HEIGHTS = (720, 480, 360)
-MEDIA_EXTS = {".mp4", ".mkv", ".webm", ".mov", ".jpg", ".jpeg", ".png", ".mp3", ".m4a", ".zip"}
+MEDIA_EXTS = {".mp4", ".mkv", ".webm", ".mov", ".jpg", ".jpeg", ".png", ".mp3", ".wav", ".m4a", ".zip"}
 
 
 class BackendError(Exception):
@@ -98,6 +98,7 @@ _EXT_MEDIA_TYPE = {
     ".webm": "video/webm",
     ".mov": "video/quicktime",
     ".mp3": "audio/mpeg",
+    ".wav": "audio/wav",
     ".m4a": "audio/mp4",
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
@@ -121,6 +122,7 @@ class YtDlpBackend:
         opts: dict = {
             "quiet": True,
             "no_warnings": True,
+            "noprogress": True,
             "noplaylist": True,
             "no_color": True,
             "nocheckcertificate": False,
@@ -136,12 +138,17 @@ class YtDlpBackend:
 
     def probe(self, detected: Detected) -> ProbedMedia:
         info = self._extract(detected.normalized_url, download=False)
+        if info.get("live_status") == "is_upcoming":
+            raise BackendError("Broadcast has not started")
+        if info.get("is_live") or info.get("live_status") == "is_live":
+            from .youtube_extra import live_formats
+            return ProbedMedia(title=str(info.get("title") or "")[:200],
+                               author=str(info.get("uploader") or "")[:200],
+                               thumbnail_url=str(info.get("thumbnail") or ""),
+                               formats=live_formats(info))
         duration = info.get("duration")
         if isinstance(duration, (int, float)) and duration > self._settings.youtube_max_duration_s:
             raise MediaTooLong("video exceeds the maximum duration")
-        if info.get("is_live") or info.get("live_status") in {"is_live", "is_upcoming"}:
-            raise BackendError("live streams are not supported")
-
         available = {
             int(f["height"])
             for f in info.get("formats", [])
@@ -167,6 +174,7 @@ class YtDlpBackend:
         formats.append(
             ProbedFormat(id="audio-mp3", kind="audio", label="MP3 audio", ext="mp3", quality="mp3")
         )
+        formats.append(ProbedFormat("audio-wav", "audio", "WAV · PCM", "wav", "wav"))
         return ProbedMedia(
             title=str(info.get("title") or "")[:200],
             author=str(info.get("uploader") or info.get("channel") or "")[:200],
@@ -185,6 +193,13 @@ class YtDlpBackend:
         progress: ProgressCb,
     ) -> DownloadResult:
         dest_dir.mkdir(parents=True, exist_ok=True)
+        if quality.startswith("live-"):
+            from .youtube_extra import record, tracks
+            info = self._extract(detected.normalized_url, download=False)
+            if not (info.get("is_live") or info.get("live_status") == "is_live"):
+                raise BackendError("Broadcast ended")
+            return record(tracks(info), dest_dir, int(quality[5:]), self._settings.proxy_url,
+                          self._settings.youtube_max_file_bytes, progress)
         opts = self._base_opts()
         # The manager passes a directory scoped to this job id.
         job_dir = dest_dir
@@ -195,7 +210,8 @@ class YtDlpBackend:
         if kind == "audio":
             opts["format"] = "bestaudio/best"
             opts["postprocessors"] = [
-                {"key": "FFmpegExtractAudio", "preferredcodec": "mp3", "preferredquality": "192"}
+                {"key": "FFmpegExtractAudio", "preferredcodec": "wav" if quality == "wav" else "mp3",
+                 "preferredquality": None if quality == "wav" else "192"}
             ]
         else:
             height = _clamp_height(quality)
@@ -210,7 +226,13 @@ class YtDlpBackend:
             opts["merge_output_format"] = "mp4"
 
         info = self._extract(detected.normalized_url, download=True, opts=opts)
-        path = self._resulting_file(info, job_dir, detected.source_id, kind)
+        if kind == "audio":
+            ext = "wav" if quality == "wav" else "mp3"
+            path = job_dir / f"{detected.source_id}.{ext}"
+            if not path.is_file():
+                raise BackendError("Audio conversion failed")
+        else:
+            path = self._resulting_file(info, job_dir, detected.source_id, kind)
         size = path.stat().st_size
         if size > self._settings.youtube_max_file_bytes:
             path.unlink(missing_ok=True)

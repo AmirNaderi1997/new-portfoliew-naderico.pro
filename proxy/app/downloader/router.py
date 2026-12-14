@@ -11,7 +11,9 @@ import json
 import logging
 import re
 import uuid
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
+
+import requests
 from pathlib import Path
 
 import httpx
@@ -36,6 +38,40 @@ _SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
 MAX_THUMB_BYTES = 5 * 1024 * 1024
 
 
+_IG_SHARE = re.compile(
+    r"^(?:https?://)?(?:(?:www|m)\.)?instagram\.com/share/"
+    r"((?:(?:p|reels?)/)?[A-Za-z0-9_-]{5,64})/?(?:[?#].*)?$", re.I
+)
+
+
+def _resolve_media(raw: str, proxy: str):
+    url = raw.strip()
+    if not _IG_SHARE.fullmatch(url):
+        return detect(url)
+
+    # Share tokens refer to redirects, not post IDs. Rebuild each request
+    # from the allowlisted path and never fetch an arbitrary Location.
+    with requests.Session() as session:
+        session.trust_env = False
+        if proxy:
+            session.proxies["https"] = proxy
+        for _ in range(3):
+            match = _IG_SHARE.fullmatch(url)
+            if not match:
+                break
+            url = "https://www.instagram.com/share/" + match[1] + "/"
+            with session.get(url, allow_redirects=False, stream=True, timeout=(5, 10)) as response:
+                if not response.is_redirect:
+                    raise UnsupportedURL("Instagram share link unavailable")
+                url = urljoin(url, response.headers["Location"])
+            if not _IG_SHARE.fullmatch(url):
+                post = detect(url)
+                if post.source == "instagram":
+                    return post
+                break
+    raise UnsupportedURL("Instagram share did not resolve to a post")
+
+
 def _client_ip(request: Request, trust_forwarded_for: bool) -> str:
     if trust_forwarded_for:
         forwarded = request.headers.get("x-forwarded-for", "")
@@ -57,17 +93,31 @@ def create_downloader_router(
     router = APIRouter(prefix="/dl")
 
     @router.post("/info", response_model=InfoResponse)
-    async def info(body: InfoRequest):
+    async def info(body: InfoRequest, page: int = 1):
+        from .youtube_extra import playlist_id, playlist
+        key = playlist_id(body.url.strip())
+        if key:
+            if not 1 <= page <= 200:
+                return JSONResponse(status_code=422, content={"detail":"Invalid page"})
+            try:
+                data = await asyncio.to_thread(playlist, backends["youtube"], key, page)
+                return JSONResponse(content=data)
+            except Exception:
+                return JSONResponse(status_code=503, content={"detail":"Playlist unavailable"})
         try:
-            detected = detect(body.url)
+            detected = await asyncio.to_thread(_resolve_media, body.url, settings.proxy_url)
+        except requests.RequestException:
+            log.warning("downloader info: Instagram share lookup failed")
+            return JSONResponse(status_code=503, content={"detail": "Instagram share lookup failed."})
         except UnsupportedURL as exc:
+            log.warning("downloader info rejected: %s", exc)
             return JSONResponse(status_code=422, content={"detail": str(exc)})
 
         backend = backends[detected.source]
         try:
             probed: ProbedMedia = await asyncio.to_thread(backend.probe, detected)
         except BackendError as exc:
-            return _backend_response(exc)
+            return _backend_response(exc, "info", detected.source)
         except Exception:  # noqa: BLE001
             log.exception("probe failed")
             return JSONResponse(
@@ -97,8 +147,12 @@ def create_downloader_router(
     @router.post("/jobs", response_model=JobOut)
     async def create_job(body: JobRequest, request: Request):
         try:
-            detected = detect(body.url)
+            detected = await asyncio.to_thread(_resolve_media, body.url, settings.proxy_url)
+        except requests.RequestException:
+            log.warning("downloader jobs: Instagram share lookup failed")
+            return JSONResponse(status_code=503, content={"detail": "Instagram share lookup failed."})
         except UnsupportedURL as exc:
+            log.warning("downloader jobs rejected: %s", exc)
             return JSONResponse(status_code=422, content={"detail": str(exc)})
 
         ip = _client_ip(request, trust_forwarded_for)
@@ -123,7 +177,7 @@ def create_downloader_router(
             probed = await asyncio.to_thread(backend.probe, detected)
         except BackendError as exc:
             store.refund_usage(ip_digest)
-            return _backend_response(exc)
+            return _backend_response(exc, "jobs", detected.source)
         except Exception:  # noqa: BLE001
             store.refund_usage(ip_digest)
             log.exception("probe failed during job creation")
@@ -239,6 +293,8 @@ def create_downloader_router(
             headers={"Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff"},
         )
 
+    from .private_instagram import private_router
+    router.include_router(private_router(settings, store, lambda r: _client_ip(r, trust_forwarded_for)))
     return router
 
 
@@ -255,10 +311,11 @@ def _safe_thumbnail(url: str, source: str) -> str:
     return url if parsed.scheme == "https" and allowed and not parsed.username and not parsed.password else ""
 
 
-def _backend_response(exc: BackendError) -> JSONResponse:
+def _backend_response(exc: BackendError, endpoint: str, source: str) -> JSONResponse:
     from .worker import _client_error
 
     code, message = _client_error(exc)
+    log.warning("downloader %s probe failed: %s %s", endpoint, source, code)
     status = 404 if code == "not_found" else 422 if code in {"private", "too_long"} else 503
     return JSONResponse(status_code=status, content={"detail": message, "code": code})
 

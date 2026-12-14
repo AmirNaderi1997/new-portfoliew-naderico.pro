@@ -90,7 +90,7 @@ def fresh_dir() -> str:
 
 def make_client(backends, *, dl_settings: DownloaderSettings | None = None, clock=None,
                 thumbnail_transport=None) -> TestClient:
-    settings = Settings(sarovi_api_key=SECRET, global_daily_cap=1000, trust_forwarded_for=True)
+    settings = Settings(jarvis_api_key=SECRET, global_daily_cap=1000, trust_forwarded_for=True)
     workdir = fresh_dir()
     dl = dl_settings or DownloaderSettings()
     dl = replace(dl, db_path=os.path.join(workdir, "dl.sqlite3"),
@@ -141,7 +141,7 @@ def test_detect_supported(url, source, source_id):
     "https://example.com/watch?v=dQw4w9WgXcQ",
     "https://www.youtube.com/playlist?list=PL123",
     "https://www.youtube.com/@channel",
-    "https://www.youtube.com/live/abcdefghijk",
+    "https://www.youtube.com/live/",
     "https://www.instagram.com/some_profile/",
     "https://www.instagram.com/stories/user/123/",
     "ftp://youtu.be/dQw4w9WgXcQ",
@@ -265,8 +265,8 @@ def test_file_not_ready_returns_409():
         job_id = client.post(
             "/dl/jobs", json={"url": YT_URL, "kind": "video", "quality": "720"}
         ).json()["id"]
-        drain_events(client, job_id)
-        # The worker has finished; the guard state cannot race a background completion.
+        assert drain_events(client, job_id)[-1]["status"] == "done"
+        # Overwrite status to a non-terminal state to exercise the guard deterministically.
         app_store = client.app.state.downloader._store
         app_store.update_job(job_id, status="queued", file_path=None)
         assert client.get(f"/dl/jobs/{job_id}/file").status_code == 409

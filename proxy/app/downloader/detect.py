@@ -3,7 +3,7 @@
 Pure functions only — no network, and nothing here (or anywhere downstream) ever
 reaches a shell. The router calls ``detect`` first and rejects anything that is not a
 public YouTube video/short or a public Instagram post/reel before any download backend
-is touched. Playlists, live streams, stories, channels and bare profiles are refused.
+is touched. Playlist browsing and signed-in Story access use separate routes.
 """
 from __future__ import annotations
 
@@ -59,7 +59,10 @@ def detect(raw: str) -> Detected:
         raise UnsupportedURL("empty or oversized URL")
     if "://" not in raw:
         raw = "https://" + raw
-    parsed = urlparse(raw)
+    try:
+        parsed = urlparse(raw)
+    except ValueError as exc:
+        raise UnsupportedURL("invalid URL") from exc
     if parsed.scheme not in {"http", "https"}:
         raise UnsupportedURL("only http(s) URLs are supported")
 
@@ -76,15 +79,17 @@ def _detect_youtube(parsed, host: str) -> Detected:
     first = segments[0].lower() if segments else ""
 
     # Explicitly unsupported YouTube shapes.
-    if first in {"playlist", "channel", "feed", "results", "live"} or first.startswith("@"):
-        raise UnsupportedURL("playlists, channels and live streams are not supported")
+    if first in {"playlist", "channel", "feed", "results"}:
+        raise UnsupportedURL(f"YouTube {first} URLs are not supported")
+    if first.startswith("@"):
+        raise UnsupportedURL("YouTube channel URLs are not supported")
 
     video_id = ""
     if host == _YT_SHORT_HOST:
         video_id = segments[0] if segments else ""
     elif first == "watch":
         video_id = (parse_qs(parsed.query).get("v") or [""])[0]
-    elif first in {"shorts", "embed", "v"} and len(segments) >= 2:
+    elif first in {"shorts", "embed", "v", "live"} and len(segments) >= 2:
         video_id = segments[1]
 
     if not _YT_ID.match(video_id):
@@ -107,6 +112,9 @@ def _detect_instagram(parsed) -> Detected:
     if first in {"stories", "explore", "accounts", "direct"}:
         raise UnsupportedURL("Instagram stories and private areas are not supported")
 
+    if first == "share":
+        raise UnsupportedURL("Instagram share links require resolution")
+
     # Share links often carry the author first: instagram.com/<user>/reel/<code>/.
     if len(segments) >= 3 and segments[1].lower() in _IG_POST_PREFIXES:
         segments = segments[1:]
@@ -123,5 +131,6 @@ def _detect_instagram(parsed) -> Detected:
             kind_hint=_IG_POST_PREFIXES[first],  # type: ignore[arg-type]
         )
 
-    # A single path segment is a profile, which we do not download.
+    if len(segments) == 1 and first not in _IG_POST_PREFIXES:
+        raise UnsupportedURL("Instagram profile URLs are not supported")
     raise UnsupportedURL("only public Instagram posts and reels are supported")

@@ -535,12 +535,12 @@ export const playgroundProjects: readonly Project[] = [
     name: { en: 'Media Downloader', fa: 'دانلودر رسانه' },
     category: 'playground',
     summary: {
-      en: 'Download public YouTube and Instagram media you have permission to save.',
-      fa: 'رسانه‌های عمومی یوتیوب و اینستاگرام را که مجاز به ذخیره‌شان هستید دانلود کنید.',
+      en: 'Save YouTube videos, playlists, audio and Instagram media with permission.',
+      fa: 'ویدیو، پلی‌لیست و صدای یوتیوب و محتوای مجاز اینستاگرام را ذخیره کنید.',
     },
     description: {
-      en: 'Paste a public video, reel or post URL, preview it, and choose an available download format. Files expire after one hour.',
-      fa: 'پیوند ویدیو، ریلز یا پست عمومی را وارد کنید، پیش‌نمایش ببینید و قالب دلخواه را برگزینید. فایل‌ها پس از یک ساعت حذف می‌شوند.',
+      en: 'Choose a public link or sign in for Instagram media from accounts you follow.',
+      fa: 'لینک عمومی وارد کنید یا برای دریافت محتوای حساب‌هایی که دنبال می‌کنید وارد اینستاگرام شوید.',
     },
     tech: ['React', 'FastAPI', 'yt-dlp', 'Instaloader'],
   },
